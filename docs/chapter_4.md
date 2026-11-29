@@ -1739,6 +1739,14 @@ En Flutter Web se abrió desde Inicio el detalle de una suscripción de demostra
 
 *Fuente: captura de la aplicación publicada en GitHub Pages, 28 de noviembre de 2026 (hora de Lima).*
 
+En una segunda verificación se inició sesión desde la publicación de GitHub Pages con una cuenta de prueba. El panel de inicio recuperó del API de AV2 la suscripción guardada de USD 12.50 y mostró la estimación de S/ 43.31. La figura TB2-6 registra el recorrido conectado. El cierre de sesión regresó al formulario de acceso.
+
+![Flutter Web conectado con una suscripción de prueba guardada en el API](evidence/tb2/flutter-web-connected.jpg)
+
+*Figura TB2-6. Suscripción recuperada del backend tras iniciar sesión en Flutter Web.*
+
+*Fuente: prueba en GitHub Pages con datos ficticios, 28 de noviembre de 2026 (hora de Lima).*
+
 La prueba de instalación y el recorrido de gastos e historial en un dispositivo físico siguen pendientes. El registro de esa prueba debe incluir la versión del APK, su SHA-256, el modelo y la versión de Android.
 
 La aplicación Kotlin conserva el identificador del evento del calendario y lo usa cuando se cancela una suscripción. En Flutter, la creación abre el calendario del dispositivo y el cliente no conserva un identificador del evento. La eliminación automática del evento nativo (US13) queda pendiente para Flutter.
@@ -1782,13 +1790,15 @@ La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de n
 | Paso | Componente | Acción | Estado |
 | :---: | --- | --- | --- |
 | 1 | Backend | Publicar el incremento del Sprint 3 en Render. | Health HTTP 200 (UP), Swagger HTTP 200 y las 27 operaciones en OpenAPI. Las rutas de edición y eliminación de gastos y el historial respondieron a la prueba autenticada. |
-| 2 | Backend | Autorizar el origen publicado de Flutter Web. | La solicitud OPTIONS desde el origen de GitHub Pages devolvió HTTP 200 con el origen exacto y la cabecera de métodos incluyó DELETE. |
-| 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. Se verificó el recorrido web en modo demostración y, por separado, el origen CORS del cliente. |
+| 2 | Backend | Autorizar el origen publicado de Flutter Web. | El 28 de noviembre el preflight desde GitHub Pages devolvió HTTP 200 con el origen exacto y permitió DELETE. Otra comprobación en el mismo corte también recibió HTTP 200 y la cabecera de origen para el sitio estático histórico de Render. |
+| 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. El inicio de sesión y la recuperación de datos se comprobaron desde el navegador (figura TB2-6). |
 | 4 | Android | Distribuir el APK de Flutter. | **Publicado en Firebase App Distribution**. Versión 1.0.0 (build 3), commit `38f5347`. La [ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166) confirmó la compilación y la subida. El APK del artefacto `CraveWallet-Android-3` coincide con su `SHA256SUMS.txt`: `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`. La instalación en teléfono físico queda pendiente. |
 | 5 | Landing | Publicar en Vercel la versión del Sprint 3. | El sitio público respondió HTTP 200. La producción continúa en `634f5e7`, con el APK de TB1. El [PR de publicación #3](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3) tiene una vista previa de Vercel aprobada. En local se comprobó que `/es` y `/en` muestran el FAQ, el formulario de novedades y el acceso a Flutter Web. |
 | 6 | Backend y landing | Integrar US32 y US40. | Backend PR #6 y Landing PR #2 integrados en sus respectivas ramas `develop`. OpenAPI público incluye el servicio de US40. El FAQ y el formulario de novedades siguen pendientes en la landing de producción. |
 
 *Fuente: [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json), acciones de GitHub y [despliegues de Vercel](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/deployments).*
+
+La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura TB2-6. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) prioriza el backend de la compilación y aclara los errores de conexión durante el arranque.
 
 La figura TB2-5 registra la versión de la landing accesible públicamente durante la comprobación.
 
