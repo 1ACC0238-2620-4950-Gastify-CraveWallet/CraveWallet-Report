@@ -1,0 +1,188 @@
+{
+  "checkedAt": "2026-11-28T19:03:19-05:00",
+  "results": [
+    {
+      "check": "Salud del API",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/actuator/health",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": "UP"
+    },
+    {
+      "check": "OpenAPI público y cinco operaciones del Sprint 3",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/v3/api-docs",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": {
+        "total": 27,
+        "sprint3": [
+          [
+            "DELETE",
+            "/api/v1/delivery-expenses/{id}"
+          ],
+          [
+            "GET",
+            "/api/v1/delivery-expenses"
+          ],
+          [
+            "GET",
+            "/api/v1/subscriptions/{id}/exchange-rate-history"
+          ],
+          [
+            "POST",
+            "/api/v1/launch-subscribers"
+          ],
+          [
+            "PUT",
+            "/api/v1/delivery-expenses/{id}"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "Swagger UI público",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/swagger-ui/index.html",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Página pública",
+      "method": "GET",
+      "url": "https://cravewallet-landing.vercel.app/es",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Flutter Web público",
+      "method": "GET",
+      "url": "https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Origen de Flutter Web admitido",
+      "method": "OPTIONS",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/auth/login",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": {
+        "origin": "https://1acc0238-2620-4950-gastify-cravewallet.github.io",
+        "methods": "GET,POST,PATCH,PUT,DELETE"
+      }
+    },
+    {
+      "check": "Operación de gastos requiere sesión",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses",
+      "expected": 401,
+      "observed": 401,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Registro de cuenta ficticia",
+      "method": "POST",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/auth/register",
+      "expected": 201,
+      "observed": 201,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Alta de gasto sintético",
+      "method": "POST",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses",
+      "expected": 201,
+      "observed": 201,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Edición de gasto propio",
+      "method": "PUT",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses/{id}",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": "Importe editado: S/ 17.50"
+    },
+    {
+      "check": "Listado refleja el importe editado",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": "Se comparó el id y el importe del gasto de prueba"
+    },
+    {
+      "check": "Eliminación del gasto propio",
+      "method": "DELETE",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses/{id}",
+      "expected": 204,
+      "observed": 204,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Listado tras la eliminación",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/delivery-expenses",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": "El gasto eliminado queda fuera del listado"
+    },
+    {
+      "check": "Alta de suscripción ficticia en USD",
+      "method": "POST",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/subscriptions",
+      "expected": 201,
+      "observed": 201,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Consulta del historial de una suscripción nueva",
+      "method": "GET",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/subscriptions/{id}/exchange-rate-history",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": {
+        "currency": "USD",
+        "cycles": 0
+      }
+    },
+    {
+      "check": "Cierre del registro sintético",
+      "method": "POST",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/subscriptions/{id}/cancel",
+      "expected": 200,
+      "observed": 200,
+      "passed": true,
+      "observation": ""
+    },
+    {
+      "check": "Cierre de sesión de la cuenta de prueba",
+      "method": "POST",
+      "url": "https://cravewallet-api-av2.onrender.com/api/v1/auth/logout",
+      "expected": 204,
+      "observed": 204,
+      "passed": true,
+      "observation": ""
+    }
+  ]
+}

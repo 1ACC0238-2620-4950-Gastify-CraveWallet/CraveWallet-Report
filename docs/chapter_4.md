@@ -1030,6 +1030,8 @@ Como componente de aprendizaje autónomo del curso (vinculado al *Student Outcom
 
 Las tablas 164, 165 y 166 registran todos los commits de implementación realizados durante el Sprint 2 (11 de octubre al 13 de noviembre de 2026) en `CraveWallet-Flutter`, `CraveWallet-Mobile` y `CraveWallet-Backend`, excluyendo los commits dedicados únicamente a pruebas automatizadas (que se listan en la sección 4.2.2.5). El repositorio `cravewallet-landing` mantiene en producción el corte publicado al cierre del Sprint 1 (último commit `634f5e7` del 9 de octubre de 2026).
 
+Las tablas de desarrollo detallan Flutter (tabla 164), Kotlin (tabla 165) y backend (tabla 166).
+
 *Tabla 164. Commits de desarrollo en CraveWallet-Flutter durante el Sprint 2.*
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
@@ -1267,9 +1269,9 @@ En Premium, Flutter consulta primero `GET /api/v1/premium/status`. `POST /checko
 
 *Fuente: inspección del código fuente en `CraveWallet-Flutter` (`lib/src/app.dart`) y `CraveWallet-Mobile` (`app/src/main/java/com/gastify/cravewallet/ui/`).*
 
-**[COMPLETAR: insertar capturas de pantalla de la ejecución en CraveWallet-Flutter y CraveWallet-Mobile (Kotlin) para las ocho vistas de la tabla 170: (1) Login/Registro, (2) Inicio/Dashboard, (3) Alta de suscripción, (4) Gastos y Detalle con ahorro estimado, (5) Delivery y presupuesto mensual, (6) Análisis por categoría y mapa de calor, (7) Checkout Premium con Mercado Pago y (8) Perfil y estado de membresía]**
+La tabla 170 describe las vistas a partir del código. Las capturas del corte final de Flutter en navegador se registran en la sección 4.2.3.6. Queda pendiente un registro de las ocho vistas en los APK de AV2.
 
-**Enlace al video de demostración de visualización y navegación del Sprint 2:** **[COMPLETAR: insertar URL pública (YouTube / OneDrive) del video de ejecución y navegación de las aplicaciones móviles del Sprint 2]**
+
 
 #### 4.2.2.7. Services Documentation Evidence for Sprint Review
 
@@ -1313,7 +1315,7 @@ La tabla 171 documenta los 22 endpoints del REST API en la rama `develop`, espec
 
 *Fuente: controladores REST en `src/main/java/pe/edu/upc/gastify/cravewallet/**/interfaces/rest/*.java` y guías en `docs/*.md` de `CraveWallet-Backend`.*
 
-**[COMPLETAR: insertar capturas de pantalla de la interacción en Swagger UI con datos de muestra para los nuevos endpoints del Sprint 2: (1) GET /api/v1/premium/status, (2) POST /api/v1/premium/checkout, (3) POST /api/v1/premium/cancel, (4) GET /api/v1/premium/payments y (5) GET /api/v1/delivery-expenses/merchants/suggestions]**
+El contrato de AV2 describe las solicitudes de Premium y comercios. La consulta pública posterior de OpenAPI y la evidencia del incremento TB2 se registran en 4.2.3.7.
 
 La tabla 172 registra los commits de documentación técnica realizados en los repositorios de código durante el Sprint 2.
 
@@ -1396,7 +1398,7 @@ La tabla 173 detalla las variables de entorno requeridas para el despliegue del 
 
 *Fuente: archivos `.env.example`, `render.yaml` y `docs/deploy-render.md` en `CraveWallet-Backend`.*
 
-**[COMPLETAR: insertar capturas del panel de Render mostrando el servicio cravewallet-api-av2 en estado Live con el commit de AV2 desplegado, la respuesta HTTP 200 de https://cravewallet-api-av2.onrender.com/actuator/health y la tabla flyway_schema_history con las migraciones V1–V5 aplicadas en PostgreSQL]**
+La figura AV2-7 documenta las migraciones versionadas. La respuesta pública observada tras el cierre de AV2 figura en la tabla 174.
 
 ##### 3. Compilación y empaquetado de las aplicaciones móviles (Kotlin y Flutter)
 
@@ -1413,7 +1415,7 @@ Ambas aplicaciones móviles parametrizan la dirección del backend mediante `API
   ```
   El artefacto se genera en `build/app/outputs/flutter-apk/app-debug.apk`.
 
-**[COMPLETAR: insertar capturas y metadatos de la compilación e instalación de los APK de Kotlin y Flutter en dispositivo Android, indicando modelo del dispositivo, versión de Android y hash SHA-256 del artefacto utilizado en la demostración]**
+La distribución del APK Flutter de TB2 está registrada en la tabla 182. La instalación física de los APK de AV2 queda pendiente de acreditar con modelo, versión de Android y SHA-256.
 
 ##### 4. Verificación posterior del despliegue (26 de noviembre de 2026)
 
@@ -1454,13 +1456,13 @@ El [historial de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWal
 
 La distribución de la tabla 175 muestra una especialización técnica durante el Sprint 2. En el Sprint 1 la implementación de código estuvo concentrada en Mario Sejuro, Sebastián Roman y Anghelo Faustino (tabla 160). En el Sprint 2, Josué Carpio asumió casi todo el backend (facturación recurrente con Mercado Pago y búsqueda de comercios con Google Places) y la integración Premium en Kotlin. Alexander Aliaga ejecutó la migración a Flutter, su flujo Premium y la publicación web. Anghelo Faustino incorporó internacionalización, términos y condiciones y accesibilidad en los cuatro productos. Sebastián Roman y Mario Sejuro no registran commits en los repositorios durante este periodo. Los aportes de i18n, CORS de producción y compilación del APK se hicieron en ramas que recién se integraron a `develop` mediante pull requests el 26 de noviembre de 2026.
 
-**[COMPLETAR: insertar capturas de pantalla de GitHub Insights > Contributors y Pulse de los repositorios CraveWallet-Backend, CraveWallet-Mobile, CraveWallet-Flutter y CraveWallet-Report correspondientes al periodo del Sprint 2]**
+Los historiales y las referencias de contribuciones del Sprint 2 se enlazan en esta sección y en Project Report Collaboration Insights.
 
 ### 4.2.3. Sprint 3
 
 #### 4.2.3.1. Sprint Planning 3
 
-El Sprint 3 corresponde a la entrega TB2 (Release Review, semana 15) y abarca el trabajo registrado desde el 14 de noviembre de 2026. Según la tabla 84, al Sprint 3 le corresponden el servicio de conversión de divisas (TS03, US15–US17, US29 y US37) y el servicio de recordatorios (TS04, US12–US14, US28 y US36). TS03, US15, US16 y US17 ya estaban implementadas desde TB1, así que el sprint se concentra en el historial y la variación del tipo de cambio (US29 y US37) y en los recordatorios en el dispositivo. A ellas se suma US30 (editar o eliminar un gasto de delivery), del Sprint 4, que era la única historia de delivery que seguía pendiente. El sprint también integra en `develop` el trabajo de internacionalización, términos y condiciones, accesibilidad y CORS de producción que quedó en ramas sin integrar al cierre del Sprint 2. Por último, el 27 de noviembre se cerraron dos historias del landing que venían del Sprint 1 sin aceptación completa (tabla 147): US32 (preguntas frecuentes, 2 SP) y US40 (registro de correo para novedades del lanzamiento, 1 SP). Para US40 el backend guarda ahora los correos, de modo que el formulario ya no es solo visual. El 28 de noviembre se completaron en la aplicación Flutter las nueve historias del Product Backlog que aún no tenían todos sus criterios de aceptación implementados, de modo que la versión TB2 cubre el backlog completo. Siete de esas historias venían del Sprint 2 (US03, US04, US06, US11, US16, US34 y US35) y dos del Sprint 4 (US18 y US20). En total suman 21 SP según la tabla 84.
+El Sprint 3 corresponde a la entrega TB2 (Release Review, semana 15) y abarca el trabajo registrado desde el 14 de noviembre de 2026. Según la tabla 84, al Sprint 3 le corresponden el servicio de conversión de divisas (TS03, US15–US17, US29 y US37) y el servicio de recordatorios (TS04, US12–US14, US28 y US36). TS03, US15, US16 y US17 ya estaban implementadas desde TB1, así que el sprint se concentra en el historial y la variación del tipo de cambio (US29 y US37) y en los recordatorios en el dispositivo. A ellas se suma US30 (editar o eliminar un gasto de delivery), del Sprint 4, que era la única historia de delivery que seguía pendiente. El sprint también integra en `develop` el trabajo de internacionalización, términos y condiciones, accesibilidad y CORS de producción que quedó en ramas sin integrar al cierre del Sprint 2. Por último, el 27 de noviembre se cerraron dos historias del landing que venían del Sprint 1 sin aceptación completa (tabla 147): US32 (preguntas frecuentes, 2 SP) y US40 (registro de correo para novedades del lanzamiento, 1 SP). Para US40 el backend guarda ahora los correos, de modo que el formulario ya no es solo visual. El 28 de noviembre se completaron en la aplicación Flutter las nueve historias del Product Backlog incluidas en el PR #7. La comprobación de disponibilidad y los casos de prueba se registran en las secciones 4.2.3.5 a 4.2.3.8. Siete de esas historias venían del Sprint 2 (US03, US04, US06, US11, US16, US34 y US35) y dos del Sprint 4 (US18 y US20). En total suman 21 SP según la tabla 84.
 
 *Tabla 176. Sprint Planning 3.*
 
@@ -1506,6 +1508,8 @@ El Sprint Backlog 3 descompone las historias de la tabla 176 en tareas de ingeni
 
 ![Tablero del Sprint 3 con diez tareas en Done y S3-T08 en To Review](images/chapter_4/TrelloSprint3.jpg)
 
+La tabla 178 registra las tareas del Sprint 3 y su estado.
+
 *Tabla 178. Sprint Backlog 3 y control de estado de tareas.*
 
 | Sprint # | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
@@ -1517,7 +1521,7 @@ El Sprint Backlog 3 descompone las historias de la tabla 176 en tareas de ingeni
 | 3 | US30 | Editar o eliminar un gasto de delivery registrado por error | [S3-T05](https://trello.com/c/twZsw1AU) | Lista "Gastos del mes" en Flutter | Lista con editar y eliminar, confirmación y recarga del resumen (Flutter PR #3, `5604d9c`, `01a85c2`). | 6 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US12–US14 / US28 / US36 | Recordatorios en el dispositivo | [S3-T06](https://trello.com/c/BER1YyUK) | Integración de notificaciones locales y calendario | Integrar en `develop` las notificaciones programadas, el acceso al calendario, los permisos y la lista de próximos cobros de `feature/i18n-terms-device` (Flutter PR #2). | 4 | Anghelo Faustino (`limozz05`) / Sebastian Roman (`Chebas19`) | Done |
 | 3 | Transversal | Internacionalización, términos y accesibilidad | [S3-T07](https://trello.com/c/qyIXngVC) | Integración de i18n en los cuatro productos | Integrar inglés y español en Flutter (PR #2), Kotlin (PR #2), landing (PR #1, ya integrado en `develop`) y mensajes del API (Backend PR #3). | 4 | Anghelo Faustino (`limozz05`) / Sebastian Roman (`Chebas19`) | Done |
-| 3 | Transversal | Despliegue de Flutter Web | [S3-T08](https://trello.com/c/IGyrqrU7) | CORS de producción y URL del API | Autorizar el origen de Flutter Web con `FLUTTER_WEB_ORIGIN` (Backend PR #3) y compilar web y APK contra `cravewallet-api-av2` (Flutter PR #2, `450f5e2`). | 3 | Alexander Aliaga (`AlexanderAliaga19`) / Sebastian Roman (`Chebas19`) | To-Review |
+| 3 | Transversal | Despliegue de Flutter Web | [S3-T08](https://trello.com/c/IGyrqrU7) | CORS de producción y URL del API | Autorizar el origen de Flutter Web con `FLUTTER_WEB_ORIGIN` (Backend PR #3) y compilar web y APK contra `cravewallet-api-av2` (Flutter PR #2, `450f5e2`). | 3 | Alexander Aliaga (`AlexanderAliaga19`) / Sebastian Roman (`Chebas19`) | Done |
 | 3 | Transversal | Calidad de la aplicación Android | [S3-T09](https://trello.com/c/Nf7wpfV2) | Corrección de lint en Jetpack Compose | Leer textos con `LocalResources` en 41 llamadas marcadas por lint (Mobile PR #3, `415c71b`). | 3 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US29 / US37 / US30 | Historial cambiario y gastos de delivery en Kotlin | [S3-T10](https://trello.com/c/PC2BXnxw) | Pantallas de Delivery e historial del tipo de cambio en la app Android | Lista de gastos con edición y eliminación en `DeliveryScreen`, tarjeta `ExchangeRateHistoryCard` en el detalle y consumo de los nuevos endpoints, con pruebas de API y de interfaz (Mobile PR #4, `1e17767`, `66c5bc0`). | 10 | Anghelo Faustino (`limozz05`) | Done |
 | 3 | US29 / US37 / US30 | Historial cambiario y gastos de delivery en Flutter | [S3-T11](https://trello.com/c/ImangQCM) | Pruebas de widget y corrección de fallos de interfaz | Pruebas de widget de Delivery y del historial; corrección de un controlador liberado antes de tiempo, del límite inferior del selector de fecha y del desbordamiento con texto al 180 % (Flutter PR #5, `11ca4af`). | 8 | Anghelo Faustino (`limozz05`) | Done |
@@ -1532,7 +1536,7 @@ El Sprint Backlog 3 descompone las historias de la tabla 176 en tareas de ingeni
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog y los pull requests de los repositorios del proyecto.*
 
-Las diecinueve tareas suman **97 horas**. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* están integradas en `develop` desde el 26 de noviembre de 2026. S3-T08 queda en *To Review* hasta que el equipo configure `FLUTTER_WEB_ORIGIN` en Render y republique Flutter Web (tabla 182). S3-T12 a S3-T15 se agregaron el 27 de noviembre, después de la captura del tablero, y ese mismo día se integraron en `develop` mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T19 se agregaron el 28 de noviembre y se integraron en `develop` mediante el Flutter PR #7.
+Las diecinueve tareas suman **97 horas**. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. La captura conserva S3-T08 en *To Review*. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182). S3-T12 a S3-T15 se agregaron el 27 de noviembre, después de la captura del tablero, y ese mismo día se integraron en `develop` mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T19 se agregaron el 28 de noviembre y se integraron en `develop` mediante el Flutter PR #7.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -1603,6 +1607,8 @@ Resultados al 27 de noviembre de 2026 (US32, US40 y correcciones):
 Resultados al 28 de noviembre de 2026 (historias restantes del backlog):
 - En Flutter, `flutter analyze` no reporta problemas, `flutter test` aprueba 39 pruebas (26 anteriores y 13 nuevas) y `flutter build web` termina correctamente. `Flutter CI` y `Deploy Flutter Web` terminaron correctamente en `develop` después de integrar el PR #7.
 - Se revisó la compilación web en Chrome en modo demostración: detalle desde el Dashboard, cancelación con ahorro estimado, previsualización en soles de una suscripción en USD y formulario de edición.
+
+En el corte final, [Flutter CI](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560289) aprobó el análisis, las pruebas y la compilación web en `38f5347`. [Backend build](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/actions/runs/46094100898) completó `verify` en `d6b578d`. Las [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json) incluyen la creación, edición, consulta y eliminación de un gasto de prueba, además del historial de una suscripción nueva en USD.
 
 Estas pruebas no reemplazan la verificación en un dispositivo físico, que se registra en la sección 4.2.3.6.
 
@@ -1716,16 +1722,24 @@ La aplicación Kotlin incorpora las mismas funciones en `DeliveryScreen` y en la
 
 En el landing, la sección de preguntas frecuentes (US32) responde cinco dudas comunes, entre ellas la seguridad de los datos, la moneda y el costo de Premium. Cada respuesta se despliega al seleccionar su pregunta, y la barra de navegación enlaza a la sección en los dos idiomas. El formulario de novedades (US40) confirma el registro, indica cuándo el correo no tiene un formato válido y muestra un mensaje de error si el servicio no responde. El navegador no llama al API directamente: la ruta `/api/newsletter` del propio landing reenvía el correo.
 
-Con las historias completadas el 28 de noviembre, la aplicación Flutter cubre el resto del backlog:
+Con las historias completadas el 28 de noviembre, la aplicación Flutter incorpora las siguientes funciones:
 - **Alta de suscripción:** un botón abre el catálogo de servicios frecuentes, con buscador, y completa el nombre, la moneda y la categoría (US04). Si la moneda es USD, el formulario muestra el equivalente en soles mientras se escribe el monto (US34).
 - **Detalle:** al tocar una suscripción, también desde el Dashboard, se abre su detalle (US11). Muestra el monto original, el equivalente en soles, la categoría, la próxima renovación, el tipo de cambio aplicado y la fecha y hora de la cotización (US16).
 - **Edición y cancelación:** el botón *Editar* cambia el monto, la fecha de cobro, la categoría y las notas (US06). Antes de cancelar, la app muestra el ahorro potencial estimado del ciclo y aclara que no cancela el servicio con el proveedor (US35).
 - **Perfil:** muestra la moneda de referencia con PEN preseleccionado y permite confirmarla (US03).
 - **Delivery:** el campo de comercio sugiere comercios frecuentes de Lima y también acepta uno escrito a mano (US18). La tarjeta de tendencia semanal muestra el total de cada una de las últimas cuatro semanas (US20).
 
-**[COMPLETAR: capturas en un dispositivo físico de la lista "Gastos del mes", el diálogo de edición, la confirmación de eliminación y la tarjeta de historial del tipo de cambio]**
+En Flutter Web se abrió desde Inicio el detalle de una suscripción de demostración en USD. La figura TB2-3 muestra el importe original, la equivalencia en soles y la tasa de ejemplo. La sesión usó datos locales. La edición y eliminación de gastos se comprobaron por separado mediante el API público (sección 4.2.3.7).
 
-**Enlace al video de ejecución del Sprint 3:** **[COMPLETAR: URL del video]**
+![Detalle de una suscripción en USD en Flutter Web](evidence/tb2/flutter-web-demo.jpg)
+
+*Figura TB2-3. Detalle de suscripción en el modo demostración de Flutter Web.*
+
+*Fuente: captura de la aplicación publicada en GitHub Pages, 28 de noviembre de 2026 (hora de Lima).*
+
+La prueba de instalación y el recorrido de gastos e historial en un dispositivo físico siguen pendientes. El registro de esa prueba debe incluir la versión del APK, su SHA-256, el modelo y la versión de Android.
+
+
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -1743,26 +1757,42 @@ El Sprint 3 agrega cinco operaciones REST documentadas con anotaciones OpenAPI. 
 
 *Fuente: controladores `DeliveryController`, `SubscriptionController` y `LaunchSubscriberController` de `CraveWallet-Backend`.*
 
-Las cuatro primeras operaciones requieren JWT. `POST /api/v1/launch-subscribers` es pública porque la usa el landing, y responde lo mismo ante un correo nuevo y uno repetido para no revelar qué correos están registrados. La documentación publicada en <https://cravewallet-api-av2.onrender.com/swagger-ui/index.html> mostrará estas operaciones cuando el servicio se redespliegue desde `develop`, donde los PR #4 y #5 ya están integrados. La operación de US40 está en `develop` desde el Backend PR #6 y también aparecerá con ese redespliegue.
+Las cuatro operaciones de gastos e historial requieren JWT. La operación de novedades (US40) es pública y usa el mismo código de éxito para correos nuevos y repetidos. El 28 de noviembre [OpenAPI público](https://cravewallet-api-av2.onrender.com/v3/api-docs) devolvió HTTP 200 con las 27 operaciones del inventario, incluidas las cinco de la tabla 181. La figura TB2-4 muestra [Swagger UI](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html) en Render.
 
-**[COMPLETAR: capturas de Swagger UI ejecutando las cuatro operaciones con la cuenta de prueba en el servicio desplegado]**
+![Swagger UI del backend público de CraveWallet](evidence/tb2/swagger-publico.jpg)
+
+*Figura TB2-4. Documentación interactiva del API público.*
+
+*Fuente: captura de Swagger UI en Render, 28 de noviembre de 2026 (hora de Lima).*
+
+Las [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json) registran el flujo de Delivery con una cuenta ficticia. El alta devolvió 201, la edición del importe a S/ 17.50 devolvió 200 y el listado mostró el importe nuevo. El borrado devolvió 204 y el gasto dejó de aparecer. El historial de una suscripción nueva respondió 200, identificó USD y devolvió cero ciclos, conforme a su fecha futura de cobro. Los casos con ciclos históricos y variación se sustentan en la suite de la tabla 180. La verificación pública consultó el contrato de US40. Los casos de registro y duplicados se sustentan en las pruebas del repositorio.
+
+
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3 se prepararon los cambios de configuración necesarios para el despliegue. El despliegue mismo requiere acceso a Render, que tiene el equipo. La tabla 182 resume cada paso y su estado.
+La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de noviembre de 2026 (hora de Lima) y el estado de la publicación final.
 
 *Tabla 182. Pasos de despliegue del Sprint 3.*
 
 | Paso | Componente | Acción | Estado |
 | :---: | --- | --- | --- |
-| 1 | Backend | Integrar en `develop` los PR #3, #4 y #5 y redesplegar `cravewallet-api-av2`. Flyway aplica V6 al arrancar. | PR integrados el 26/11/2026. Redespliegue: **[COMPLETAR: fecha y captura del despliegue]** |
-| 2 | Backend | Definir `FLUTTER_WEB_ORIGIN` en Render con el origen de Flutter Web, sin `/` final. | **[COMPLETAR]** |
-| 3 | Flutter Web | Integrar los PR #2 a #7 y publicar con `API_BASE_URL=https://cravewallet-api-av2.onrender.com`. | Publicado en GitHub Pages en <https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/> mediante el workflow `deploy-pages.yml`, que se ejecuta con cada push a `develop`. La última publicación, del 28/11/2026, incluye el PR #7. Para iniciar sesión contra el API faltan los pasos 1 y 2; mientras tanto, la app funciona en modo demostración. |
-| 4 | Android | Compilar el APK de Flutter y distribuirlo para pruebas. | **Publicado en Firebase App Distribution el 28/11/2026.** Versión 1.0.0 (build 1), commit `e544b90`, [compilación de GitHub Actions](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46118288698). SHA-256: `347f36fb5ac4157dc7415370631969f761eeccaf0a898e4ea03bb9383cc3614e`. Pendiente la verificación de la instalación en un dispositivo físico y el registro del modelo y la versión de Android. |
-| 5 | Landing | Publicar en Vercel la i18n, los términos y la sección de videos mediante el PR `develop → main`. | **[COMPLETAR]** |
-| 6 | Backend y landing | Integrar US40 y US32 en `develop` (Backend PR #6 y Landing PR #2); al redesplegar el backend, Flyway aplica V7. En Vercel, `CRAVEWALLET_API_URL` es opcional: si no se define, el landing usa `https://cravewallet-api-av2.onrender.com`. | PR integrados el 27/11/2026. Redespliegue del backend y publicación del landing: **[COMPLETAR]** |
+| 1 | Backend | Publicar el incremento del Sprint 3 en Render. | Health HTTP 200 (UP), Swagger HTTP 200 y las 27 operaciones en OpenAPI. Las rutas de edición y eliminación de gastos y el historial respondieron a la prueba autenticada. |
+| 2 | Backend | Autorizar el origen publicado de Flutter Web. | La solicitud OPTIONS desde el origen de GitHub Pages devolvió HTTP 200 con el origen exacto y la cabecera de métodos incluyó DELETE. |
+| 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. Se verificó el recorrido web en modo demostración y, por separado, el origen CORS del cliente. |
+| 4 | Android | Distribuir el APK de Flutter. | **Publicado en Firebase App Distribution**. Versión 1.0.0 (build 3), commit `38f5347`. La [ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166) confirmó la compilación y la subida. El APK del artefacto `CraveWallet-Android-3` coincide con su `SHA256SUMS.txt`: `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`. La instalación en teléfono físico queda pendiente. |
+| 5 | Landing | Publicar en Vercel la versión del Sprint 3. | El sitio público respondió HTTP 200. La producción continúa en `634f5e7`, con el APK de TB1. La publicación de las funciones integradas en `develop` queda pendiente. |
+| 6 | Backend y landing | Integrar US32 y US40. | Backend PR #6 y Landing PR #2 integrados en sus respectivas ramas `develop`. OpenAPI público incluye el servicio de US40. El FAQ y el formulario de novedades siguen pendientes en la landing de producción. |
 
-*Fuente: elaboración del equipo Gastify.*
+*Fuente: [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json), acciones de GitHub y [despliegues de Vercel](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/deployments).*
+
+La figura TB2-5 registra la versión de la landing accesible públicamente durante la comprobación.
+
+![Landing pública de CraveWallet](evidence/tb2/landing-publicada.jpg)
+
+*Figura TB2-5. Landing de producción de CraveWallet.*
+
+*Fuente: captura de la landing de Vercel, 28 de noviembre de 2026 (hora de Lima).*
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -1778,7 +1808,9 @@ Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los re
 | Roman Zeballos, Sebastian Jared | `Chebas19` | 2 | 1 | 6 | 6 | 8 |
 | Sejuro Medina, Mario Gabriel | `maghetthi` | 0 | 0 | 0 | 0 | 0 |
 
-*Fuente: `git log --remotes --no-merges --since=2026-11-14` sobre los cinco repositorios, conteo al 28 de noviembre de 2026 que incluye el commit de este pull request. **[COMPLETAR: actualizar al cierre del Sprint 3]***
+*Fuente: historial Git de los cinco repositorios. La tabla 183 conserva el conteo utilizado para el cierre documental del Sprint 3 y la tabla 184 identifica los PR correspondientes.*
+
+La tabla 184 enlaza el trabajo integrado durante el sprint.
 
 *Tabla 184. Pull requests del Sprint 3.*
 
@@ -1809,7 +1841,7 @@ Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los re
 
 *Fuente: pull requests de la organización en GitHub.*
 
-Al corte del 28 de noviembre de 2026, tres integrantes registran commits en el Sprint 3. Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, completó US32 y US40 en el landing y en el backend, integró las ramas pendientes de AV2, publicó Flutter Web en GitHub Pages y completó en Flutter las nueve historias restantes del backlog. Anghelo Faustino llevó US29, US37 y US30 a Kotlin y revisó las pantallas de Flutter con pruebas de widget, que encontraron tres fallos de interfaz corregidos en el PR #5. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3 en el informe. Alexander Aliaga y Mario Sejuro no registran commits en este periodo. Para que la matriz LACX (tabla 177) refleje el aporte de todo el equipo, falta registrar el despliegue, la validación y la redacción restantes. **[COMPLETAR: interpretación final del equipo sobre la distribución del trabajo del Sprint 3]**
+Al corte del 28 de noviembre de 2026, tres integrantes registran commits en el Sprint 3. Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, completó US32 y US40 en el landing y en el backend, integró las ramas pendientes de AV2, publicó Flutter Web en GitHub Pages y completó en Flutter las nueve historias restantes del backlog. Anghelo Faustino llevó US29, US37 y US30 a Kotlin y revisó las pantallas de Flutter con pruebas de widget, que encontraron tres fallos de interfaz corregidos en el PR #5. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3 en el informe. Alexander Aliaga y Mario Sejuro no registran commits en este periodo. Para que la matriz LACX (tabla 177) refleje el aporte de todo el equipo, falta registrar el despliegue, la validación y la redacción restantes.
 
 ## 4.3. Validation Interviews
 
@@ -1851,20 +1883,16 @@ La tabla 185 detalla los elementos del landing page, los cinco escenarios de flu
 
 ### 4.3.2. Registro de Entrevistas
 
-La tabla 186 presenta la estructura de registro para las entrevistas de validación realizadas con representantes del **Segmento 1 (Estudiante Universitario Digital)** y del **Segmento 2 (Profesional Joven Activo)**, consignando los metadatos del entrevistado, captura de cuadro del video, enlace y marcas de tiempo (*timing*), y el resumen descriptivo de sus apreciaciones al interactuar con el landing page y la aplicación móvil.
+El equipo tiene previsto validar la aplicación con participantes de los dos segmentos. La tabla 186 registra el estado de esta actividad al corte de TB2.
 
-*Tabla 186. Registro de entrevistas de validación de AV2 por segmento objetivo.*
+*Tabla 186. Estado de las entrevistas de validación por segmento.*
 
-| Entrevista # | Segmento objetivo | Nombres y apellidos | Edad | Distrito | Captura de cuadro de video | URL del video y Timing (inicio – duración) | Resumen descriptivo de apreciaciones sobre las tareas asignadas |
-| :---: | --- | --- | :---: | --- | --- | --- | --- |
-| **Entrevista 1** | Segmento 1: Estudiante Universitario Digital (18–25 años) | **[COMPLETAR: nombres y apellidos del entrevistado 1]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 1 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, si completó el alta de suscripción sin ayuda, su interpretación del monto en PEN, del presupuesto de delivery y del plan Premium]** |
-| **Entrevista 2** | Segmento 1: Estudiante Universitario Digital (18–25 años) | **[COMPLETAR: nombres y apellidos del entrevistado 2]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 2 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, observaciones de usabilidad y valoración de las alertas y del ahorro estimado]** |
-| **Entrevista 3** | Segmento 1: Estudiante Universitario Digital (18–25 años) | **[COMPLETAR: nombres y apellidos del entrevistado 3]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 3 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, observaciones sobre el landing page y disposición de uso frente a sus métodos actuales]** |
-| **Entrevista 4** | Segmento 2: Profesional Joven Activo (25–32 años) | **[COMPLETAR: nombres y apellidos del entrevistado 4]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 4 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, evaluación de la conversión USD/PEN, búsqueda de suscripciones y checkout con Mercado Pago]** |
-| **Entrevista 5** | Segmento 2: Profesional Joven Activo (25–32 años) | **[COMPLETAR: nombres y apellidos del entrevistado 5]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 5 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, percepción de los subtotales por categoría, presupuesto de delivery y valor de Premium a S/ 9.99]** |
-| **Entrevista 6** | Segmento 2: Profesional Joven Activo (25–32 años) | **[COMPLETAR: nombres y apellidos del entrevistado 6]** | **[COMPLETAR: edad]** | **[COMPLETAR: distrito]** | **[COMPLETAR: insertar captura de pantalla de la entrevista 6 mostrando al usuario interactuando con la app]** | **URL:** **[COMPLETAR: enlace YouTube / OneDrive]**<br>**Inicio:** **[COMPLETAR: hh:mm:ss]**<br>**Duración:** **[COMPLETAR: mm:ss]** | **[COMPLETAR: síntesis de cómo ejecutó los 5 flujos, dificultades encontradas y recomendaciones de mejora expresadas por el participante]** |
+| Segmento | Sesiones previstas | Estado |
+| --- | :---: | --- |
+| Estudiante Universitario Digital | 3 | Entrevistas pendientes de realizar y registrar. |
+| Profesional Joven Activo | 3 | Entrevistas pendientes de realizar y registrar. |
 
-*Fuente: elaboración del equipo Gastify.*
+*Fuente: protocolo de validación del equipo Gastify, sección 4.3.1.*
 
 ### 4.3.3. Evaluaciones según heurísticas
 
@@ -1876,9 +1904,9 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 - **Curso:** `1ACC0238` — Aplicaciones para dispositivos móviles
 - **NRC:** `4950`
 - **Auditor:** Equipo Gastify (Mario Gabriel Sejuro Medina, Anghelo Edwin Faustino Hurtado, Sebastian Jared Roman Zeballos, Josué Francisco Carpio Peña y Alexander Aliaga)
-- **Cliente(s):** **[COMPLETAR: nombres de las personas que participan en la sesión de evaluación heurística]**
+- **Modalidad:** inspección técnica de la landing publicada y del recorrido web de demostración. Las sesiones con participantes se registrarán en la sección 4.3.2.
 - **Site o App a evaluar:** CraveWallet — Landing Page (`https://cravewallet-landing.vercel.app/es`), Aplicación Android nativa en Kotlin (`CraveWallet-Mobile`) y Aplicación móvil multiplataforma en Flutter (`CraveWallet-Flutter`)
-- **Fecha:** **[COMPLETAR: fecha de realización de la evaluación heurística]**
+- **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima).
 
 #### Tareas a evaluar
 
@@ -1912,46 +1940,42 @@ La tabla 187 define la escala de severidad de 1 a 4 utilizada para clasificar ca
 
 #### Tabla resumen de problemas identificados
 
-La tabla 188 consolida los problemas de usabilidad, diseño inclusivo o arquitectura de información registrados durante la sesión de evaluación heurística.
+La tabla 188 recoge problemas observados durante la inspección de la landing publicada. Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
 
-*Tabla 188. Tabla resumen de problemas identificados en la evaluación heurística.*
+*Tabla 188. Problemas observados en la inspección heurística de TB2.*
 
-| # | Problema | Escala de severidad (1–4) | Heurística / Principio violada(o) |
-| :---: | --- | :---: | --- |
-| 1 | **[COMPLETAR: título breve del problema #1 detectado en las sesiones de evaluación]** | **[COMPLETAR: 1 / 2 / 3 / 4]** | **[COMPLETAR: p. ej., Visibilidad del estado del sistema / Consistencia y estándares / Prevención de errores]** |
-| 2 | **[COMPLETAR: título breve del problema #2 detectado en las sesiones de evaluación]** | **[COMPLETAR: 1 / 2 / 3 / 4]** | **[COMPLETAR: heurística o principio violado]** |
-| 3 | **[COMPLETAR: título breve del problema #3 detectado en las sesiones de evaluación]** | **[COMPLETAR: 1 / 2 / 3 / 4]** | **[COMPLETAR: heurística o principio violado]** |
-| 4 | **[COMPLETAR: título breve del problema #4 detectado en las sesiones de evaluación]** | **[COMPLETAR: 1 / 2 / 3 / 4]** | **[COMPLETAR: heurística o principio violado]** |
+| # | Problema | Severidad | Heurística o principio |
+| --- | --- | :---: | --- |
+| 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. |
+| 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. |
+| 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. |
 
-*Fuente: elaboración del equipo Gastify a partir de las sesiones de evaluación heurística de AV2.*
+*Fuente: inspección de la landing pública del 28 de noviembre y comparación con el corte de código de TB2.*
 
 #### Descripción de problemas
 
-La tabla 189 desarrolla la ficha detallada de cada problema listado en la tabla resumen, incluyendo severidad, heurística violada, explicación del hallazgo, captura de pantalla con anotaciones y recomendación accionable.
+La tabla 189 detalla el impacto y la corrección de cada hallazgo.
 
-*Tabla 189. Fichas descriptivas de problemas de la evaluación heurística.*
+*Tabla 189. Fichas de problemas de la inspección heurística.*
 
-| Campo | PROBLEMA #1 | PROBLEMA #2 | PROBLEMA #3 | PROBLEMA #4 |
-| --- | --- | --- | --- | --- |
-| **Título** | **[COMPLETAR: nombre del problema #1]** | **[COMPLETAR: nombre del problema #2]** | **[COMPLETAR: nombre del problema #3]** | **[COMPLETAR: nombre del problema #4]** |
-| **Severidad** | **[COMPLETAR: nivel 1–4]** | **[COMPLETAR: nivel 1–4]** | **[COMPLETAR: nivel 1–4]** | **[COMPLETAR: nivel 1–4]** |
-| **Heurística violada** | **[COMPLETAR: nombre de la heurística o principio]** | **[COMPLETAR: nombre de la heurística o principio]** | **[COMPLETAR: nombre de la heurística o principio]** | **[COMPLETAR: nombre de la heurística o principio]** |
-| **Problema** | **[COMPLETAR: explicación detallada de en qué consiste el problema #1 y cómo afectó al usuario durante la tarea]** | **[COMPLETAR: explicación detallada del problema #2]** | **[COMPLETAR: explicación detallada del problema #3]** | **[COMPLETAR: explicación detallada del problema #4]** |
-| **Captura de pantalla** | **[COMPLETAR: insertar imagen con anotaciones visuales señalando el problema #1]** | **[COMPLETAR: insertar imagen con anotaciones visuales señalando el problema #2]** | **[COMPLETAR: insertar imagen con anotaciones visuales señalando el problema #3]** | **[COMPLETAR: insertar imagen con anotaciones visuales señalando el problema #4]** |
-| **Recomendación** | **[COMPLETAR: acción concreta de diseño o código propuesta para corregir el problema #1]** | **[COMPLETAR: acción concreta propuesta para corregir el problema #2]** | **[COMPLETAR: acción concreta propuesta para corregir el problema #3]** | **[COMPLETAR: acción concreta propuesta para corregir el problema #4]** |
+| # | Evidencia y efecto | Recomendación |
+| --- | --- | --- |
+| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. |
+| 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. |
+| 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. |
 
-*Fuente: elaboración del equipo Gastify siguiendo el formato del Anexo E.*
+*Fuente: captura pública, inventario de despliegue de la tabla 182 y código de la landing.*
 
-#### Videos de validación y presentación de AV2
+#### Videos finales de TB2
 
-Conforme a los lineamientos de la sección 4.3 del enunciado del curso, la entrega AV2 comprende tres grabaciones en video (alojadas en OneDrive y YouTube): el **Video App Validation** (con las entrevistas de validación en cámara y pantalla de cada segmento), el **Video About-the-Product** (primera versión con el problema, propuesta de valor y recorrido de funcionalidades de CraveWallet) y el **Video About-the-Team** (primera versión con la presentación y aportes de los cinco integrantes en el Sprint 2). La tabla 190 estructura el registro de enlaces, duración, secuencia de tiempos (*timing*) y capturas de cada video.
+La tabla 190 registra el estado de las grabaciones solicitadas para la entrega.
 
-*Tabla 190. Registro de videos requeridos en la entrega AV2.*
+*Tabla 190. Estado de los videos finales de TB2.*
 
-| Video requerido | Descripción de contenido y secuencia (*Timing*) | Captura de cuadro del video | URL en OneDrive | URL en YouTube | Duración total |
-| --- | --- | --- | --- | --- | :---: |
-| **1. Video App Validation** | Consolidado de las entrevistas de validación con usuarios de los Segmentos 1 y 2 interactuando con el landing page y las aplicaciones móviles, seguido de las conclusiones del equipo.<br>- `00:00` Introducción y objetivos de validación<br>- **[COMPLETAR: hh:mm:ss]** Entrevistas Segmento 1 (Estudiantes)<br>- **[COMPLETAR: hh:mm:ss]** Entrevistas Segmento 2 (Profesionales)<br>- **[COMPLETAR: hh:mm:ss]** Hallazgos heurísticos y conclusiones | **[COMPLETAR: insertar captura de cuadro del Video App Validation]** | **[COMPLETAR: URL pública de OneDrive del Video App Validation]** | **[COMPLETAR: URL pública de YouTube del Video App Validation]** | **[COMPLETAR: mm:ss]** |
-| **2. Video About-the-Product (v1)** | Presentación del problema de los cobros recurrentes silenciosos y gastos de delivery, propuesta de valor de CraveWallet, demostración del landing page y recorrido en vivo de las aplicaciones móviles (suscripciones, conversión USD/PEN, delivery y plan Premium con Mercado Pago).<br>- `00:00` Problema y segmentos objetivo<br>- **[COMPLETAR: hh:mm:ss]** Recorrido del Landing Page<br>- **[COMPLETAR: hh:mm:ss]** Demostración de la aplicación móvil y backend<br>- **[COMPLETAR: hh:mm:ss]** Flujo Premium con Mercado Pago y cierre | **[COMPLETAR: insertar captura de cuadro del Video About-the-Product]** | **[COMPLETAR: URL pública de OneDrive del Video About-the-Product]** | **[COMPLETAR: URL pública de YouTube del Video About-the-Product]** | **[COMPLETAR: mm:ss]** |
-| **3. Video About-the-Team (v1)** | Presentación de la startup Gastify y participación individual en cámara de los cinco integrantes explicando su rol, las tareas asumidas en los Sprints 1 y 2, los aprendizajes técnicos (incluyendo Mercado Pago, Flutter, Kotlin y Spring Boot) y las lecciones de trabajo colaborativo.<br>- `00:00` Presentación del equipo Gastify<br>- **[COMPLETAR: hh:mm:ss]** Mario Gabriel Sejuro Medina<br>- **[COMPLETAR: hh:mm:ss]** Anghelo Edwin Faustino Hurtado<br>- **[COMPLETAR: hh:mm:ss]** Sebastian Jared Roman Zeballos<br>- **[COMPLETAR: hh:mm:ss]** Josué Francisco Carpio Peña<br>- **[COMPLETAR: hh:mm:ss]** Alexander Aliaga | **[COMPLETAR: insertar captura de cuadro del Video About-the-Team]** | **[COMPLETAR: URL pública de OneDrive del Video About-the-Team]** | **[COMPLETAR: URL pública de YouTube del Video About-the-Team]** | **[COMPLETAR: mm:ss]** |
+| Video | Estado al corte de la revisión |
+| --- | --- |
+| App Validation | Pendiente de grabación y publicación. |
+| About-the-Product | Pendiente de grabación y publicación. |
+| About-the-Team | Pendiente de grabación y publicación. |
 
-*Fuente: elaboración del equipo Gastify.*
+*Fuente: estado comunicado por el equipo para el cierre de TB2.*
