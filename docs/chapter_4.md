@@ -1612,6 +1612,8 @@ En el corte final, [Flutter CI](https://github.com/1ACC0238-2620-4950-Gastify-Cr
 
 Estas pruebas no reemplazan la verificación en un dispositivo físico, que se registra en la sección 4.2.3.6.
 
+La revisión del código de Flutter identificó dos criterios adicionales. El [PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10) incorpora el aviso de presupuesto desde el 80 % (US38) y prueba los valores por debajo y en el umbral, el exceso y la ausencia de un límite. El [PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11) incorpora el importe estimado en soles para los avisos de cobros en USD con cotización fechada (US36). Los dos cambios están en revisión en GitHub.
+
 ##### Especificaciones de aceptación en Gherkin (`.feature`) del Sprint 3
 
 ```gherkin
@@ -1739,6 +1741,8 @@ En Flutter Web se abrió desde Inicio el detalle de una suscripción de demostra
 
 La prueba de instalación y el recorrido de gastos e historial en un dispositivo físico siguen pendientes. El registro de esa prueba debe incluir la versión del APK, su SHA-256, el modelo y la versión de Android.
 
+La aplicación Kotlin conserva el identificador del evento del calendario y lo usa cuando se cancela una suscripción. En Flutter, la creación abre el calendario del dispositivo y el cliente no conserva un identificador del evento. La eliminación automática del evento nativo (US13) queda pendiente para Flutter.
+
 
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
@@ -1781,7 +1785,7 @@ La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de n
 | 2 | Backend | Autorizar el origen publicado de Flutter Web. | La solicitud OPTIONS desde el origen de GitHub Pages devolvió HTTP 200 con el origen exacto y la cabecera de métodos incluyó DELETE. |
 | 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. Se verificó el recorrido web en modo demostración y, por separado, el origen CORS del cliente. |
 | 4 | Android | Distribuir el APK de Flutter. | **Publicado en Firebase App Distribution**. Versión 1.0.0 (build 3), commit `38f5347`. La [ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166) confirmó la compilación y la subida. El APK del artefacto `CraveWallet-Android-3` coincide con su `SHA256SUMS.txt`: `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`. La instalación en teléfono físico queda pendiente. |
-| 5 | Landing | Publicar en Vercel la versión del Sprint 3. | El sitio público respondió HTTP 200. La producción continúa en `634f5e7`, con el APK de TB1. La publicación de las funciones integradas en `develop` queda pendiente. |
+| 5 | Landing | Publicar en Vercel la versión del Sprint 3. | El sitio público respondió HTTP 200. La producción continúa en `634f5e7`, con el APK de TB1. El [PR de publicación #3](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3) tiene una vista previa de Vercel aprobada. En local se comprobó que `/es` y `/en` muestran el FAQ, el formulario de novedades y el acceso a Flutter Web. |
 | 6 | Backend y landing | Integrar US32 y US40. | Backend PR #6 y Landing PR #2 integrados en sus respectivas ramas `develop`. OpenAPI público incluye el servicio de US40. El FAQ y el formulario de novedades siguen pendientes en la landing de producción. |
 
 *Fuente: [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json), acciones de GitHub y [despliegues de Vercel](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/deployments).*
