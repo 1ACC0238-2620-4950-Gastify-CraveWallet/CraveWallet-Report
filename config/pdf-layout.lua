@@ -34,6 +34,8 @@ function Table(tbl)
   elseif head:match('Epic ID') then widths = {0.12, 0.26, 0.62}
   elseif head:match('Característica') and n == 3 then widths = {0.46, 0.12, 0.42}
   elseif head:match('Value Object') and n == 3 then widths = {0.30, 0.38, 0.32}
+  elseif n == 4 and head:match('Token') and head:match('HEX') then widths = {0.34, 0.13, 0.12, 0.41}
+  elseif n == 4 and head:match('Paso') and head:match('Componente') then widths = {0.09, 0.19, 0.23, 0.49}
   elseif landscape then widths = {0.16, 0.21, 0.21, 0.21, 0.21}
   end
   for i = 1, n do tbl.colspecs[i] = {pandoc.AlignLeft, widths[i] or 1/n} end
@@ -134,6 +136,9 @@ function Image(img)
   -- Team photos are the only chapter_1 images sized as portraits.
   local photo = img.src:match('chapter_1/') and not img.src:match('lean%-ux%-canvas')
   local size = photo and 'width=1.55in,height=2.15in' or 'width=6.25in,height=6.8in'
+  if img.src:match('^images/chapter_3/swatches/') then
+    size = 'width=12mm,height=4mm'
+  end
   return pandoc.RawInline('latex', '\\includegraphics[' .. size .. ',keepaspectratio]{\\detokenize{' .. path .. '}}')
 end
 
