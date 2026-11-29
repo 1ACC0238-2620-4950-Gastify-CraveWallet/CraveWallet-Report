@@ -57,11 +57,11 @@ La tabla 102 presenta los colores base de fondos y superficies.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-background` | `#F8FAFC` | ![Muestra #F8FAFC](images/chapter_3/swatches/f8fafc.png) | Fondo general de pantallas |
-| `color-surface` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Tarjetas, modales, Bottom Sheet |
-| `color-surface-variant` | `#EEF2F7` | ![Muestra #EEF2F7](images/chapter_3/swatches/eef2f7.png) | Fondos de secciones colapsadas, chips |
-| `color-on-surface` | `#0F172A` | ![Muestra #0F172A](images/chapter_3/swatches/0f172a.png) | Texto principal sobre fondos claros |
-| `color-on-surface-variant` | `#64748B` | ![Muestra #64748B](images/chapter_3/swatches/64748b.png) | Texto secundario, subtítulos, fechas |
+| `color-background` | `#F8FAFC` | ![Muestra #F8FAFC](images/chapter_3/swatches/f8fafc.png){width=12mm height=4mm} | Fondo general de pantallas |
+| `color-surface` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png){width=12mm height=4mm} | Tarjetas, modales, Bottom Sheet |
+| `color-surface-variant` | `#EEF2F7` | ![Muestra #EEF2F7](images/chapter_3/swatches/eef2f7.png){width=12mm height=4mm} | Fondos de secciones colapsadas, chips |
+| `color-on-surface` | `#0F172A` | ![Muestra #0F172A](images/chapter_3/swatches/0f172a.png){width=12mm height=4mm} | Texto principal sobre fondos claros |
+| `color-on-surface-variant` | `#64748B` | ![Muestra #64748B](images/chapter_3/swatches/64748b.png){width=12mm height=4mm} | Texto secundario, subtítulos, fechas |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -73,11 +73,11 @@ La tabla 103 presenta los colores primarios de marca y estructura.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-primary` | `#3B4FD8` | ![Muestra #3B4FD8](images/chapter_3/swatches/3b4fd8.png) | Botones primarios, barra de navegación activa, encabezados |
-| `color-primary-container` | `#E0E4FF` | ![Muestra #E0E4FF](images/chapter_3/swatches/e0e4ff.png) | Fondo de chips seleccionados, estado activo de tarjeta |
-| `color-on-primary` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Texto e íconos sobre fondo primario |
-| `color-on-primary-container` | `#0A1172` | ![Muestra #0A1172](images/chapter_3/swatches/0a1172.png) | Texto sobre contenedores primarios |
-| `color-primary-dark` | `#2537B0` | ![Muestra #2537B0](images/chapter_3/swatches/2537b0.png) | Estado pressed de botones primarios |
+| `color-primary` | `#3B4FD8` | ![Muestra #3B4FD8](images/chapter_3/swatches/3b4fd8.png){width=12mm height=4mm} | Botones primarios, barra de navegación activa, encabezados |
+| `color-primary-container` | `#E0E4FF` | ![Muestra #E0E4FF](images/chapter_3/swatches/e0e4ff.png){width=12mm height=4mm} | Fondo de chips seleccionados, estado activo de tarjeta |
+| `color-on-primary` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png){width=12mm height=4mm} | Texto e íconos sobre fondo primario |
+| `color-on-primary-container` | `#0A1172` | ![Muestra #0A1172](images/chapter_3/swatches/0a1172.png){width=12mm height=4mm} | Texto sobre contenedores primarios |
+| `color-primary-dark` | `#2537B0` | ![Muestra #2537B0](images/chapter_3/swatches/2537b0.png){width=12mm height=4mm} | Estado pressed de botones primarios |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -89,9 +89,9 @@ La tabla 104 presenta los colores de acento para alertas y llamadas a la acción
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-accent` | `#F97316` | ![Muestra #F97316](images/chapter_3/swatches/f97316.png) | FAB, badges de alerta, etiqueta "Cobro mañana" |
-| `color-accent-container` | `#FFF0E0` | ![Muestra #FFF0E0](images/chapter_3/swatches/fff0e0.png) | Fondo de tarjetas con Billing Alert activo |
-| `color-on-accent` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Íconos y texto sobre fondo acento |
+| `color-accent` | `#F97316` | ![Muestra #F97316](images/chapter_3/swatches/f97316.png){width=12mm height=4mm} | FAB, badges de alerta, etiqueta "Cobro mañana" |
+| `color-accent-container` | `#FFF0E0` | ![Muestra #FFF0E0](images/chapter_3/swatches/fff0e0.png){width=12mm height=4mm} | Fondo de tarjetas con Billing Alert activo |
+| `color-on-accent` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png){width=12mm height=4mm} | Íconos y texto sobre fondo acento |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -103,10 +103,10 @@ La tabla 105 presenta los colores semánticos de los estados del sistema.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-success` | `#22C55E` | ![Muestra #22C55E](images/chapter_3/swatches/22c55e.png) | Suscripción activa, pago confirmado, conversión exitosa |
-| `color-warning` | `#FBBF24` | ![Muestra #FBBF24](images/chapter_3/swatches/fbbf24.png) | Renovación en 3-7 días |
-| `color-error` | `#EF4444` | ![Muestra #EF4444](images/chapter_3/swatches/ef4444.png) | Pago fallido, presupuesto excedido, suscripción vencida |
-| `color-info` | `#38BDF8` | ![Muestra #38BDF8](images/chapter_3/swatches/38bdf8.png) | Tipo de cambio actualizado, información neutral |
+| `color-success` | `#22C55E` | ![Muestra #22C55E](images/chapter_3/swatches/22c55e.png){width=12mm height=4mm} | Suscripción activa, pago confirmado, conversión exitosa |
+| `color-warning` | `#FBBF24` | ![Muestra #FBBF24](images/chapter_3/swatches/fbbf24.png){width=12mm height=4mm} | Renovación en 3-7 días |
+| `color-error` | `#EF4444` | ![Muestra #EF4444](images/chapter_3/swatches/ef4444.png){width=12mm height=4mm} | Pago fallido, presupuesto excedido, suscripción vencida |
+| `color-info` | `#38BDF8` | ![Muestra #38BDF8](images/chapter_3/swatches/38bdf8.png){width=12mm height=4mm} | Tipo de cambio actualizado, información neutral |
 
 *Fuente: elaboración del equipo Gastify.*
 
