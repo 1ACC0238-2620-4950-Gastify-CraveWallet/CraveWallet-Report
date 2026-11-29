@@ -1508,7 +1508,7 @@ El Sprint Backlog 3 descompone las historias de la tabla 176 en tareas de ingeni
 
 ![Tablero del Sprint 3 con diez tareas en Done y S3-T08 en To Review](images/chapter_4/TrelloSprint3.jpg)
 
-La tabla 178 registra las tareas del Sprint 3 y su estado.
+La tabla 178 registra las 19 tareas del Sprint 3 y su estado. El tablero público y la captura conservan S3-T01 a S3-T11. Las tareas S3-T12 a S3-T19 se documentan en la tabla con los PR de implementación.
 
 *Tabla 178. Sprint Backlog 3 y control de estado de tareas.*
 
@@ -1540,7 +1540,7 @@ Las diecinueve tareas suman **97 horas**. Las horas son estimaciones retrospecti
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
-En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en la aplicación Kotlin, se corrigieron los errores de lint de la aplicación Kotlin y se integró en `develop` el trabajo pendiente de AV2. Al cierre se completaron en Flutter las nueve historias restantes del backlog (`3f5be0d`). La tabla 179 lista los commits de implementación del periodo. Los commits de integración (*merge commits*) no se incluyen.
+En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en la aplicación Kotlin, se corrigieron los errores de lint de la aplicación Kotlin y se integró en `develop` el trabajo pendiente de AV2. Al cierre se implementaron en Flutter nueve historias adicionales del backlog (`3f5be0d`). La tabla 179 lista los commits de implementación del periodo. Los commits de integración (*merge commits*) no se incluyen.
 
 *Tabla 179. Commits de desarrollo del Sprint 3.*
 
@@ -1792,13 +1792,13 @@ La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de n
 | 1 | Backend | Publicar el incremento del Sprint 3 en Render. | Health HTTP 200 (UP), Swagger HTTP 200 y las 27 operaciones en OpenAPI. Las rutas de edición y eliminación de gastos y el historial respondieron a la prueba autenticada. |
 | 2 | Backend | Autorizar el origen publicado de Flutter Web. | El 28 de noviembre el preflight desde GitHub Pages devolvió HTTP 200 con el origen exacto y permitió DELETE. Otra comprobación en el mismo corte también recibió HTTP 200 y la cabecera de origen para el sitio estático histórico de Render. |
 | 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. El inicio de sesión y la recuperación de datos se comprobaron desde el navegador (figura TB2-6). |
-| 4 | Android | Distribuir el APK de Flutter. | **Publicado en Firebase App Distribution**. Versión 1.0.0 (build 3), commit `38f5347`. La [ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166) confirmó la compilación y la subida. El APK del artefacto `CraveWallet-Android-3` coincide con su `SHA256SUMS.txt`: `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`. La instalación en teléfono físico queda pendiente. |
+| 4 | Android | Distribuir el APK de Flutter. | **Build vigente: [1.0.0 (build 6) en Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019)**. Verificación histórica del archivo: versión 1.0.0 (build 3), commit `38f5347`. La [ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166) confirmó la compilación y la subida. El APK del artefacto `CraveWallet-Android-3` coincide con su `SHA256SUMS.txt`: `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`. La instalación en teléfono físico queda pendiente. |
 | 5 | Landing | Publicar en Vercel la versión del Sprint 3. | El sitio público respondió HTTP 200. La producción continúa en `634f5e7`, con el APK de TB1. El [PR de publicación #3](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3) tiene una vista previa de Vercel aprobada. La publicación sigue pendiente de confirmar los datos de soporte y privacidad de los términos. En local se comprobó que `/es` y `/en` muestran el FAQ, el formulario de novedades y el acceso a Flutter Web. |
 | 6 | Backend y landing | Integrar US32 y US40. | Backend PR #6 y Landing PR #2 integrados en sus respectivas ramas `develop`. OpenAPI público incluye el servicio de US40. El FAQ y el formulario de novedades siguen pendientes en la landing de producción. |
 
 *Fuente: [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json), acciones de GitHub y [despliegues de Vercel](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/deployments).*
 
-La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura TB2-6. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) se integró en `develop` para usar el backend de la compilación y mostrar un mensaje de conexión cuando el servidor no responde. GitHub Actions publicó el corte `caf77ab` en [GitHub Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448034) y completó la subida del APK build 6 a [Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). La tabla 182 conserva los datos del build 3 con el SHA-256 cotejado.
+La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura TB2-6. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) se integró en `develop` para usar el backend de la compilación y mostrar un mensaje de conexión cuando el servidor no responde. GitHub Actions publicó el corte `caf77ab` en [GitHub Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448034) y completó la subida del APK build 6 a [Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). La tabla 182 distingue el build 6 disponible del build 3 con SHA-256 cotejado. La instalación física y el SHA-256 del build 6 siguen pendientes de verificación.
 
 La figura TB2-5 registra la versión de la landing accesible públicamente durante la comprobación.
 
@@ -1824,7 +1824,7 @@ Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los re
 
 *Fuente: historial Git de los cinco repositorios. La tabla 183 conserva el conteo utilizado para el cierre documental del Sprint 3 y la tabla 184 identifica los PR correspondientes.*
 
-La tabla 184 enlaza el trabajo integrado durante el sprint.
+La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre del 28 de noviembre.
 
 *Tabla 184. Pull requests del Sprint 3.*
 
@@ -1852,10 +1852,14 @@ La tabla 184 enlaza el trabajo integrado durante el sprint.
 | `CraveWallet-Report` | #34 | Estado de integración de US32 y US40 | `Chebas19` | Integrado |
 | `CraveWallet-Flutter` | #6 | Ruta relativa de CanvasKit para GitHub Pages | `Chebas19` | Integrado |
 | `CraveWallet-Flutter` | #7 | Historias restantes del backlog | `Chebas19` | Integrado |
+| `CraveWallet-Flutter` | [#10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10) | Aviso cuando el gasto alcanza el 80 % del presupuesto (US38) | `AlexanderAliaga19` | Integrado |
+| `CraveWallet-Flutter` | [#11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11) | Importe estimado en soles para el aviso de renovación (US36) | `AlexanderAliaga19` | Integrado |
+| `CraveWallet-Flutter` | [#12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) | URL del backend y mensaje ante fallos de conexión | `AlexanderAliaga19` | Integrado |
+| `CraveWallet-Report` | [#38](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pull/38) | Evidencia de pruebas, ejecución y despliegue de TB2 | `AlexanderAliaga19` | Integrado |
 
 *Fuente: pull requests de la organización en GitHub.*
 
-Al corte del 28 de noviembre de 2026, tres integrantes registran commits en el Sprint 3. Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, completó US32 y US40 en el landing y en el backend, integró las ramas pendientes de AV2, publicó Flutter Web en GitHub Pages y completó en Flutter las nueve historias restantes del backlog. Anghelo Faustino llevó US29, US37 y US30 a Kotlin y revisó las pantallas de Flutter con pruebas de widget, que encontraron tres fallos de interfaz corregidos en el PR #5. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3 en el informe. Alexander Aliaga y Mario Sejuro no registran commits en este periodo. Para que la matriz LACX (tabla 177) refleje el aporte de todo el equipo, falta registrar el despliegue, la validación y la redacción restantes.
+Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40 y publicó Flutter Web en GitHub Pages. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10, #11 y #12 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
 
 ## 4.3. Validation Interviews
 
