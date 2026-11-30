@@ -30,6 +30,7 @@ La tabla 1 registra las versiones del informe, su fecha, su autor y los cambios 
 | TB2 — US32, US40 y correcciones de integración | 27/11/2026 | Sebastian Roman | Tareas S3-T12 a S3-T15, commits, pruebas, Gherkin y endpoint `POST /api/v1/launch-subscribers` de US32 y US40, y estado de integración de los pull requests (tablas 178–184). |
 | TB2 — backlog completo y Flutter Web | 28/11/2026 | Sebastian Roman | Tareas S3-T16 a S3-T19 con las nueve historias restantes del backlog en Flutter (US03, US04, US06, US11, US16, US18, US20, US34 y US35), sus pruebas y Gherkin, publicación de Flutter Web en GitHub Pages, Student Outcome, conclusiones y anexos de TB2. |
 | TB2 — verificación de ejecución y despliegue | 28/11/2026 | Alexander Aliaga | Comprobación de Flutter Web, API, OpenAPI, CORS y Firebase, evidencia HTTP de las operaciones nuevas y revisión heurística de la landing pública. |
+| TB2 — cierre técnico | 30/11/2026 | Josué Carpio | Actualización del Sprint Planning, tablero Trello y métricas de colaboración. Evidencia de la corrección de US29 y US37, migraciones en PostgreSQL, despliegue en Render y conexión del cliente Kotlin con el backend público. |
 
 *Fuente: elaboración del equipo Gastify*
 

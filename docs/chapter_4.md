@@ -1581,6 +1581,8 @@ El fallo `0da60a5` aparecía de forma intermitente en `SubscriptionIntegrationTe
 
 La corrección `e7aa121` surgió de una revisión independiente del PR #5. Esa revisión mostró que editar el monto de una suscripción cambiaba los cobros pasados: un ciclo de USD 10 a 3.70 pasaba de S/ 37.00 a S/ 74.00 después de cambiar el precio a USD 20. Ahora cada cobro pasado usa el monto y el calendario vigentes en su fecha.
 
+El 30/11/2026 se integró en `develop` del backend el [commit `e1844cb`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/commit/e1844cb). La reconstrucción de US29 y US37 se limita a las fechas para las que existen condiciones registradas de la suscripción. Una suscripción nueva con próxima fecha de cobro futura conserva el historial vacío aunque ya existan cotizaciones anteriores. Los ciclos históricos siguen usando el importe registrado para el período correspondiente.
+
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 Cada historia del Sprint 3 se valida con pruebas automatizadas en el backend (Spring Boot con MockMvc y H2) y en Flutter (`flutter_test` con `MockClient`). La tabla 180 relaciona las pruebas nuevas con las historias.
@@ -1624,6 +1626,10 @@ En el corte final, [Flutter CI](https://github.com/1ACC0238-2620-4950-Gastify-Cr
 Estas pruebas no reemplazan la verificación en un dispositivo físico, que se registra en la sección 4.2.3.6.
 
 La revisión del código de Flutter identificó dos criterios adicionales. El [PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10) incorpora el aviso de presupuesto desde el 80 % (US38) y prueba los valores por debajo y en el umbral, el exceso y la ausencia de un límite. El [PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11) incorpora el importe estimado en soles para los avisos de cobros en USD con cotización fechada (US36). Ambos cambios se integraron en `develop` y el [pipeline del corte `caf77ab`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448042) completó el análisis, las pruebas y la compilación web.
+
+**Verificación del 30/11/2026.** El backend `e1844cb` completó 90 pruebas con `mvnw verify`. Se ejecutaron también 36 pruebas de integración en cada instancia local de PostgreSQL 17.12 y 18.6, incluyendo historial cambiario, gastos, registro de correos y facturación con el proveedor simulado. Flyway aplicó V1–V7 a la base de prueba 18.6. El [build en GitHub Actions](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/actions/runs/46368243298) finalizó correctamente.
+
+En Android Kotlin, el [corte `b0867c4`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/b0867c4) completó **13 pruebas** con Gradle: nueve en `BackendIntegrationTest` y cuatro en `RemoteRecordsApiTest`. `realBackendRoundTrip` usó `CRAVE_LIVE_BACKEND=https://cravewallet-api-av2.onrender.com` y recorrió con una cuenta ficticia el registro, alta y edición de suscripción, consulta del recordatorio, presupuesto y registro idempotente de un gasto, renovación de la sesión y cierre de sesión. Las pruebas del historial y de edición y eliminación de gastos del cliente Kotlin utilizaron MockWebServer. Los verbos y rutas se cotejaron con el OpenAPI público. El recorrido visual en Android físico se registra por separado en la sección 4.2.3.6.
 
 ##### Especificaciones de aceptación en Gherkin (`.feature`) del Sprint 3
 
@@ -1795,6 +1801,8 @@ Las [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.jso
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
 La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de noviembre de 2026 (hora de Lima) y el estado de la publicación final.
+
+El [despliegue del 30/11/2026](https://dashboard.render.com/web/srv-dbrd11mi0phs73fgjomg/deploys/dep-dc6hmi15efls738tbcag) dejó activo el commit `e1844cb` del backend desde `develop`. Los logs del arranque confirmaron PostgreSQL 18.6 y el esquema Flyway en V7. Flyway registró un aviso de compatibilidad con esa versión y la aplicación arrancó correctamente. El endpoint de salud respondió `UP`, OpenAPI publicó 27 operaciones y el preflight para `DELETE` desde GitHub Pages devolvió 200 con el origen esperado.
 
 *Tabla 182. Pasos de despliegue del Sprint 3.*
 
