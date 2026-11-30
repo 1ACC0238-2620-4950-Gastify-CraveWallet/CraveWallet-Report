@@ -1506,9 +1506,11 @@ El Sprint Backlog 3 organiza el trabajo para explicar los cambios en los cobros 
 
 **Enlace público del tablero de Sprint Backlog 3 en Trello:** [CraveWallet – Sprint 3](https://trello.com/b/7kXm7rmW/cravewallet-sprint-3)
 
-![Tablero del Sprint 3 con diez tareas en Done y S3-T08 en To Review](images/chapter_4/TrelloSprint3.jpg)
+![Tablero del Sprint 3 con 23 tarjetas en Done y S3-T08 visible](images/chapter_4/TrelloSprint3-cierre.jpg)
 
-El tablero público, consultado el 30/11/2026, conserva las listas To Do, In Process, To Review y Done. Contiene diez tarjetas en Done y S3-T08 en To Review. Su actividad registra movimientos entre To Review y Done. La tabla 178 incorpora el cierre técnico de S3-T08 y registra también S3-T12 a S3-T23, pendientes de sincronización con Trello.
+*Figura TB2-2. Tablero del Sprint Backlog 3 en Trello después de la actualización del 30/11/2026.*
+
+El tablero público conserva las cuatro listas de seguimiento: To Do, In Process, To Review y Done. Al 30/11/2026, las 23 tarjetas de la tabla 178 están en Done. La actividad del tablero registra el movimiento de S3-T08 desde To Review. Las tarjetas S3-T12 a S3-T23 se incorporaron ese día para reflejar el trabajo ya integrado.
 
 *Tabla 178. Sprint Backlog 3 y control de estado de tareas.*
 
@@ -1525,22 +1527,22 @@ El tablero público, consultado el 30/11/2026, conserva las listas To Do, In Pro
 | 3 | Transversal | Calidad de la aplicación Android | [S3-T09](https://trello.com/c/Nf7wpfV2) | Corrección de lint en Jetpack Compose | Leer textos con `LocalResources` en 41 llamadas marcadas por lint (Mobile PR #3, `415c71b`). | 3 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US29 / US37 / US30 | Historial cambiario y gastos de delivery en Kotlin | [S3-T10](https://trello.com/c/PC2BXnxw) | Pantallas de Delivery e historial del tipo de cambio en la app Android | Lista de gastos con edición y eliminación en `DeliveryScreen`, tarjeta `ExchangeRateHistoryCard` en el detalle y consumo de los nuevos endpoints, con pruebas de API y de interfaz (Mobile PR #4, `1e17767`, `66c5bc0`). | 10 | Anghelo Faustino (`limozz05`) | Done |
 | 3 | US29 / US37 / US30 | Historial cambiario y gastos de delivery en Flutter | [S3-T11](https://trello.com/c/ImangQCM) | Pruebas de widget y corrección de fallos de interfaz | Pruebas de widget de Delivery y del historial; corrección de un controlador liberado antes de tiempo, del límite inferior del selector de fecha y del desbordamiento con texto al 180 % (Flutter PR #5, `11ca4af`). | 8 | Anghelo Faustino (`limozz05`) | Done |
-| 3 | US40 | Dejar mi correo para recibir novedades del lanzamiento | S3-T12 | Registro de correos en el API | `POST /api/v1/launch-subscribers` público, migración V7 con `launch_subscribers`, un registro por correo sin distinguir mayúsculas y respuesta `202` igual para correos nuevos y repetidos (Backend PR #6, `47780fd`). | 4 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US32 | Consultar preguntas frecuentes en el landing page | S3-T13 | Sección FAQ bilingüe | Cinco preguntas con `<details>` nativo, usable con teclado y lector de pantalla sin JavaScript, y enlace `#faq` en la barra de navegación (Landing PR #2, `6385387`). | 3 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US40 | Dejar mi correo para recibir novedades del lanzamiento | S3-T14 | Formulario de novedades conectado al API | Formulario con estados de éxito, correo inválido y error en inglés y español; la ruta `/api/newsletter` reenvía el correo al API y el middleware de idioma ya no redirige `/api/*` (Landing PR #2, `238ace0`). | 4 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US29 / US30 | Correcciones detectadas al integrar | S3-T15 | CORS de `DELETE` e historial de condiciones | Permitir `DELETE` en CORS para que Flutter Web elimine gastos (`45c102c`) y evitar el `409` cuando una suscripción se crea y se edita en el mismo instante (`0da60a5`), ambas en el Backend PR #6. | 3 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US04 / US34 / US06 | Registro y edición de suscripciones | S3-T16 | Catálogo, previsualización en soles y edición | Catálogo de 28 servicios con buscador que ignora tildes, previsualización en soles al ingresar un monto en USD y formulario de edición de monto, fecha de cobro, categoría y notas (Flutter PR #7, `3f5be0d`). | 8 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US11 / US16 / US35 | Detalle, conversión y cancelación | S3-T17 | Detalle desde el Dashboard, tipo de cambio con fecha y ahorro estimado | El detalle se abre desde el Dashboard y muestra el monto original, el equivalente en soles, la categoría, la renovación, el tipo de cambio y la fecha y hora de la cotización. La cancelación pide confirmación y muestra el ahorro potencial estimado (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US03 | Configurar mi moneda de referencia | S3-T18 | Moneda de referencia en el perfil | Opción del perfil con PEN preseleccionado y confirmación mediante `PATCH /api/v1/users/me` (Flutter PR #7, `3f5be0d`). | 2 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US18 / US20 | Catálogo de comercios y tendencia semanal | S3-T19 | Comercios frecuentes y tendencia de cuatro semanas | Sugerencias de 22 comercios de Lima al registrar un gasto, que también acepta un comercio escrito a mano, y tarjeta con el total de cada una de las últimas cuatro semanas (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US38 | Aviso de presupuesto mensual | S3-T20 | Aviso al alcanzar el 80 % del límite | Presentar el aviso desde el 80 % y probar el umbral y el exceso. ([Flutter PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10)). | — | Alexander Aliaga | Done |
-| 3 | US36 | Aviso de renovación | S3-T21 | Estimación fechada en PEN | Mostrar el importe estimado en soles para cobros en USD cuando hay cotización fechada. ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)). | — | Alexander Aliaga | Done |
-| 3 | Transversal | Conexión con el API | S3-T22 | URL de compilación y mensaje de conexión | Usar el backend configurado en la compilación y avisar si deja de responder. ([Flutter PR #12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12)). | — | Alexander Aliaga | Done |
-| 3 | US12 / US13 | Recordatorios en Android | S3-T23 | Gestión del evento nativo | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. ([Flutter PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13)). | — | Alexander Aliaga | Done |
+| 3 | US40 | Dejar mi correo para recibir novedades del lanzamiento | [S3-T12](https://trello.com/c/5cHi5kHM) | Registro de correos en el API | `POST /api/v1/launch-subscribers` público, migración V7 con `launch_subscribers`, un registro por correo sin distinguir mayúsculas y respuesta `202` igual para correos nuevos y repetidos (Backend PR #6, `47780fd`). | 4 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US32 | Consultar preguntas frecuentes en el landing page | [S3-T13](https://trello.com/c/jq2uAf4j) | Sección FAQ bilingüe | Cinco preguntas con `<details>` nativo, usable con teclado y lector de pantalla sin JavaScript, y enlace `#faq` en la barra de navegación (Landing PR #2, `6385387`). | 3 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US40 | Dejar mi correo para recibir novedades del lanzamiento | [S3-T14](https://trello.com/c/owXnE3rG) | Formulario de novedades conectado al API | Formulario con estados de éxito, correo inválido y error en inglés y español; la ruta `/api/newsletter` reenvía el correo al API y el middleware de idioma ya no redirige `/api/*` (Landing PR #2, `238ace0`). | 4 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US29 / US30 | Correcciones detectadas al integrar | [S3-T15](https://trello.com/c/K6AfQrms) | CORS de `DELETE` e historial de condiciones | Permitir `DELETE` en CORS para que Flutter Web elimine gastos (`45c102c`) y evitar el `409` cuando una suscripción se crea y se edita en el mismo instante (`0da60a5`), ambas en el Backend PR #6. | 3 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US04 / US34 / US06 | Registro y edición de suscripciones | [S3-T16](https://trello.com/c/KK3ZRxep) | Catálogo, previsualización en soles y edición | Catálogo de 28 servicios con buscador que ignora tildes, previsualización en soles al ingresar un monto en USD y formulario de edición de monto, fecha de cobro, categoría y notas (Flutter PR #7, `3f5be0d`). | 8 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US11 / US16 / US35 | Detalle, conversión y cancelación | [S3-T17](https://trello.com/c/yHOy5QF0) | Detalle desde el Dashboard, tipo de cambio con fecha y ahorro estimado | El detalle se abre desde el Dashboard y muestra el monto original, el equivalente en soles, la categoría, la renovación, el tipo de cambio y la fecha y hora de la cotización. La cancelación pide confirmación y muestra el ahorro potencial estimado (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US03 | Configurar mi moneda de referencia | [S3-T18](https://trello.com/c/9lsuoTqW) | Moneda de referencia en el perfil | Opción del perfil con PEN preseleccionado y confirmación mediante `PATCH /api/v1/users/me` (Flutter PR #7, `3f5be0d`). | 2 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US18 / US20 | Catálogo de comercios y tendencia semanal | [S3-T19](https://trello.com/c/vzsM5QQb) | Comercios frecuentes y tendencia de cuatro semanas | Sugerencias de 22 comercios de Lima al registrar un gasto, que también acepta un comercio escrito a mano, y tarjeta con el total de cada una de las últimas cuatro semanas (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US38 | Aviso de presupuesto mensual | [S3-T20](https://trello.com/c/F6leFmr8) | Aviso al alcanzar el 80 % del límite | Presentar el aviso desde el 80 % y probar el umbral y el exceso. ([Flutter PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10)). | — | Alexander Aliaga | Done |
+| 3 | US36 | Aviso de renovación | [S3-T21](https://trello.com/c/MqWgQGPf) | Estimación fechada en PEN | Mostrar el importe estimado en soles para cobros en USD cuando hay cotización fechada. ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)). | — | Alexander Aliaga | Done |
+| 3 | Transversal | Conexión con el API | [S3-T22](https://trello.com/c/OkZ9D2ue) | URL de compilación y mensaje de conexión | Usar el backend configurado en la compilación y avisar si deja de responder. ([Flutter PR #12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12)). | — | Alexander Aliaga | Done |
+| 3 | US12 / US13 | Recordatorios en Android | [S3-T23](https://trello.com/c/NKd1Yj9b) | Gestión del evento nativo | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. ([Flutter PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13)). | — | Alexander Aliaga | Done |
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog y los pull requests de los repositorios del proyecto.*
 
-Las 19 tareas con estimación suman **97 horas**. Las cuatro tareas añadidas al cierre se registran sin estimación de horas. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. La captura conserva S3-T08 en *To Review*. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182). S3-T12 a S3-T15 se agregaron el 27 de noviembre, después de la captura del tablero, y ese mismo día se integraron en `develop` mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T19 se agregaron el 28 de noviembre y se integraron en `develop` mediante el Flutter PR #7.
+Las 19 tareas con estimación suman **97 horas**. Las cuatro tareas añadidas al cierre se registran sin estimación de horas. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182), lo que respalda el cierre de S3-T08. S3-T12 a S3-T15 se integraron el 27 de noviembre mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T23 se integraron el 28 de noviembre mediante el Flutter PR #7 y los PR #10 a #13.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -1880,6 +1882,48 @@ Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El 
 | CraveWallet-Flutter | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/graphs/contributors) |
 | CraveWallet-Backend | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/graphs/contributors) |
 | CraveWallet-Report | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/graphs/contributors) |
+
+Las figuras TB2-7 a TB2-16 muestran las vistas de GitHub disponibles para el cierre del sprint. Pulse usa la opción de un mes y abarca del 29/10 al 29/11 de 2026. Contributors usa la opción del último mes, agrupa por semana y cuenta los commits de la rama predeterminada, excluidos los commits de integración. Para el conteo por integrante en el intervalo específico del sprint y los PR del cierre, véanse las tablas 183 y 184.
+
+![GitHub Pulse de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-pulse.jpg)
+
+*Figura TB2-7. GitHub Pulse de cravewallet-landing, captura del 30/11/2026.*
+
+![GitHub Contributors de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-contributors.jpg)
+
+*Figura TB2-8. GitHub Contributors de cravewallet-landing, captura del 30/11/2026.*
+
+![GitHub Pulse de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-pulse.jpg)
+
+*Figura TB2-9. GitHub Pulse de CraveWallet-Mobile, captura del 30/11/2026.*
+
+![GitHub Contributors de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-contributors.jpg)
+
+*Figura TB2-10. GitHub Contributors de CraveWallet-Mobile, captura del 30/11/2026.*
+
+![GitHub Pulse de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-pulse.jpg)
+
+*Figura TB2-11. GitHub Pulse de CraveWallet-Flutter, captura del 30/11/2026.*
+
+![GitHub Contributors de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-contributors.jpg)
+
+*Figura TB2-12. GitHub Contributors de CraveWallet-Flutter, captura del 30/11/2026.*
+
+![GitHub Pulse de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-pulse.jpg)
+
+*Figura TB2-13. GitHub Pulse de CraveWallet-Backend, captura del 30/11/2026.*
+
+![GitHub Contributors de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-contributors.jpg)
+
+*Figura TB2-14. GitHub Contributors de CraveWallet-Backend, captura del 30/11/2026.*
+
+![GitHub Pulse de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-pulse.jpg)
+
+*Figura TB2-15. GitHub Pulse de CraveWallet-Report, captura del 30/11/2026.*
+
+![GitHub Contributors de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-contributors.jpg)
+
+*Figura TB2-16. GitHub Contributors de CraveWallet-Report, captura del 30/11/2026.*
 
 ## 4.3. Validation Interviews
 
