@@ -1470,45 +1470,45 @@ El Sprint 3 corresponde a la entrega TB2 (Release Review, semana 15) y abarca el
 | --- | --- |
 | **Sprint #** | Sprint 3 |
 | **Sprint Planning Background** | |
-| Date | 2026-11-14 (referencia de inicio del sprint) |
-| Time | 08:00 PM, hora de Lima (horario previsto) |
-| Location | Discord (plataforma prevista) |
+| Date | 2026-11-14 |
+| Time | 08:00 PM, hora de Lima |
+| Location | Discord |
 | Prepared By | Josué Francisco Carpio Peña |
-| Attendees (to planning meeting) | Participantes previstos: Alexander Aliaga, Josué Carpio, Anghelo Faustino, Sebastián Roman y Mario Sejuro. |
+| Attendees (to planning meeting) | Josué Francisco Carpio Peña, Anghelo Edwin Faustino Hurtado, Sebastián Jared Roman Zeballos y Mario Gabriel Sejuro Medina. |
 | Sprint 2 Review Summary | En AV2 se presentaron el backend con 22 endpoints REST documentados en OpenAPI y desplegado como `cravewallet-api-av2` en Render, la integración de Premium con Mercado Pago en Kotlin y Flutter, la migración de la aplicación móvil a Flutter con su versión web y el landing page publicado en Vercel. La verificación del 26 de noviembre (tabla 174) confirmó que el API y su documentación están en línea y detectó que la versión publicada de Flutter Web apunta a un host anterior y que el API todavía no autoriza el origen web. |
-| Sprint 2 Retrospective Summary | Síntesis reconstruida a partir del cierre de AV2 y de la verificación de la tabla 174. Funcionó la especialización por producto: backend y Kotlin Premium (Josué Carpio), Flutter (Alexander Aliaga) e internacionalización (Anghelo Faustino). Por mejorar: varias ramas terminadas el 13 de noviembre (i18n, CORS de producción y APK) no se integraron a `develop` mediante pull request, y la versión publicada de Flutter Web quedó apuntando a un host del API que dejó de responder. Acuerdos: integrar cada rama con pull request hacia `develop` antes del cierre del sprint, revisar los pull requests de otro integrante antes de integrarlos y verificar las URL públicas después de cada despliegue. |
+| Sprint 2 Retrospective Summary | Síntesis reconstruida a partir del cierre de AV2 y de la verificación de la tabla 174. Funcionó la especialización por producto: backend y Kotlin Premium (Josué Carpio), Flutter (Alexander Aliaga) e internacionalización (Anghelo Faustino). Por mejorar: varias ramas terminadas el 13 de noviembre (i18n, CORS de producción y APK) no se integraron a `develop` mediante pull request, y la versión publicada de Flutter Web quedó apuntando a un host del API que dejó de responder. Acciones de mejora: integrar mediante pull requests hacia `develop`, revisar los cambios de otro integrante antes de integrarlos y verificar las URL públicas tras publicar. Durante el Sprint 3 se integraron las ramas pendientes de AV2, se documentó la revisión independiente del historial cambiario (tabla 179) y se verificó el acceso de Flutter Web al API (tabla 182). |
 | **Sprint Goal & User Stories** | |
-| Sprint 3 Goal | **Our focus is on** explicar al usuario por qué cambia el monto en soles de sus suscripciones en dólares (historial y variación del tipo de cambio), permitirle corregir gastos de delivery registrados por error y completar los recordatorios en el dispositivo. **We believe it delivers** confianza en el total mensual consolidado **to** los dos segmentos objetivo. **This will be confirmed when** el usuario consulta el historial de una suscripción en USD, corrige o elimina un gasto y el total del mes se recalcula sin errores. |
-| Sprint 3 Velocity | Capacidad acordada sin registro en el informe. Referencia: **17 SP** de alcance planificado en el Sprint 2 (tabla 161). Para el Sprint 3, la tabla 84 registra **21 SP** en ocho historias. La velocidad efectiva requiere confirmar qué historias fueron aceptadas al cierre. |
+| Sprint 3 Goal | **Our focus is on** explicar al usuario por qué cambia el monto en soles de sus suscripciones en dólares (historial y variación del tipo de cambio), permitirle corregir gastos de delivery registrados por error y completar los recordatorios en el dispositivo. **We believe it delivers** confianza en el total mensual consolidado **to** los dos segmentos objetivo. **This will be confirmed when** el usuario consulta el historial de una suscripción en USD, corrige o elimina un gasto y comprueba que el total mensual se recalcula, y puede programar un recordatorio de renovación y comprobar que se retira del calendario Android al cancelar la suscripción. |
+| Sprint 3 Velocity | **21 SP como referencia de planificación**, correspondientes al alcance inicial documentado. La capacidad acordada en la reunión queda por confirmar. El alcance del Sprint 2 fue de 17 SP planificados (tabla 161). El total de SP aceptados en la revisión del Sprint 3 queda pendiente de confirmación por historia. |
 | Sum of Story Points | **21 Story Points** según la tabla 84: `US29` (2 SP), `US37` (2 SP), `US12` (5 SP), `US13` (2 SP), `US14` (3 SP), `US28` (2 SP), `US36` (3 SP) y `US30` (2 SP). |
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog (tabla 84) y los repositorios del proyecto.*
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
 
-La tabla 177 registra los aspectos del Sprint 3. Las celdas con evidencia en los repositorios se completaron a partir de los autores de los commits y pull requests (sección 4.2.3.9). Josué Carpio coordina el seguimiento del sprint con la colaboración de los otros cuatro integrantes. Las columnas por aspecto conservan los liderazgos técnicos identificados en los repositorios.
+La tabla 177 relaciona los roles con las tareas de la tabla 178 y los aportes descritos en la sección 4.2.3.9. L indica liderazgo documentado, C indica colaboración documentada y «—» indica un rol sin evidencia suficiente en las fuentes consultadas.
 
 *Tabla 177. Leadership-and-Collaboration Matrix del Sprint 3.*
 
-| Miembro del equipo (Apellidos, Nombres) | Usuario GitHub | Historial cambiario (US29, US37) | Gastos de delivery (US30) | Recordatorios e i18n en Flutter | Calidad Android (lint) | Informe | Coordinación del sprint |
+| Miembro del equipo (Apellidos, Nombres) | Usuario GitHub | Historial y Delivery | Recordatorios e i18n | Flutter Web y conectividad | Calidad Android | Landing y novedades | Informe y coordinación |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Aliaga, Alexander | `AlexanderAliaga19` | C | C | C | C | C | C |
-| Carpio Peña, Josué Francisco | `josf17` | C | C | C | C | C | L |
-| Faustino Hurtado, Anghelo Edwin | `Limos05` / `limozz05` | C | C | L | C | C | C |
-| Roman Zeballos, Sebastian Jared | `Chebas19` | L | L | C | L | L | C |
-| Sejuro Medina, Mario Gabriel | `maghetthi` | C | C | C | C | C | C |
+| Aliaga, Alexander | AlexanderAliaga19 | C | C | C | — | — | C |
+| Carpio Peña, Josué Francisco | josf17 | — | — | — | — | — | L |
+| Faustino Hurtado, Anghelo Edwin | Limos05 / limozz05 | C | L | — | C | C | — |
+| Roman Zeballos, Sebastian Jared | Chebas19 | L | C | L | L | L | C |
+| Sejuro Medina, Mario Gabriel | maghetthi | — | — | — | — | — | — |
 
-*Fuente: elaboración del equipo Gastify a partir de los commits y pull requests del Sprint 3.*
+*Fuente: tareas S3-T01 a S3-T23 y pull requests de las tablas 179 y 184.*
 
 #### 4.2.3.3. Sprint Backlog 3
 
-El Sprint Backlog 3 descompone las historias de la tabla 176 en tareas de ingeniería vinculadas a ramas y pull requests de GitHub. Las tareas transversales integran el trabajo que estaba en ramas sin integrar.
+El Sprint Backlog 3 organiza el trabajo para explicar los cambios en los cobros en dólares, corregir gastos de delivery y gestionar recordatorios de renovación. La tabla vincula las historias de la tabla 176 y los cambios incorporados durante el sprint con sus tareas y pull requests.
 
 **Enlace público del tablero de Sprint Backlog 3 en Trello:** [CraveWallet – Sprint 3](https://trello.com/b/7kXm7rmW/cravewallet-sprint-3)
 
 ![Tablero del Sprint 3 con diez tareas en Done y S3-T08 en To Review](images/chapter_4/TrelloSprint3.jpg)
 
-La tabla 178 registra las 19 tareas del Sprint 3 y su estado. El tablero público y la captura conservan S3-T01 a S3-T11. Las tareas S3-T12 a S3-T19 se documentan en la tabla con los PR de implementación.
+El tablero público, consultado el 30/11/2026, conserva las listas To Do, In Process, To Review y Done. Contiene diez tarjetas en Done y S3-T08 en To Review. Su actividad registra movimientos entre To Review y Done. La tabla 178 incorpora el cierre técnico de S3-T08 y registra también S3-T12 a S3-T23, pendientes de sincronización con Trello.
 
 *Tabla 178. Sprint Backlog 3 y control de estado de tareas.*
 
@@ -1533,10 +1533,14 @@ La tabla 178 registra las 19 tareas del Sprint 3 y su estado. El tablero públic
 | 3 | US11 / US16 / US35 | Detalle, conversión y cancelación | S3-T17 | Detalle desde el Dashboard, tipo de cambio con fecha y ahorro estimado | El detalle se abre desde el Dashboard y muestra el monto original, el equivalente en soles, la categoría, la renovación, el tipo de cambio y la fecha y hora de la cotización. La cancelación pide confirmación y muestra el ahorro potencial estimado (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US03 | Configurar mi moneda de referencia | S3-T18 | Moneda de referencia en el perfil | Opción del perfil con PEN preseleccionado y confirmación mediante `PATCH /api/v1/users/me` (Flutter PR #7, `3f5be0d`). | 2 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US18 / US20 | Catálogo de comercios y tendencia semanal | S3-T19 | Comercios frecuentes y tendencia de cuatro semanas | Sugerencias de 22 comercios de Lima al registrar un gasto, que también acepta un comercio escrito a mano, y tarjeta con el total de cada una de las últimas cuatro semanas (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US38 | Aviso de presupuesto mensual | S3-T20 | Aviso al alcanzar el 80 % del límite | Presentar el aviso desde el 80 % y probar el umbral y el exceso. ([Flutter PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10)). | — | Alexander Aliaga | Done |
+| 3 | US36 | Aviso de renovación | S3-T21 | Estimación fechada en PEN | Mostrar el importe estimado en soles para cobros en USD cuando hay cotización fechada. ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)). | — | Alexander Aliaga | Done |
+| 3 | Transversal | Conexión con el API | S3-T22 | URL de compilación y mensaje de conexión | Usar el backend configurado en la compilación y avisar si deja de responder. ([Flutter PR #12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12)). | — | Alexander Aliaga | Done |
+| 3 | US12 / US13 | Recordatorios en Android | S3-T23 | Gestión del evento nativo | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. ([Flutter PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13)). | — | Alexander Aliaga | Done |
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog y los pull requests de los repositorios del proyecto.*
 
-Las diecinueve tareas suman **97 horas**. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. La captura conserva S3-T08 en *To Review*. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182). S3-T12 a S3-T15 se agregaron el 27 de noviembre, después de la captura del tablero, y ese mismo día se integraron en `develop` mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T19 se agregaron el 28 de noviembre y se integraron en `develop` mediante el Flutter PR #7.
+Las 19 tareas con estimación suman **97 horas**. Las cuatro tareas añadidas al cierre se registran sin estimación de horas. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. La captura conserva S3-T08 en *To Review*. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182). S3-T12 a S3-T15 se agregaron el 27 de noviembre, después de la captura del tablero, y ese mismo día se integraron en `develop` mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T19 se agregaron el 28 de noviembre y se integraron en `develop` mediante el Flutter PR #7.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -1563,6 +1567,11 @@ En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en
 | `cravewallet-landing` | `feature/landing-faq-newsletter` | `238ace0` | feat(landing): register launch sign-ups through the CraveWallet API (US40) | Formulario de novedades conectado al API y corrección del middleware de idioma. | 27/11/2026 |
 | `CraveWallet-Flutter` | `fix/web-canvaskit-base-url` | `dc68750` | fix(web): load CanvasKit relative to the base href | En GitHub Pages el sitio se sirve bajo `/CraveWallet-Flutter/` y la ruta absoluta de CanvasKit dejaba la página en blanco. | 27/11/2026 |
 | `CraveWallet-Flutter` | `feature/tb2-backlog-completion` | `3f5be0d` | feat(app): complete the remaining product backlog stories | US03, US04, US06, US11, US16, US18, US20, US34 y US35, con textos en inglés y español y 13 pruebas nuevas. | 28/11/2026 |
+| CraveWallet-Flutter | feature/us38-budget-warning | [a4f4f14](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/a4f4f14) | feat(delivery): warn at 80 percent of the monthly budget | Presentar el aviso desde el 80 % y probar el umbral y el exceso. | 28/11/2026 |
+| CraveWallet-Flutter | feature/us36-reminder-amount | [4f7a626](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/4f7a626) | fix(reminders): show dated PEN estimates for USD charges | Mostrar el importe estimado en soles para cobros en USD cuando hay cotización fechada. | 28/11/2026 |
+| CraveWallet-Flutter | fix/flutter-backend-connection | [53b798f](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/53b798f) | fix(api): use the release backend and report connection failures | Usar el backend configurado en la compilación y avisar si deja de responder. | 28/11/2026 |
+| CraveWallet-Flutter | fix/tb2-mobile-audit | [c6e7dfb](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/c6e7dfb) | fix(app): manage Android calendar reminders and preserve sessions on outages | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. | 28/11/2026 |
+| CraveWallet-Flutter | fix/tb2-mobile-audit | [3d9b96c](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/3d9b96c) | test(app): verify calendar cleanup after cancellation | Verifica la eliminación del evento nativo al cancelar una suscripción. | 28/11/2026 |
 
 *Fuente: historial Git de `CraveWallet-Backend`, `CraveWallet-Flutter`, `CraveWallet-Mobile` y `cravewallet-landing`.*
 
@@ -1749,7 +1758,7 @@ En una segunda verificación se inició sesión desde la publicación de GitHub 
 
 La prueba de instalación y el recorrido de gastos e historial en un dispositivo físico siguen pendientes. El registro de esa prueba debe incluir la versión del APK, su SHA-256, el modelo y la versión de Android.
 
-La aplicación Kotlin conserva el identificador del evento del calendario y lo usa cuando se cancela una suscripción. En Flutter, la creación abre el calendario del dispositivo y el cliente no conserva un identificador del evento. La eliminación automática del evento nativo (US13) queda pendiente para Flutter.
+La aplicación Kotlin conserva el identificador del evento del calendario y lo usa al cancelar una suscripción. En Flutter Android, el [PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13), integrado el 28/11, incorporó la gestión del identificador y la eliminación del evento nativo (US13). Este cambio es posterior al commit del APK build 6 descrito en la tabla 182. La comprobación del flujo en un Android físico con una compilación posterior sigue pendiente.
 
 
 
@@ -1855,11 +1864,22 @@ La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre de
 | `CraveWallet-Flutter` | [#10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10) | Aviso cuando el gasto alcanza el 80 % del presupuesto (US38) | `AlexanderAliaga19` | Integrado |
 | `CraveWallet-Flutter` | [#11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11) | Importe estimado en soles para el aviso de renovación (US36) | `AlexanderAliaga19` | Integrado |
 | `CraveWallet-Flutter` | [#12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) | URL del backend y mensaje ante fallos de conexión | `AlexanderAliaga19` | Integrado |
+| CraveWallet-Flutter | [#13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13) | Gestión del calendario Android y conservación de sesión ante fallos de conexión | AlexanderAliaga19 | Integrado |
 | `CraveWallet-Report` | [#38](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pull/38) | Evidencia de pruebas, ejecución y despliegue de TB2 | `AlexanderAliaga19` | Integrado |
 
 *Fuente: pull requests de la organización en GitHub.*
 
-Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40 y publicó Flutter Web en GitHub Pages. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10, #11 y #12 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
+Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40 y publicó Flutter Web en GitHub Pages. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10 a #13 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
+
+Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El corte de la tabla 183 llega al 27/11 y la tabla 184 incorpora las integraciones del 28/11. Las revisiones, la coordinación y la verificación de despliegues se interpretan con los PR y las evidencias de las secciones 4.2.3.4 y 4.2.3.8, además del conteo de commits.
+
+| Repositorio | Actividad de GitHub |
+| --- | --- |
+| cravewallet-landing | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/graphs/contributors) |
+| CraveWallet-Mobile | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/graphs/contributors) |
+| CraveWallet-Flutter | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/graphs/contributors) |
+| CraveWallet-Backend | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/graphs/contributors) |
+| CraveWallet-Report | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/graphs/contributors) |
 
 ## 4.3. Validation Interviews
 
