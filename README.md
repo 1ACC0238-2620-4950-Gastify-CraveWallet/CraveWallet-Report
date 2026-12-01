@@ -33,6 +33,7 @@ La tabla 1 registra las versiones del informe, su fecha, su autor y los cambios 
 | TB2 — cierre técnico | 30/11/2026 | Josué Carpio | Actualización del Sprint Planning, tablero Trello y métricas de colaboración. Evidencia de la corrección de US29 y US37, migraciones en PostgreSQL, despliegue en Render y conexión del cliente Kotlin con el backend público. |
 | TB2 — seguimiento heurístico y paridad Kotlin | 01/12/2026 | Sebastian Roman | Reinspección de la landing publicada el 30/11/2026: los tres hallazgos de las tablas 188 y 189 figuran como corregidos. Tarea 7 de la evaluación (US29, US30 y US37) y actualización de las tareas no incluidas. Registro de US03, US18, US20, US35 y US38 en Kotlin y del contacto de soporte en los términos de ambas apps (tablas 178, 179 y 184). |
 | TB2 — evaluación heurística de la aplicación | 01/12/2026 | Sebastian Roman | Inspección de Flutter Web en modo demostración con siete hallazgos nuevos (problemas 4 a 10 de las tablas 188 y 189) y actualización de las conclusiones de TB2 con la paridad Kotlin y el conteo de pruebas. |
+| TB2 — corrección de los hallazgos heurísticos | 01/12/2026 | Sebastian Roman | Estado «Corregido» de los problemas 4 a 10 (tablas 188 y 189) con el Flutter PR #15, registro del PR y su commit (tablas 179 y 184) y conteo de 48 pruebas en Flutter en las conclusiones. |
 
 *Fuente: elaboración del equipo Gastify*
 
