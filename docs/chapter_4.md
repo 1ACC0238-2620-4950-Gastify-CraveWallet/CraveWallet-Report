@@ -2201,13 +2201,15 @@ La tabla 186 detalla los elementos del landing page, los cinco escenarios de flu
 
 ### 4.3.2. Registro de Entrevistas
 
-El equipo tiene previsto validar la aplicación con participantes de los dos segmentos. La tabla 187 registra el estado de esta actividad al corte de TB2.
+El equipo prevé seis entrevistas de validación, tres por segmento. La tabla 187 registra el avance al corte de TB2.
+
+[**Entrevista a Leonardo (3 min 20 s)**](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/4dfbfde2c027eda399e89f6c6b1903ed69b31119/docs/evidence/tb2/entrevista-leonardo.mp4). Leonardo pertenece al segmento Estudiante Universitario Digital. Valoró consultar los próximos cobros y los gastos de delivery en un solo lugar. Sugirió indicar con mayor claridad cuándo se actualiza el tipo de cambio, explicar que la suscripción debe cancelarse con el proveedor y ofrecer una guía breve de primer uso.
 
 *Tabla 187. Estado de las entrevistas de validación por segmento.*
 
 | Segmento | Sesiones previstas | Estado |
 | --- | :---: | --- |
-| Estudiante Universitario Digital | 3 | Entrevistas pendientes de realizar y registrar. |
+| Estudiante Universitario Digital | 3 | Una entrevista registrada (Leonardo). Quedan dos pendientes. |
 | Profesional Joven Activo | 3 | Entrevistas pendientes de realizar y registrar. |
 
 *Fuente: protocolo de validación del equipo Gastify, sección 4.3.1.*
@@ -2310,7 +2312,7 @@ La tabla 191 registra el estado de las grabaciones solicitadas para la entrega.
 
 | Video | Estado al corte de la revisión |
 | --- | --- |
-| App Validation | [Video de la prueba interna en Android (4 min 53 s)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4). Muestra los flujos de Flutter y el estado de Premium con un pago de prueba aprobado en el historial. Las entrevistas con participantes siguen pendientes. |
+| App Validation | [Video de la prueba interna en Android (4 min 53 s)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4). Muestra los flujos de Flutter y el estado de Premium con un pago de prueba aprobado en el historial. El avance de las entrevistas con participantes se documenta en la sección 4.3.2. |
 | About-the-Product | Pendiente de grabación y publicación. |
 | About-the-Team | Pendiente de grabación y publicación. |
 
