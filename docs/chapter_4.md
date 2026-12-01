@@ -1567,10 +1567,10 @@ El tablero público conserva las cuatro listas de seguimiento: To Do, In Process
 | 3 | US40 | Dejar mi correo para recibir novedades del lanzamiento | [S3-T14](https://trello.com/c/owXnE3rG) | Formulario de novedades conectado al API | Formulario con estados de éxito, correo inválido y error en inglés y español; la ruta `/api/newsletter` reenvía el correo al API y el middleware de idioma ya no redirige `/api/*` (Landing PR #2, `238ace0`). | 4 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US29 / US30 | Correcciones detectadas al integrar | [S3-T15](https://trello.com/c/K6AfQrms) | CORS de `DELETE` e historial de condiciones | Permitir `DELETE` en CORS para que Flutter Web elimine gastos (`45c102c`) y evitar el `409` cuando una suscripción se crea y se edita en el mismo instante (`0da60a5`), ambas en el Backend PR #6. | 3 | Sebastian Roman (`Chebas19`) | Done |
 | 3 | US04 / US34 / US06 | Registro y edición de suscripciones | [S3-T16](https://trello.com/c/KK3ZRxep) | Catálogo, previsualización en soles y edición | Catálogo de 28 servicios con buscador que ignora tildes, previsualización en soles al ingresar un monto en USD y formulario de edición de monto, fecha de cobro, categoría y notas (Flutter PR #7, `3f5be0d`). | 8 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US11 / US16 / US35 | Detalle, conversión y cancelación | [S3-T17](https://trello.com/c/yHOy5QF0) | Detalle desde el Dashboard, tipo de cambio con fecha y ahorro estimado | El detalle se abre desde el Dashboard y muestra el monto original, el equivalente en soles, la categoría, la renovación, el tipo de cambio y la fecha y hora de la cotización. La cancelación pide confirmación y muestra el ahorro potencial estimado (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US03 | Configurar mi moneda de referencia | [S3-T18](https://trello.com/c/9lsuoTqW) | Moneda de referencia en el perfil | Opción del perfil con PEN preseleccionado y confirmación mediante `PATCH /api/v1/users/me` (Flutter PR #7, `3f5be0d`). | 2 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US18 / US20 | Catálogo de comercios y tendencia semanal | [S3-T19](https://trello.com/c/vzsM5QQb) | Comercios frecuentes y tendencia de cuatro semanas | Sugerencias de 22 comercios de Lima al registrar un gasto, que también acepta un comercio escrito a mano, y tarjeta con el total de cada una de las últimas cuatro semanas (Flutter PR #7, `3f5be0d`). | 6 | Sebastian Roman (`Chebas19`) | Done |
-| 3 | US38 | Aviso de presupuesto mensual | [S3-T20](https://trello.com/c/F6leFmr8) | Aviso al alcanzar el 80 % del límite | Presentar el aviso desde el 80 % y probar el umbral y el exceso. ([Flutter PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10)). | — | Alexander Aliaga | Done |
+| 3 | US11 / US16 / US35 | Detalle, conversión y cancelación | [S3-T17](https://trello.com/c/yHOy5QF0) | Detalle desde el Dashboard, tipo de cambio con fecha y ahorro estimado | El detalle se abre desde el Dashboard y muestra el monto original, el equivalente en soles, la categoría, la renovación, el tipo de cambio y la fecha y hora de la cotización. La cancelación pide confirmación y muestra el ahorro potencial estimado (Flutter PR #7, `3f5be0d`). En Kotlin, la confirmación de cancelación muestra el ahorro estimado y aclara que no cancela el servicio con el proveedor ([Mobile PR #6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6), `bb03ff8`, en revisión). | 6 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US03 | Configurar mi moneda de referencia | [S3-T18](https://trello.com/c/9lsuoTqW) | Moneda de referencia en el perfil | Opción del perfil con PEN preseleccionado y confirmación mediante `PATCH /api/v1/users/me` (Flutter PR #7, `3f5be0d`). La app Kotlin aplica la misma confirmación ([Mobile PR #6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6), `bb03ff8`, en revisión). | 2 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US18 / US20 | Catálogo de comercios y tendencia semanal | [S3-T19](https://trello.com/c/vzsM5QQb) | Comercios frecuentes y tendencia de cuatro semanas | Sugerencias de 22 comercios de Lima al registrar un gasto, que también acepta un comercio escrito a mano, y tarjeta con el total de cada una de las últimas cuatro semanas (Flutter PR #7, `3f5be0d`). La app Kotlin incorpora las mismas sugerencias y la tarjeta semanal, que también lee el mes anterior para completar las semanas que lo cruzan ([Mobile PR #6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6), `bb03ff8`, en revisión). | 6 | Sebastian Roman (`Chebas19`) | Done |
+| 3 | US38 | Aviso de presupuesto mensual | [S3-T20](https://trello.com/c/F6leFmr8) | Aviso al alcanzar el 80 % del límite | Presentar el aviso desde el 80 % y probar el umbral y el exceso. ([Flutter PR #10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10)). El mismo aviso en Kotlin se incluye en el [Mobile PR #6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6) (en revisión). | — | Alexander Aliaga | Done |
 | 3 | US36 | Aviso de renovación | [S3-T21](https://trello.com/c/MqWgQGPf) | Estimación fechada en PEN | Mostrar el importe estimado en soles para cobros en USD cuando hay cotización fechada. ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)). | — | Alexander Aliaga | Done |
 | 3 | Transversal | Conexión con el API | [S3-T22](https://trello.com/c/OkZ9D2ue) | URL de compilación y mensaje de conexión | Usar el backend configurado en la compilación y avisar si deja de responder. ([Flutter PR #12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12)). | — | Alexander Aliaga | Done |
 | 3 | US12 / US13 | Recordatorios en Android | [S3-T23](https://trello.com/c/NKd1Yj9b) | Gestión del evento nativo | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. ([Flutter PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13)). | — | Alexander Aliaga | Done |
@@ -1609,6 +1609,9 @@ En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en
 | CraveWallet-Flutter | fix/flutter-backend-connection | [53b798f](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/53b798f) | fix(api): use the release backend and report connection failures | Usar el backend configurado en la compilación y avisar si deja de responder. | 28/11/2026 |
 | CraveWallet-Flutter | fix/tb2-mobile-audit | [c6e7dfb](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/c6e7dfb) | fix(app): manage Android calendar reminders and preserve sessions on outages | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. | 28/11/2026 |
 | CraveWallet-Flutter | fix/tb2-mobile-audit | [3d9b96c](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/3d9b96c) | test(app): verify calendar cleanup after cancellation | Verifica la eliminación del evento nativo al cancelar una suscripción. | 28/11/2026 |
+| CraveWallet-Mobile | fix/terms-support-contact | [8684ee5](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/8684ee5) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en lugar de los marcadores `[COMPLETAR]` de los términos. | 01/12/2026 |
+| CraveWallet-Mobile | feature/kotlin-backlog-parity | [bb03ff8](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/bb03ff8) | feat(app): bring the remaining backlog stories to Kotlin | US03, US18, US20, US35 y US38 en Kotlin, con 8 pruebas nuevas. | 01/12/2026 |
+| CraveWallet-Flutter | fix/terms-support-contact | [7ec87c2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/7ec87c2) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en los términos y ajuste de la prueba de widget. | 01/12/2026 |
 
 *Fuente: historial Git de `CraveWallet-Backend`, `CraveWallet-Flutter`, `CraveWallet-Mobile` y `cravewallet-landing`.*
 
@@ -1882,7 +1885,7 @@ La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre de
 
 *Tabla 184. Pull requests del Sprint 3.*
 
-| Repositorio | PR | Contenido | Autor | Estado al 28/11/2026 |
+| Repositorio | PR | Contenido | Autor | Estado al 01/12/2026 |
 | --- | :---: | --- | --- | --- |
 | `CraveWallet-Report` | #28 | Integración del cierre de AV2 | `Chebas19` | Integrado |
 | `CraveWallet-Report` | #29 | Evidencia verificada del Sprint 2 | `Chebas19` | Integrado |
@@ -1909,12 +1912,15 @@ La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre de
 | `CraveWallet-Flutter` | [#10](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/10) | Aviso cuando el gasto alcanza el 80 % del presupuesto (US38) | `AlexanderAliaga19` | Integrado |
 | `CraveWallet-Flutter` | [#11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11) | Importe estimado en soles para el aviso de renovación (US36) | `AlexanderAliaga19` | Integrado |
 | `CraveWallet-Flutter` | [#12](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) | URL del backend y mensaje ante fallos de conexión | `AlexanderAliaga19` | Integrado |
-| CraveWallet-Flutter | [#13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13) | Gestión del calendario Android y conservación de sesión ante fallos de conexión | AlexanderAliaga19 | Integrado |
+| `CraveWallet-Flutter` | [#13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13) | Gestión del calendario Android y conservación de sesión ante fallos de conexión | `AlexanderAliaga19` | Integrado |
 | `CraveWallet-Report` | [#38](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pull/38) | Evidencia de pruebas, ejecución y despliegue de TB2 | `AlexanderAliaga19` | Integrado |
+| `CraveWallet-Mobile` | [#5](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/5) | Contacto de soporte aprobado en los términos de Kotlin | `Chebas19` | En revisión |
+| `CraveWallet-Mobile` | [#6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6) | US03, US18, US20, US35 y US38 en Kotlin | `Chebas19` | En revisión |
+| `CraveWallet-Flutter` | [#14](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/14) | Contacto de soporte aprobado en los términos de Flutter | `Chebas19` | En revisión |
 
 *Fuente: pull requests de la organización en GitHub.*
 
-Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40 y publicó Flutter Web en GitHub Pages. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10 a #13 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
+Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40, publicó Flutter Web en GitHub Pages y llevó US03, US18, US20, US35 y US38 a la app Kotlin. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10 a #13 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
 
 Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El corte de la tabla 183 llega al 27/11 y la tabla 184 incorpora las integraciones del 28/11. Las revisiones, la coordinación y la verificación de despliegues se interpretan con los PR y las evidencias de las secciones 4.2.3.4 y 4.2.3.8, además del conteo de commits.
 
@@ -2031,7 +2037,7 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 - **Auditor:** Equipo Gastify (Mario Gabriel Sejuro Medina, Anghelo Edwin Faustino Hurtado, Sebastian Jared Roman Zeballos, Josué Francisco Carpio Peña y Alexander Aliaga)
 - **Modalidad:** inspección técnica de la landing publicada y del recorrido web de demostración. Las sesiones con participantes se registrarán en la sección 4.3.2.
 - **Site o App a evaluar:** CraveWallet — Landing Page (`https://cravewallet-landing.vercel.app/es`), Aplicación Android nativa en Kotlin (`CraveWallet-Mobile`) y Aplicación móvil multiplataforma en Flutter (`CraveWallet-Flutter`)
-- **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima).
+- **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima). Reinspección de los hallazgos de la landing: 1 de diciembre de 2026, después de la publicación del 30 de noviembre.
 
 #### Tareas a evaluar
 
@@ -2041,12 +2047,14 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 4. Buscar una suscripción por su nombre en la pantalla de *Gastos*, abrir su detalle, consultar los datos del recordatorio de 24 horas antes y marcarla como cancelada verificando el ahorro estimado (`estimatedSavings`) y su aparición en el historial de canceladas (`US07`, `US11`, `US12`, `US26`, `US27`, `US35`).
 5. Configurar un límite de presupuesto mensual en la pestaña *Delivery*, registrar un gasto de comida a domicilio seleccionando o escribiendo un comercio y verificar el acumulado y saldo restante del mes (`US18`, `US19`, `US38`).
 6. Acceder a la pestaña *Análisis* y a la pantalla *CraveWallet Premium*, iniciar el checkout mensual de S/ 9.99 hacia Mercado Pago, verificar la actualización del estado de la membresía, consultar el historial de pagos y ejecutar la cancelación al fin del período (`US09`, `US21`–`US23`, `US31`, `US39`).
+7. Abrir el detalle de una suscripción facturada en dólares y revisar el historial de cobros con la variación del tipo de cambio. Luego, en *Delivery*, corregir el monto de un gasto registrado y eliminar otro, verificando que el acumulado del mes se actualiza (`US29`, `US30`, `US37`).
 
 #### Tareas no incluidas en esta versión
 
-1. Edición o eliminación de un gasto individual de delivery ya registrado (`US30`), planificada en el Product Backlog para el Sprint 4.
-2. Visualización del historial de variaciones del tipo de cambio por cobro (`US29`, `US37`), asignada al Sprint 3.
-3. Envío de notificaciones *push* remotas desde un servidor externo (`US36`), dado que la arquitectura emplea recordatorios y alertas locales del dispositivo.
+1. Envío de notificaciones *push* remotas desde un servidor externo. `US36` se cubre con una notificación local programada en el dispositivo 24 horas antes del cobro, que incluye el importe estimado en soles para los cobros en USD ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)).
+2. Cobro real con tarjeta en Mercado Pago. El checkout de la tarea 6 se evalúa en el entorno de pruebas de Mercado Pago descrito en la sección 4.2.3.
+
+La edición y eliminación de gastos de delivery (`US30`) y el historial del tipo de cambio por cobro (`US29`, `US37`) figuraban en este apartado en la versión de AV2. Se implementaron en el Sprint 3 en el backend, Flutter y Kotlin (tabla 184) y se incorporan como tarea 7.
 
 #### Escala de severidad
 
@@ -2069,27 +2077,27 @@ La tabla 188 recoge problemas observados durante la inspección de la landing pu
 
 *Tabla 188. Problemas observados en la inspección heurística de TB2.*
 
-| # | Problema | Severidad | Heurística o principio |
-| --- | --- | :---: | --- |
-| 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. |
-| 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. |
-| 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. |
+| # | Problema | Severidad | Heurística o principio | Estado al 01/12/2026 |
+| --- | --- | :---: | --- | --- |
+| 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. | Corregido |
+| 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. | Corregido |
+| 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. | Corregido |
 
 *Fuente: inspección de la landing pública del 28 de noviembre y comparación con el corte de código de TB2.*
 
 #### Descripción de problemas
 
-La tabla 189 detalla el impacto y la corrección de cada hallazgo.
+La tabla 189 detalla el impacto y la corrección de cada hallazgo. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 182, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
 
 *Tabla 189. Fichas de problemas de la inspección heurística.*
 
-| # | Evidencia y efecto | Recomendación |
-| --- | --- | --- |
-| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. |
-| 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. |
-| 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. |
+| # | Evidencia y efecto | Recomendación | Reinspección del 01/12/2026 |
+| --- | --- | --- | --- |
+| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. | Corregido. La sección de descarga ya no enlaza el APK de TB1. Ofrece «Abrir CraveWallet Web», que lleva a la aplicación de GitHub Pages, e indica que el APK de TB2 se instala desde la invitación de Firebase App Distribution que comparte el equipo. |
+| 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. | Corregido. Ya no aparecen el Banco de la Nación ni la promesa de exactitud al minuto. La página habla de «estimación en soles» con una cotización fechada y aclara que el importe final depende del tipo de cambio del banco. |
+| 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. | Corregido. La navegación incluye «Preguntas frecuentes» (`/es#faq`) y «FAQ» (`/en#faq`), con cinco preguntas desplegables en cada idioma (`US32`). |
 
-*Fuente: captura pública, inventario de despliegue de la tabla 182 y código de la landing.*
+*Fuente: captura pública, inventario de despliegue de la tabla 182, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
 
 #### Videos finales de TB2
 
