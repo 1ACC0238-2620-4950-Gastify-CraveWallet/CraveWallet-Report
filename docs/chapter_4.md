@@ -1804,10 +1804,31 @@ En una segunda verificación se inició sesión desde la publicación de GitHub 
 
 *Fuente: prueba en GitHub Pages con datos ficticios, 28 de noviembre de 2026 (hora de Lima).*
 
-La prueba de instalación y el recorrido de gastos e historial en un dispositivo físico siguen pendientes. El registro de esa prueba debe incluir la versión del APK, su SHA-256, el modelo y la versión de Android.
+##### Ejecución de Kotlin y Flutter en el emulador Android
 
-La aplicación Kotlin conserva el identificador del evento del calendario y lo usa al cancelar una suscripción. En Flutter Android, el [PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13), integrado el 28/11, incorporó la gestión del identificador y la eliminación del evento nativo (US13). Este cambio es posterior al commit del APK build 6 descrito en la tabla 182. La comprobación del flujo en un Android físico con una compilación posterior sigue pendiente.
+El 1 de diciembre de 2026 (hora de Lima) se ejecutaron Kotlin 1.0 ([commit `c41eb52`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/c41eb52)) y Flutter 1.0.0, build 10 ([commit `ff4842c`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/ff4842c)), en el emulador de Android Studio `Medium_Phone_API_37.0` con Android 17. Se usó la misma cuenta ficticia conectada al API público de Render en ambas aplicaciones.
 
+En los dos clientes, el inicio recuperó la suscripción de prueba de USD 12.00 y mostró un equivalente estimado de S/ 41.73. Desde Inicio se abrió el detalle, donde se comprobó el tipo de cambio y que el historial mostraba el estado vacío para una suscripción sin cobros anteriores. En Delivery, al volver a noviembre de 2026, el resumen mostró S/ 35.00. Las seis capturas corresponden al emulador Android. La ejecución en iOS y la recepción de notificaciones quedaron fuera de este recorrido.
+
+**Kotlin**
+
+![Kotlin. Inicio conectado al API con el total mensual estimado.](evidence/tb2/demo-kotlin-inicio.png){width=35%}
+
+![Kotlin. Detalle de la suscripción, cotización e historial sin cobros anteriores.](evidence/tb2/demo-kotlin-suscripcion.png){width=35%}
+
+![Kotlin. Resumen de gastos de delivery de noviembre.](evidence/tb2/demo-kotlin-delivery.png){width=35%}
+
+**Flutter**
+
+![Flutter. Inicio conectado al API con el monto en dólares y su equivalente en soles.](evidence/tb2/demo-flutter-inicio.png){width=35%}
+
+![Flutter. Detalle de la suscripción, fecha de cotización e historial sin cobros anteriores.](evidence/tb2/demo-flutter-suscripcion.png){width=35%}
+
+![Flutter. Resumen de delivery de noviembre y tendencia de las últimas cuatro semanas.](evidence/tb2/demo-flutter-delivery.png){width=35%}
+
+*Fuente: ensayo del equipo Gastify con datos ficticios en Android Studio, 1 de diciembre de 2026.*
+
+Flutter Android registra el identificador del evento nativo y lo elimina al cancelar la suscripción mediante el [PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13), incluido en el build 10. La comprobación de la programación, modificación, cancelación y recepción de avisos en el emulador sigue pendiente.
 
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
@@ -1851,13 +1872,13 @@ El [despliegue del 30/11/2026](https://dashboard.render.com/web/srv-dbrd11mi0phs
 | 1 | Backend | Publicar el incremento del Sprint 3 en Render. | Health HTTP 200 (UP), Swagger HTTP 200 y las 27 operaciones en OpenAPI. Las rutas de edición y eliminación de gastos y el historial respondieron a la prueba autenticada. |
 | 2 | Backend | Autorizar el origen publicado de Flutter Web. | El 28 de noviembre el preflight desde GitHub Pages devolvió HTTP 200 con el origen exacto y permitió DELETE. Otra comprobación en el mismo corte también recibió HTTP 200 y la cabecera de origen para el sitio estático histórico de Render. |
 | 3 | Flutter Web | Publicar en GitHub Pages con el API de AV2. | [Aplicación](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) accesible y [compilación de Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46121560288) correcta para `38f5347`. El inicio de sesión y la recuperación de datos se comprobaron desde el navegador (figura TB2-6). |
-| 4 | Android | Distribuir el APK de Flutter. | [Build 6 en Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). SHA-256 cotejado con el manifiesto del artefacto. Instalación física pendiente. |
+| 4 | Android | Distribuir el APK de Flutter. | [Build 10 en Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46602781696). Firma y SHA-256 verificados. Ejecutado en el emulador Android 17 (sección 4.2.3.6). |
 | 5 | Landing | Publicar en Vercel la versión del Sprint 3. | Publicada el 30/11/2026 desde `main` en el commit `1d96acc` mediante el [PR #3](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3). Se comprobó HTTP 200 en `/es` y `/en`, con FAQ, formulario de novedades, términos actualizados y enlace a Flutter Web. |
 | 6 | Backend y landing | Integrar US32 y US40. | El FAQ y el formulario están visibles en producción. OpenAPI incluye el servicio de US40. La ruta de la landing `POST /api/newsletter` devolvió HTTP 400 para un correo inválido en la verificación del 30/11/2026. La persistencia y deduplicación se verificaron en las pruebas del backend sobre PostgreSQL. |
 
 *Fuente: [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.json), acciones de GitHub y [despliegues de Vercel](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/deployments).*
 
-La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura TB2-6. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) se integró en `develop` para usar el backend de la compilación y mostrar un mensaje de conexión cuando el servidor no responde. GitHub Actions publicó el corte `caf77ab` en [GitHub Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448034) y completó la subida del APK build 6 a [Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). El build 6 es el distribuido para TB2. El APK del artefacto `CraveWallet-Android-6` coincide con el SHA-256 de su manifiesto, `9540356c422354ff9b90f95c5dc0b4ce2660fbd0749d057ae5b17807e1d5ecab`. Como evidencia histórica, el APK del build 3 (versión 1.0.0, commit `38f5347`) coincidió con el SHA-256 indicado en el artefacto de [la ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166), `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`.
+La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura TB2-6. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) se integró en `develop` para usar el backend de la compilación y mostrar un mensaje de conexión cuando el servidor no responde. GitHub Actions publicó el corte `caf77ab` en [GitHub Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448034) y completó la subida del APK build 6 a [Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). El build 6 corresponde a una publicación anterior. El APK distribuido y probado en el emulador al 1 de diciembre es Flutter 1.0.0, build 10, del commit `ff4842c`. Su firma se verificó y su SHA-256 coincide con el manifiesto del [artefacto de GitHub Actions](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46602781696/artifacts/15464053463), `44437871c09754bade54324c71a163a87e6b270d64964c3f4a3fb7f80d816df9`. El APK de Kotlin compilado desde `c41eb52` tuvo la huella `250e434a00feb777d7592c40ea994fc0186651228346b9076c076632e21e8bc9`. El APK del artefacto `CraveWallet-Android-6` coincide con el SHA-256 de su manifiesto, `9540356c422354ff9b90f95c5dc0b4ce2660fbd0749d057ae5b17807e1d5ecab`. Como evidencia histórica, el APK del build 3 (versión 1.0.0, commit `38f5347`) coincidió con el SHA-256 indicado en el artefacto de [la ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166), `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`.
 
 La figura TB2-5 conserva la vista pública del 28/11/2026. La [landing actualizada](https://cravewallet-landing.vercel.app/es) corresponde a la publicación del 30/11/2026.
 
