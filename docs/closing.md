@@ -24,15 +24,15 @@ El backend de AV2 (`CraveWallet-Backend`) amplió su inventario a 22 endpoints R
 
 En el Sprint 3 el equipo explicó por qué cambia el monto en soles de una suscripción en dólares. El backend guarda cada cotización y cada versión de las condiciones, y las aplicaciones muestran el historial por ciclo y la variación respecto al cobro anterior (US29 y US37). Una revisión independiente detectó que editar el precio cambiaba los cobros pasados; la corrección conserva el monto vigente en cada fecha.
 
-El incremento incluye la corrección y eliminación de gastos de delivery (US30), las preguntas frecuentes y el registro de correos de la landing (US32 y US40), y nueve historias incorporadas al cliente Flutter el 28 de noviembre. El 1 de diciembre la aplicación Kotlin alcanzó el mismo alcance funcional con US03, US18, US20, US35 y US38, y ambas aplicaciones reemplazaron los marcadores pendientes de sus términos por el contacto de soporte aprobado. OpenAPI publicó las 27 operaciones del inventario y el API respondió a la prueba de edición, eliminación e historial con datos ficticios. Flutter Web está disponible en GitHub Pages. La tabla 182 distingue el código integrado, la versión visible en producción y la instalación móvil pendiente.
+El incremento incluye la corrección y eliminación de gastos de delivery (US30), las preguntas frecuentes y el registro de correos de la landing (US32 y US40), y nueve historias incorporadas al cliente Flutter el 28 de noviembre. El 1 de diciembre la aplicación Kotlin alcanzó el mismo alcance funcional con US03, US18, US20, US35 y US38, y ambas aplicaciones reemplazaron los marcadores pendientes de sus términos por el contacto de soporte aprobado. OpenAPI publicó las 27 operaciones del inventario y el API respondió a la prueba de edición, eliminación e historial con datos ficticios. Flutter Web está disponible en GitHub Pages. La tabla 183 distingue el código integrado, la versión visible en producción y la instalación móvil pendiente.
 
-Las pruebas automatizadas crecieron a 90 en el backend, 48 en Flutter y 34 en Kotlin. Integrar mediante pull requests las ramas que habían quedado sueltas al cierre de AV2 mostró que el trabajo cuenta solo cuando llega a `develop` y se verifica en las URL públicas. Por eso cada despliegue de la tabla 182 registra su estado.
+Las pruebas automatizadas crecieron a 90 en el backend, 51 en Flutter y 38 en Kotlin, incluidas las que comprueban que los tokens de sesión ya no quedan legibles en el dispositivo. Integrar mediante pull requests las ramas que habían quedado sueltas al cierre de AV2 mostró que el trabajo cuenta solo cuando llega a `develop` y se verifica en las URL públicas. Por eso cada despliegue de la tabla 183 registra su estado.
 
-La inspección heurística confirmó en producción la corrección de los tres problemas de la landing y encontró ocho problemas de la aplicación, cinco de severidad 2 (tabla 188); el octavo, el formato de los soles en español, apareció al verificar en producción la corrección del idioma. Ninguno impedía completar las tareas. Se corrigieron el mismo día en Flutter, antes de las entrevistas de validación, porque los errores del formulario, el monto en soles de las listas y el mapa de cobros afectaban la hipótesis H3 y el diseño inclusivo.
+La inspección heurística confirmó en producción la corrección de los tres problemas de la landing y encontró ocho problemas de la aplicación, cinco de severidad 2 (tabla 189); el octavo, el formato de los soles en español, apareció al verificar en producción la corrección del idioma. Ninguno impedía completar las tareas. Se corrigieron el mismo día en Flutter, antes de las entrevistas de validación, porque los errores del formulario, el monto en soles de las listas y el mapa de cobros afectaban la hipótesis H3 y el diseño inclusivo.
 
 # Glosario
 
-**Anti-Corruption Layer (ACL).** Patrón de Context Mapping que interpone un adaptador entre dos Bounded Contexts, o entre un contexto y un sistema externo, para traducir modelos sin contaminar el dominio propio. En CraveWallet se implementa en las integraciones con ExchangeRate-API, Mercado Pago (diseñado inicialmente con Stripe en AV1/TB1) y Google Places.
+**Anti-Corruption Layer (ACL).** Patrón de Context Mapping que interpone un adaptador entre dos Bounded Contexts, o entre un contexto y un sistema externo, para traducir modelos sin contaminar el dominio propio. En CraveWallet se implementa en las integraciones vigentes con ExchangeRate-API, Mercado Pago y Google Places. En AV1 y TB1 la pasarela de pago se diseñó con Stripe; desde AV2 la integración implementada es Mercado Pago.
 
 **Bounded Context.** Límite explícito dentro del cual un modelo de dominio es coherente y un mismo término tiene un único significado. CraveWallet propone tres: Subscription Management, Delivery Expense Management y Premium & Billing.
 
@@ -151,13 +151,13 @@ El Product Backlog de CraveWallet se gestiona en Trello. El tablero organiza las
 
 **Enlace público del tablero:** [CraveWallet – Product Backlog](https://trello.com/b/W0MvIjVH/cravewallet-product-backlog)
 
-La figura 128 muestra una vista parcial del tablero después de la revisión TB1 del 10 de octubre de 2026. El [inventario observado de las 52 tarjetas](evidence/backlog/2026-10-10-board.json) registra los cuatro sprints: 25 tarjetas / 72 SP, 8 / 17 SP, 9 / 29 SP y 10 / 30 SP. La tabla 84 conserva la asignación inicial y la revisada; los puntos representan alcance asignado, no trabajo completado. La [captura de la planificación inicial de AV1](images/chapter_2/Product_Backlog_Trello_av1.png) se conserva para trazar el cambio.
+La figura 164 muestra una vista parcial del tablero después de la revisión TB1 del 10 de octubre de 2026. El [inventario observado de las 52 tarjetas](evidence/backlog/2026-10-10-board.json) registra los cuatro sprints: 25 tarjetas / 72 SP, 8 / 17 SP, 9 / 29 SP y 10 / 30 SP. La tabla 84 conserva la asignación inicial y la revisada; los puntos representan alcance asignado, no trabajo completado. La [captura de la planificación inicial de AV1](images/chapter_2/Product_Backlog_Trello_av1.png) se conserva para trazar el cambio.
 
 ![Product Backlog de CraveWallet en Trello](images/chapter_2/Product_Backlog_Trello.png)
 
 <!-- pdf:omit-start -->
 
-*Figura 128. Product Backlog de CraveWallet en Trello.*
+*Figura 164. Product Backlog de CraveWallet en Trello.*
 
 <!-- pdf:omit-end -->
 
@@ -168,19 +168,19 @@ La figura 128 muestra una vista parcial del tablero después de la revisión TB1
 - [Código de la aplicación Flutter en el corte de AV2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/tree/d32ecc0), [pruebas de modelos](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/blob/d32ecc0/test/models_test.dart) y [pruebas del flujo Premium](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/blob/d32ecc0/test/premium_flow_test.dart).
 - [Código de la aplicación Android en Kotlin en el corte de AV2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/tree/c94e795) y [guía de integración Premium en Kotlin](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/blob/c94e795/docs/premium-integration.md).
 - [Código del backend revisado para AV2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/tree/a0aeabc), [contrato de Premium con Mercado Pago](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/blob/a0aeabc/docs/premium-api.md), [landing público](https://cravewallet-landing.vercel.app/es) y [Swagger del backend AV2](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html).
-- El diseño de validación, la evaluación heurística (Anexo E) y el estado de los tres videos finales se registran en la sección 4.3. La tabla 191 relaciona las figuras de evidencia de AV2 con las secciones correspondientes del Capítulo IV.
+- El diseño de validación, la evaluación heurística (Anexo E) y el estado de los tres videos finales se registran en la sección 4.3. La tabla 192 relaciona las figuras de evidencia de AV2 con las secciones correspondientes del Capítulo IV.
 
-*Tabla 191. Índice de evidencias visuales del Sprint 2 (AV2).*
+*Tabla 192. Índice de evidencias visuales del Sprint 2 (AV2).*
 
 | Figura | Evidencia | Sección del informe |
 | --- | --- | --- |
-| AV2-1 | Historial de commits de Flutter | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
-| AV2-2 | Commit del contrato de checkout del backend | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
-| AV2-3 | PR integrado de Mercado Pago | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
-| AV2-4 | Validación de Flutter en GitHub Actions | [4.2.2.5. Pruebas](chapter_4.md#4225-testing-suite-evidence-for-sprint-review) |
-| AV2-5 | Validación del backend en GitHub Actions | [4.2.2.5. Pruebas](chapter_4.md#4225-testing-suite-evidence-for-sprint-review) |
-| AV2-6 | Landing publicado | [4.2.2.8. Despliegue](chapter_4.md#4228-software-deployment-evidence-for-sprint-review) |
-| AV2-7 | Migraciones Flyway V1–V5 | [4.2.2.8. Despliegue](chapter_4.md#4228-software-deployment-evidence-for-sprint-review) |
+| 129 (AV2-1) | Historial de commits de Flutter | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
+| 130 (AV2-2) | Commit del contrato de checkout del backend | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
+| 131 (AV2-3) | PR integrado de Mercado Pago | [4.2.2.4. Desarrollo](chapter_4.md#4224-development-evidence-for-sprint-review) |
+| 132 (AV2-4) | Validación de Flutter en GitHub Actions | [4.2.2.5. Pruebas](chapter_4.md#4225-testing-suite-evidence-for-sprint-review) |
+| 137 (AV2-5) | Validación del backend en GitHub Actions | [4.2.2.5. Pruebas](chapter_4.md#4225-testing-suite-evidence-for-sprint-review) |
+| 138 (AV2-6) | Landing publicado | [4.2.2.8. Despliegue](chapter_4.md#4228-software-deployment-evidence-for-sprint-review) |
+| 139 (AV2-7) | Migraciones Flyway V1–V5 | [4.2.2.8. Despliegue](chapter_4.md#4228-software-deployment-evidence-for-sprint-review) |
 
 *Fuente: elaboración del equipo Gastify.*
 
