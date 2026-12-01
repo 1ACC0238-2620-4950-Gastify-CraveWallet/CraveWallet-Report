@@ -2035,7 +2035,7 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 - **Curso:** `1ACC0238` — Aplicaciones para dispositivos móviles
 - **NRC:** `4950`
 - **Auditor:** Equipo Gastify (Mario Gabriel Sejuro Medina, Anghelo Edwin Faustino Hurtado, Sebastian Jared Roman Zeballos, Josué Francisco Carpio Peña y Alexander Aliaga)
-- **Modalidad:** inspección técnica de la landing publicada y del recorrido web de demostración. Las sesiones con participantes se registrarán en la sección 4.3.2.
+- **Modalidad:** inspección técnica de la landing publicada (28/11/2026) y de la aplicación Flutter Web en modo demostración (01/12/2026). En la demostración se recorrieron las tareas 1, 3, 4 y la parte de *Análisis* de la tarea 6. Las tareas 2, 5 y 7 y el checkout de la tarea 6 necesitan una cuenta conectada y quedan para las sesiones con participantes de la sección 4.3.2.
 - **Site o App a evaluar:** CraveWallet — Landing Page (`https://cravewallet-landing.vercel.app/es`), Aplicación Android nativa en Kotlin (`CraveWallet-Mobile`) y Aplicación móvil multiplataforma en Flutter (`CraveWallet-Flutter`)
 - **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima). Reinspección de los hallazgos de la landing: 1 de diciembre de 2026, después de la publicación del 30 de noviembre.
 
@@ -2073,7 +2073,7 @@ La tabla 187 define la escala de severidad de 1 a 4 utilizada para clasificar ca
 
 #### Tabla resumen de problemas identificados
 
-La tabla 188 recoge problemas observados durante la inspección de la landing publicada. Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
+La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y en Flutter Web (4 a 10). Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
 
 *Tabla 188. Problemas observados en la inspección heurística de TB2.*
 
@@ -2082,8 +2082,15 @@ La tabla 188 recoge problemas observados durante la inspección de la landing pu
 | 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. | Corregido |
 | 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. | Corregido |
 | 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. | Corregido |
+| 4 | Al guardar una suscripción incompleta, el error aparece en un aviso parcialmente cubierto por el formulario y no se marcan los campos faltantes. | 2 | Ayudar a reconocer, diagnosticar y recuperarse de errores. | Abierto |
+| 5 | Las listas de Inicio y Gastos muestran las suscripciones en dólares solo como «$ 39.99», mientras el total está en soles. | 2 | Reconocer antes que recordar. | Abierto |
+| 6 | El mapa de cobros distingue los días solo por un color de bajo contraste. La fecha y el número de cobros aparecen únicamente en un *tooltip*. | 2 | Diseño inclusivo: no depender solo del color. | Abierto |
+| 7 | La aplicación usa tres formatos de fecha: «02 Dec», «Dec 5, 2026» y «12/31/2026». | 1 | Consistencia y estándares. | Abierto |
+| 8 | La pestaña «Expenses» abre una pantalla titulada «Subscriptions». | 1 | Consistencia y estándares. | Abierto |
+| 9 | El perfil muestra la URL del servidor al usuario final. | 1 | Diseño estético y minimalista. | Abierto |
+| 10 | La aplicación abre en el idioma del navegador aunque el visitante llegue desde la landing en español. | 1 | Correspondencia entre el sistema y el mundo real. | Abierto |
 
-*Fuente: inspección de la landing pública del 28 de noviembre y comparación con el corte de código de TB2.*
+*Fuente: inspección de la landing pública del 28 de noviembre, comparación con el corte de código de TB2 e inspección de Flutter Web en modo demostración del 1 de diciembre de 2026.*
 
 #### Descripción de problemas
 
@@ -2096,6 +2103,13 @@ La tabla 189 detalla el impacto y la corrección de cada hallazgo. La landing se
 | 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. | Corregido. La sección de descarga ya no enlaza el APK de TB1. Ofrece «Abrir CraveWallet Web», que lleva a la aplicación de GitHub Pages, e indica que el APK de TB2 se instala desde la invitación de Firebase App Distribution que comparte el equipo. |
 | 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. | Corregido. Ya no aparecen el Banco de la Nación ni la promesa de exactitud al minuto. La página habla de «estimación en soles» con una cotización fechada y aclara que el importe final depende del tipo de cambio del banco. |
 | 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. | Corregido. La navegación incluye «Preguntas frecuentes» (`/es#faq`) y «FAQ» (`/en#faq`), con cinco preguntas desplegables en cada idioma (`US32`). |
+| 4 | En *Gastos → Add*, pulsar «Save subscription» sin nombre ni monto muestra «Complete the name and a positive amount.» en la parte inferior, detrás de la hoja del formulario. Los campos no cambian de estado, así que el usuario debe deducir qué falta. | Marcar en rojo cada campo obligatorio vacío con su mensaje debajo y conservar el aviso general visible sobre la hoja. | Hallazgo nuevo. |
+| 5 | LinkedIn Premium figura como «$ 39.99» y Amazon Prime como «$ 14.99» junto a montos en soles. Para comparar, el usuario debe abrir el detalle, donde sí aparece «S/ 150.36». Afecta la hipótesis `H3` sobre la claridad del monto en soles. | Mostrar bajo el monto en USD su equivalente estimado en soles, como ya hace el detalle. | Hallazgo nuevo. |
+| 6 | En *Análisis*, los días con un cobro usan un lila claro sobre un fondo gris claro y no hay leyenda. En un celular el *tooltip* requiere una pulsación larga que la interfaz no anuncia. | Añadir una leyenda, un marcador además del color (punto o número de cobros) y abrir la lista del día con un toque. | Hallazgo nuevo. |
+| 7 | La lista muestra «02 Dec», el detalle «Dec 5, 2026» y el formulario «12/31/2026» (mes/día/año), un orden ajeno al usuario peruano. | Usar un único formato según el idioma; en español, `dd/mm/aaaa` o «5 dic 2026». | Hallazgo nuevo. |
+| 8 | La barra inferior dice «Expenses» y la pantalla, «Subscriptions». El delivery está en otra sección. | Usar el mismo nombre en la pestaña y en el título, por ejemplo «Subscriptions» en ambos. | Hallazgo nuevo. |
+| 9 | El perfil muestra la fila «Server» con `https://cravewallet-api-av2.onrender.com`, un dato técnico sin utilidad para el usuario. | Ocultar la fila en la versión de distribución o moverla a una sección de diagnóstico. | Hallazgo nuevo. |
+| 10 | Con el navegador en inglés, la aplicación abre en inglés aunque se llegue desde `/es`. El español está disponible en *Profile → Language*. | Abrir en español por defecto para el mercado peruano o recibir el idioma desde el enlace de la landing. | Hallazgo nuevo. |
 
 *Fuente: captura pública, inventario de despliegue de la tabla 182, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
 
