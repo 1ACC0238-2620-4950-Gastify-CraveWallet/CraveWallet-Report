@@ -986,7 +986,7 @@ Durante el Sprint 2 el desarrollo abarcó tres repositorios de código productiv
 
 Los módulos implementados en `CraveWallet-Flutter` cubren los siguientes flujos:
 
-- **Acceso y sesión:** registro e inicio de sesión por correo, rotación automática de JWT ante respuestas `401`, persistencia local en `shared_preferences` y modo demostración aislado cuando no hay sesión remota.
+- **Acceso y sesión:** registro e inicio de sesión por correo, rotación automática de JWT ante respuestas `401`, persistencia local de la sesión (en AV2 con `shared_preferences`; desde TB2 en almacenamiento seguro, según la sección 4.2.3.4) y modo demostración aislado cuando no hay sesión remota.
 - **Inicio y suscripciones:** resumen mensual con conversión a PEN, alta por formulario, búsqueda incremental por nombre o categoría, orden por próximo cobro, vista de detalle, edición, cancelación y consulta de suscripciones canceladas.
 - **Delivery:** formulario de registro de gasto con categoría y fecha, resumen mensual por categoría y semana, y edición del presupuesto mensual conectado al backend.
 - **Análisis, Premium, perfil y recordatorios:** bloqueo de la vista de análisis para cuentas en plan `FREE` con redirección a `PremiumScreen`, mapa de calor de próximos cobros y desglose por categoría para cuentas `PREMIUM`, checkout con Mercado Pago mediante `url_launcher`, historial de cobros y configuración de recordatorios.
@@ -1323,7 +1323,7 @@ En Premium, Flutter consulta primero `GET /api/v1/premium/status`. `POST /checko
 
 | Pantalla / Flujo | Implementación en `CraveWallet-Flutter` (`lib/src/app.dart`) | Implementación en `CraveWallet-Mobile` (`ui/Screens.kt`, `PremiumSheet.kt`) | Endpoints REST consumidos |
 | --- | --- | --- | --- |
-| **1. Acceso (Login / Registro)** | `LoginScreen`: pestañas `Iniciar sesión` y `Crear cuenta`, validación de correo/contraseña y acceso opcional al modo demo. | `LoginScreen`: formulario en Jetpack Compose con alternancia entre login y registro y persistencia en `SharedPreferences`. | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/users/me` |
+| **1. Acceso (Login / Registro)** | `LoginScreen`: pestañas `Iniciar sesión` y `Crear cuenta`, validación de correo/contraseña y acceso opcional al modo demo. | `LoginScreen`: formulario en Jetpack Compose con alternancia entre login y registro y persistencia de la sesión (en AV2 en `SharedPreferences`; desde TB2 cifrada con el Android Keystore, según la sección 4.2.3.4). | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/users/me` |
 | **2. Inicio (Dashboard)** | `HomeScreen`: total mensual consolidado en PEN, contador de cupo (`X/5` en plan `FREE`), próximos cobros ordenados ascendentemente y resumen rápido de delivery. | `HomeScreen`: tarjeta principal en PEN, alerta del límite del plan gratuito, lista de próximas renovaciones y acceso al alta. | `GET /api/v1/subscriptions`, `GET /api/v1/delivery-expenses/summary`, `GET /api/v1/premium/status` |
 | **3. Alta de suscripción** | `AddSubscriptionScreen`: selección rápida o manual de nombre, monto, moneda (`PEN`/`USD`), ciclo (`MONTHLY`/`ANNUAL`), categoría y fecha de próximo cobro; redirige a `PremiumScreen` si se alcanza el cupo `5/5`. | `AddSubscriptionScreen`: formulario de 3 pasos con previsualización en soles y apertura automática de `PremiumSheet` ante respuesta HTTP `409` por límite del plan gratuito. | `POST /api/v1/subscriptions`, `GET /api/v1/exchange-rate` |
 | **4. Gastos, búsqueda y detalle** | `ExpensesScreen` y `SubscriptionDetailScreen`: buscador por nombre/categoría (`US27`), filtro por categoría, vista de detalle (`US11`), edición, cancelación y lista de suscripciones canceladas (`US26`). | `ExpensesScreen` y `SubscriptionDetailScreen`: barra de búsqueda incremental, chips de categoría, detalle con conversión USD/PEN, cancelación y consulta de bajas. | `GET /api/v1/subscriptions`, `GET /api/v1/subscriptions/{id}`, `PATCH /api/v1/subscriptions/{id}`, `POST /api/v1/subscriptions/{id}/cancel` |
@@ -1480,7 +1480,7 @@ Ambas aplicaciones móviles parametrizan la dirección del backend mediante `API
   ```
   El artefacto se genera en `build/app/outputs/flutter-apk/app-debug.apk`.
 
-La distribución del APK Flutter de TB2 está registrada en la tabla 182. La instalación física de los APK de AV2 queda pendiente de acreditar con modelo, versión de Android y SHA-256.
+La distribución del APK Flutter de TB2 está registrada en la tabla 183. La instalación física de los APK de AV2 queda pendiente de acreditar con modelo, versión de Android y SHA-256.
 
 ##### 4. Verificación posterior del despliegue (26 de noviembre de 2026)
 
@@ -1541,7 +1541,7 @@ El Sprint 3 corresponde a la entrega TB2 (Release Review, semana 15) y abarca el
 | Prepared By | Josué Francisco Carpio Peña |
 | Attendees (to planning meeting) | Josué Francisco Carpio Peña, Anghelo Edwin Faustino Hurtado, Sebastián Jared Roman Zeballos y Mario Gabriel Sejuro Medina. |
 | Sprint 2 Review Summary | En AV2 se presentaron el backend con 22 endpoints REST documentados en OpenAPI y desplegado como `cravewallet-api-av2` en Render, la integración de Premium con Mercado Pago en Kotlin y Flutter, la migración de la aplicación móvil a Flutter con su versión web y el landing page publicado en Vercel. La verificación del 26 de noviembre (tabla 174) confirmó que el API y su documentación están en línea y detectó que la versión publicada de Flutter Web apunta a un host anterior y que el API todavía no autoriza el origen web. |
-| Sprint 2 Retrospective Summary | Síntesis reconstruida a partir del cierre de AV2 y de la verificación de la tabla 174. Funcionó la especialización por producto: backend y Kotlin Premium (Josué Carpio), Flutter (Alexander Aliaga) e internacionalización (Anghelo Faustino). Por mejorar: varias ramas terminadas el 13 de noviembre (i18n, CORS de producción y APK) no se integraron a `develop` mediante pull request, y la versión publicada de Flutter Web quedó apuntando a un host del API que dejó de responder. Acciones de mejora: integrar mediante pull requests hacia `develop`, revisar los cambios de otro integrante antes de integrarlos y verificar las URL públicas tras publicar. Durante el Sprint 3 se integraron las ramas pendientes de AV2, se documentó la revisión independiente del historial cambiario (tabla 179) y se verificó el acceso de Flutter Web al API (tabla 182). |
+| Sprint 2 Retrospective Summary | Síntesis reconstruida a partir del cierre de AV2 y de la verificación de la tabla 174. Funcionó la especialización por producto: backend y Kotlin Premium (Josué Carpio), Flutter (Alexander Aliaga) e internacionalización (Anghelo Faustino). Por mejorar: varias ramas terminadas el 13 de noviembre (i18n, CORS de producción y APK) no se integraron a `develop` mediante pull request, y la versión publicada de Flutter Web quedó apuntando a un host del API que dejó de responder. Acciones de mejora: integrar mediante pull requests hacia `develop`, revisar los cambios de otro integrante antes de integrarlos y verificar las URL públicas tras publicar. Durante el Sprint 3 se integraron las ramas pendientes de AV2, se documentó la revisión independiente del historial cambiario (tabla 179) y se verificó el acceso de Flutter Web al API (tabla 183). |
 | **Sprint Goal & User Stories** | |
 | Sprint 3 Goal | **Our focus is on** explicar al usuario por qué cambia el monto en soles de sus suscripciones en dólares (historial y variación del tipo de cambio), permitirle corregir gastos de delivery registrados por error y completar los recordatorios en el dispositivo. **We believe it delivers** confianza en el total mensual consolidado **to** los dos segmentos objetivo. **This will be confirmed when** el usuario consulta el historial de una suscripción en USD, corrige o elimina un gasto y comprueba que el total mensual se recalcula, y puede programar un recordatorio de renovación y comprobar que se retira del calendario Android al cancelar la suscripción. |
 | Sprint 3 Velocity | **21 SP como referencia de planificación**, correspondientes al alcance inicial documentado. La capacidad acordada en la reunión queda por confirmar. El alcance del Sprint 2 fue de 17 SP planificados (tabla 161). El total de SP aceptados en la revisión del Sprint 3 queda pendiente de confirmación por historia. |
@@ -1563,7 +1563,7 @@ La tabla 177 relaciona los roles con las tareas de la tabla 178 y los aportes de
 | Roman Zeballos, Sebastian Jared | Chebas19 | L | C | L | L | L | C |
 | Sejuro Medina, Mario Gabriel | maghetthi | — | — | — | — | — | — |
 
-*Fuente: tareas S3-T01 a S3-T23 y pull requests de las tablas 179 y 184.*
+*Fuente: tareas S3-T01 a S3-T23 y pull requests de las tablas 179 y 185.*
 
 #### 4.2.3.3. Sprint Backlog 3
 
@@ -1611,7 +1611,7 @@ El tablero público conserva las cuatro listas de seguimiento: To Do, In Process
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog y los pull requests de los repositorios del proyecto.*
 
-Las 19 tareas con estimación suman **97 horas**. Las cuatro tareas añadidas al cierre se registran sin estimación de horas. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 182), lo que respalda el cierre de S3-T08. S3-T12 a S3-T15 se integraron el 27 de noviembre mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T23 se integraron el 28 de noviembre mediante el Flutter PR #7 y los PR #10 a #13.
+Las 19 tareas con estimación suman **97 horas**. Las cuatro tareas añadidas al cierre se registran sin estimación de horas. Las horas son estimaciones retrospectivas del esfuerzo de implementación, revisión y pruebas, calculadas con el tamaño de cada pull request, como en la tabla 163. Las tareas en *Done* tienen sus cambios integrados o su resultado de despliegue comprobado al cierre del corte. El 28 de noviembre se comprobó la publicación de Flutter Web y la autorización de su origen por el API (tabla 183), lo que respalda el cierre de S3-T08. S3-T12 a S3-T15 se integraron el 27 de noviembre mediante el Backend PR #6 y el Landing PR #2. S3-T16 a S3-T23 se integraron el 28 de noviembre mediante el Flutter PR #7 y los PR #10 a #13.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -1656,6 +1656,15 @@ El fallo `0da60a5` aparecía de forma intermitente en `SubscriptionIntegrationTe
 La corrección `e7aa121` surgió de una revisión independiente del PR #5. Esa revisión mostró que editar el monto de una suscripción cambiaba los cobros pasados: un ciclo de USD 10 a 3.70 pasaba de S/ 37.00 a S/ 74.00 después de cambiar el precio a USD 20. Ahora cada cobro pasado usa el monto y el calendario vigentes en su fecha.
 
 El 30/11/2026 se integró en `develop` del backend el [commit `e1844cb`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/commit/e1844cb). La reconstrucción de US29 y US37 se limita a las fechas para las que existen condiciones registradas de la suscripción. Una suscripción nueva con próxima fecha de cobro futura conserva el historial vacío aunque ya existan cotizaciones anteriores. Los ciclos históricos siguen usando el importe registrado para el período correspondiente.
+
+**Protección de la sesión en el dispositivo.** Hasta AV2, ambas aplicaciones guardaban el token de acceso, el token de renovación y el correo de la sesión en texto plano: Flutter en `shared_preferences` (`access_token`, `refresh_token` y `session_email`) y Kotlin en el archivo `SharedPreferences` `backend_session` (`access`, `refresh` y `email`). La documentación de `shared_preferences` desaconseja usarlo para datos críticos, y ambos tokens permiten actuar en nombre del usuario. En TB2 se cambió el mecanismo:
+
+- **Flutter** ([commit `221d6e7`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/221d6e7)) guarda los tres valores con `flutter_secure_storage`: en Android con `EncryptedSharedPreferences` y claves del Android Keystore, en iOS en el Keychain y en la web cifrados con WebCrypto. En `shared_preferences` quedan solo el idioma y las preferencias de recordatorios.
+- **Kotlin** ([commit `6b05717`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/6b05717)) cifra los tres valores con AES-256-GCM y una clave que no sale del Android Keystore. En el archivo quedan solo los valores cifrados y la URL del API.
+- **Migración.** Una sesión guardada por una versión anterior se cifra al abrir la aplicación y se elimina su copia legible, de modo que el usuario no tiene que volver a iniciar sesión.
+- **Cierre de sesión.** Al cerrar sesión, o si el servidor rechaza la renovación, se borran los tres valores. En Kotlin se borran aunque el servidor no responda. Un valor que ya no se puede descifrar termina la sesión en lugar de enviar un token inválido.
+
+Las pruebas nuevas comprueban que tras iniciar sesión no queda ningún token legible, que una sesión antigua se migra y que cerrar sesión borra todos los valores (tres pruebas en Flutter y cuatro en Kotlin). En el emulador Android 17, después de iniciar sesión en Kotlin, el archivo `backend_session` contenía solo `access_enc`, `refresh_enc`, `email_enc` (cifrados) y la URL del API.
 
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
@@ -1910,14 +1919,57 @@ La figura 143, la figura 144 y la figura 145 corresponden a Kotlin; la figura 14
 
 *Fuente: ensayo del equipo Gastify con datos ficticios en Android Studio, 1 de diciembre de 2026.*
 
-Flutter Android registra el identificador del evento nativo y lo elimina al cancelar la suscripción mediante el [PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13), incluido en el build 10. La comprobación de la programación, modificación, cancelación y recepción de avisos en el emulador sigue pendiente.
+Flutter Android registra el identificador del evento nativo y lo elimina al cancelar la suscripción mediante el [PR #13](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/13), incluido en el build 10. La programación, la modificación, la cancelación y la recepción de los avisos se comprobaron el 1 de diciembre de 2026 en el mismo emulador con la aplicación Kotlin. Se usó la compilación de depuración de la rama `fix/secure-session-storage` ([commit `6b05717`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/6b05717)) conectada a una instancia local del backend (`develop`, [commit `e1844cb`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/commit/e1844cb), perfil `local`) con una cuenta de prueba. La aplicación programa cada aviso como una tarea única de WorkManager, cuyo estado se leyó con `adb shell dumpsys jobscheduler`. La tabla 181 resume los pasos y la figura 149, la figura 150 y la figura 151 muestran el recorrido.
+
+*Tabla 181. Prueba de los recordatorios de Kotlin en el emulador Android.*
+
+| Paso | Acción | Resultado observado |
+| --- | --- | --- |
+| Creación | Registrar ChatGPT Plus (USD 20.00) con cobro el 01/01/2027 y aviso 24 h antes; activar la notificación push en Perfil › Recordatorios. | La lista de próximos avisos mostró el 31 de diciembre a las 9:00 a. m. y WorkManager registró una tarea con una espera de 30 días. |
+| Modificación | Cambiar la hora del aviso de 9:00 a 9:55 a. m. y guardar. | El aviso pasó al 31 de diciembre a las 9:55 a. m. y la tarea se reprogramó con la nueva espera. |
+| Recepción | Registrar Netflix (S/ 44.90) con cobro el 02/12/2026; su aviso de 24 h quedó para las 9:55 a. m. del mismo día. | A las 9:55:09 el sistema mostró la notificación «Tomorrow you are charged for Netflix · S/ 44.90 on 2 Dec» en el canal `reminders`. |
+| Cancelación | Marcar ChatGPT Plus como cancelada desde su detalle. | La tarea de ChatGPT Plus desapareció de WorkManager; la de Netflix se conservó hasta su envío. |
+
+*Fuente: prueba del equipo Gastify en el emulador `Medium_Phone_API_37.0` (Android 17) y salida de `dumpsys jobscheduler` y `dumpsys notification`, 1 de diciembre de 2026.*
+
+![Kotlin. Recordatorios con la notificación desactivada y el aviso de ChatGPT Plus a las 9:00 a. m.](evidence/tb2/recordatorio-kotlin-inicial.png){width=35%}
+
+<!-- pdf:omit-start -->
+
+*Figura 149. Kotlin en el emulador Android: configuración inicial de los recordatorios.*
+
+<!-- pdf:omit-end -->
+
+*Fuente: prueba del equipo Gastify en el emulador `Medium_Phone_API_37.0` (Android 17), 1 de diciembre de 2026.*
+
+![Kotlin. Notificación activada y aviso reprogramado a las 9:55 a. m.](evidence/tb2/recordatorio-kotlin-modificado.png){width=35%}
+
+<!-- pdf:omit-start -->
+
+*Figura 150. Kotlin en el emulador Android: notificación activada y aviso reprogramado a las 9:55 a. m..*
+
+<!-- pdf:omit-end -->
+
+*Fuente: prueba del equipo Gastify en el emulador `Medium_Phone_API_37.0` (Android 17), 1 de diciembre de 2026.*
+
+![Notificación de CraveWallet recibida en el emulador para el cobro de Netflix](evidence/tb2/recordatorio-kotlin-notificacion.png){width=35%}
+
+<!-- pdf:omit-start -->
+
+*Figura 151. Notificación de CraveWallet recibida en el emulador a las 9:55 a. m. para el cobro de Netflix del día siguiente.*
+
+<!-- pdf:omit-end -->
+
+*Fuente: prueba del equipo Gastify en el emulador `Medium_Phone_API_37.0` (Android 17), 1 de diciembre de 2026.*
+
+La prueba no incluyó el evento en el calendario del teléfono, porque el emulador no tiene una cuenta de calendario configurada, ni la aplicación Flutter. Durante la prueba, la compilación de depuración de Kotlin se cerró dos veces al abrir el selector de fecha desde la edición de una suscripción. El registro del sistema muestra una falla de segmentación dentro del runtime de Android (`libart.so`) al ejecutar código de Compose; el mismo selector funcionó al crear una suscripción. La reprogramación se comprobó por eso cambiando la hora del aviso y no la fecha del cobro.
 
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
-El Sprint 3 agrega cinco operaciones REST documentadas con anotaciones OpenAPI. Con ellas, el inventario pasa de 22 a 27 operaciones. La tabla 181 las detalla.
+El Sprint 3 agrega cinco operaciones REST documentadas con anotaciones OpenAPI. Con ellas, el inventario pasa de 22 a 27 operaciones. La tabla 182 las detalla.
 
-*Tabla 181. Endpoints documentados en el Sprint 3.*
+*Tabla 182. Endpoints documentados en el Sprint 3.*
 
 | Verbo | Sintaxis de llamada | Parámetros | Respuesta | Historia |
 | :---: | --- | --- | --- | :---: |
@@ -1929,11 +1981,11 @@ El Sprint 3 agrega cinco operaciones REST documentadas con anotaciones OpenAPI. 
 
 *Fuente: controladores `DeliveryController`, `SubscriptionController` y `LaunchSubscriberController` de `CraveWallet-Backend`.*
 
-Las cuatro operaciones de gastos e historial requieren JWT. La operación de novedades (US40) es pública y usa el mismo código de éxito para correos nuevos y repetidos. El 28 de noviembre [OpenAPI público](https://cravewallet-api-av2.onrender.com/v3/api-docs) devolvió HTTP 200 con las 27 operaciones del inventario, incluidas las cinco de la tabla 181. La figura 149 muestra [Swagger UI](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html) en Render.
+Las cuatro operaciones de gastos e historial requieren JWT. La operación de novedades (US40) es pública y usa el mismo código de éxito para correos nuevos y repetidos. El 28 de noviembre [OpenAPI público](https://cravewallet-api-av2.onrender.com/v3/api-docs) devolvió HTTP 200 con las 27 operaciones del inventario, incluidas las cinco de la tabla 182. La figura 152 muestra [Swagger UI](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html) en Render.
 
 ![Swagger UI del backend público de CraveWallet](evidence/tb2/swagger-publico.jpg)
 
-*Figura 149. Documentación interactiva del API público. Identificador de evidencia: TB2-4.*
+*Figura 152. Documentación interactiva del API público. Identificador de evidencia: TB2-4.*
 
 *Fuente: captura de Swagger UI en Render, 28 de noviembre de 2026 (hora de Lima).*
 
@@ -1943,11 +1995,11 @@ Las [comprobaciones HTTP del 28 de noviembre](evidence/tb2/verificacion-http.jso
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-La tabla 182 presenta la disponibilidad comprobada de los componentes el 28 de noviembre de 2026 (hora de Lima) y el estado de la publicación final.
+La tabla 183 presenta la disponibilidad comprobada de los componentes el 28 de noviembre de 2026 (hora de Lima) y el estado de la publicación final.
 
 El [despliegue del 30/11/2026](https://dashboard.render.com/web/srv-dbrd11mi0phs73fgjomg/deploys/dep-dc6hmi15efls738tbcag) dejó activo el commit `e1844cb` del backend desde `develop`. Los logs del arranque confirmaron PostgreSQL 18.6 y el esquema Flyway en V7. Flyway registró un aviso de compatibilidad con esa versión y la aplicación arrancó correctamente. El endpoint de salud respondió `UP`, OpenAPI publicó 27 operaciones y el preflight para `DELETE` desde GitHub Pages devolvió 200 con el origen esperado.
 
-*Tabla 182. Pasos de despliegue del Sprint 3.*
+*Tabla 183. Pasos de despliegue del Sprint 3.*
 
 | Paso | Componente | Acción | Estado |
 | :---: | --- | --- | --- |
@@ -1962,19 +2014,19 @@ El [despliegue del 30/11/2026](https://dashboard.render.com/web/srv-dbrd11mi0phs
 
 La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilaciones, la versión web histórica alojada en Render conservaba la URL `https://cravewallet-api.onrender.com`, mientras GitHub Pages y el APK verificado de Firebase usaban `https://cravewallet-api-av2.onrender.com`. El API de AV2 mostró la página de arranque y algunas consultas agotaron el tiempo de espera. Tras devolver `UP`, se completó el recorrido conectado de la figura 142. El [PR #12 de Flutter](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/12) se integró en `develop` para usar el backend de la compilación y mostrar un mensaje de conexión cuando el servidor no responde. GitHub Actions publicó el corte `caf77ab` en [GitHub Pages](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448034) y completó la subida del APK build 6 a [Firebase App Distribution](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46206448019). El build 6 corresponde a una publicación anterior. El APK distribuido y probado en el emulador al 1 de diciembre es Flutter 1.0.0, build 10, del commit `ff4842c`. Su firma se verificó y su SHA-256 coincide con el manifiesto del [artefacto de GitHub Actions](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46602781696/artifacts/15464053463), `44437871c09754bade54324c71a163a87e6b270d64964c3f4a3fb7f80d816df9`. El APK de Kotlin compilado desde `c41eb52` tuvo la huella `250e434a00feb777d7592c40ea994fc0186651228346b9076c076632e21e8bc9`. El APK del artefacto `CraveWallet-Android-6` coincide con el SHA-256 de su manifiesto, `9540356c422354ff9b90f95c5dc0b4ce2660fbd0749d057ae5b17807e1d5ecab`. Como evidencia histórica, el APK del build 3 (versión 1.0.0, commit `38f5347`) coincidió con el SHA-256 indicado en el artefacto de [la ejecución 46126549166](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46126549166), `3ef14673656b1bc4cde82a7edfa5fed8954b87232ed0d5453d8aaebafbd6963f`.
 
-La figura 150 conserva la vista pública del 28/11/2026. La [landing actualizada](https://cravewallet-landing.vercel.app/es) corresponde a la publicación del 30/11/2026.
+La figura 153 conserva la vista pública del 28/11/2026. La [landing actualizada](https://cravewallet-landing.vercel.app/es) corresponde a la publicación del 30/11/2026.
 
 ![Landing pública de CraveWallet](evidence/tb2/landing-publicada.jpg)
 
-*Figura 150. Landing de producción de CraveWallet. Identificador de evidencia: TB2-5.*
+*Figura 153. Landing de producción de CraveWallet. Identificador de evidencia: TB2-5.*
 
 *Fuente: captura de la landing de Vercel, 28 de noviembre de 2026 (hora de Lima).*
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los repositorios registran los commits de la tabla 183. Además del código nuevo, el sprint se dedicó a integrar el trabajo que quedó en ramas al cierre de AV2: ramas de Anghelo Faustino (i18n y términos en Flutter, Kotlin, landing y API) y de Alexander Aliaga (CORS de producción, publicación web y compilación del APK), que se integraron mediante pull requests hacia `develop`.
+Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los repositorios registran los commits de la tabla 184. Además del código nuevo, el sprint se dedicó a integrar el trabajo que quedó en ramas al cierre de AV2: ramas de Anghelo Faustino (i18n y términos en Flutter, Kotlin, landing y API) y de Alexander Aliaga (CORS de producción, publicación web y compilación del APK), que se integraron mediante pull requests hacia `develop`.
 
-*Tabla 183. Commits de cada integrante por repositorio en el Sprint 3.*
+*Tabla 184. Commits de cada integrante por repositorio en el Sprint 3.*
 
 | Integrante | Usuario GitHub | Landing page | App Kotlin | App Flutter | Servicios RESTful | Informe |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1984,11 +2036,11 @@ Entre el 14 y el 27 de noviembre de 2026, sin contar los *merge commits*, los re
 | Roman Zeballos, Sebastian Jared | `Chebas19` | 2 | 1 | 6 | 6 | 8 |
 | Sejuro Medina, Mario Gabriel | `maghetthi` | 0 | 0 | 0 | 0 | 0 |
 
-*Fuente: historial Git de los cinco repositorios. La tabla 183 conserva el conteo utilizado para el cierre documental del Sprint 3 y la tabla 184 identifica los PR correspondientes.*
+*Fuente: historial Git de los cinco repositorios. La tabla 184 conserva el conteo utilizado para el cierre documental del Sprint 3 y la tabla 185 identifica los PR correspondientes.*
 
-La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre del 28 de noviembre.
+La tabla 185 enlaza el trabajo integrado durante el sprint y los PR de cierre del 28 de noviembre.
 
-*Tabla 184. Pull requests del Sprint 3.*
+*Tabla 185. Pull requests del Sprint 3.*
 
 | Repositorio | PR | Contenido | Autor | Estado al 01/12/2026 |
 | --- | :---: | --- | --- | --- |
@@ -2027,9 +2079,9 @@ La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre de
 
 *Fuente: pull requests de la organización en GitHub.*
 
-Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40, publicó Flutter Web en GitHub Pages y llevó US03, US18, US20, US35 y US38 a la app Kotlin. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10 a #13 de Flutter y el PR #38 del informe (tabla 184). La tabla 183 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
+Sebastián Roman implementó US29, US37 y US30 en el backend y en Flutter, integró US32 y US40, publicó Flutter Web en GitHub Pages y llevó US03, US18, US20, US35 y US38 a la app Kotlin. Anghelo Faustino implementó US29, US37 y US30 en Kotlin y añadió pruebas de widget en Flutter. Josué Carpio completó la documentación del Sprint 2 y registró la planificación y el tablero del Sprint 3. Alexander Aliaga contribuyó al cierre del 28 de noviembre con los PR #10 a #13 de Flutter y el PR #38 del informe (tabla 185). La tabla 184 conserva su corte histórico del 27 de noviembre. Los PR de Alexander respaldan sus contribuciones en Flutter y el informe en la matriz de la tabla 177.
 
-Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El corte de la tabla 183 llega al 27/11 y la tabla 184 incorpora las integraciones del 28/11. Las revisiones, la coordinación y la verificación de despliegues se interpretan con los PR y las evidencias de las secciones 4.2.3.4 y 4.2.3.8, además del conteo de commits.
+Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El corte de la tabla 184 llega al 27/11 y la tabla 185 incorpora las integraciones del 28/11. Las revisiones, la coordinación y la verificación de despliegues se interpretan con los PR y las evidencias de las secciones 4.2.3.4 y 4.2.3.8, además del conteo de commits.
 
 | Repositorio | Actividad de GitHub |
 | --- | --- |
@@ -2039,65 +2091,65 @@ Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El 
 | CraveWallet-Backend | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend/graphs/contributors) |
 | CraveWallet-Report | [Pulse](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/pulse) · [Contributors](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/graphs/contributors) |
 
-La figura 151 y la figura 152 corresponden a `cravewallet-landing`; la figura 153 y la figura 154, a `CraveWallet-Mobile`; la figura 155 y la figura 156, a `CraveWallet-Flutter`; la figura 157 y la figura 158, a `CraveWallet-Backend`; y la figura 159 y la figura 160, a `CraveWallet-Report`. Muestran las vistas de GitHub disponibles para el cierre del sprint. Pulse usa la opción de un mes y abarca del 29/10 al 29/11 de 2026. Contributors usa la opción del último mes, agrupa por semana y cuenta los commits de la rama predeterminada, excluidos los commits de integración. Para el conteo por integrante en el intervalo específico del sprint y los PR del cierre, véanse las tablas 183 y 184.
+La figura 154 y la figura 155 corresponden a `cravewallet-landing`; la figura 156 y la figura 157, a `CraveWallet-Mobile`; la figura 158 y la figura 159, a `CraveWallet-Flutter`; la figura 160 y la figura 161, a `CraveWallet-Backend`; y la figura 162 y la figura 163, a `CraveWallet-Report`. Muestran las vistas de GitHub disponibles para el cierre del sprint. Pulse usa la opción de un mes y abarca del 29/10 al 29/11 de 2026. Contributors usa la opción del último mes, agrupa por semana y cuenta los commits de la rama predeterminada, excluidos los commits de integración. Para el conteo por integrante en el intervalo específico del sprint y los PR del cierre, véanse las tablas 184 y 185.
 
 ![GitHub Pulse de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-pulse.jpg)
 
-*Figura 151. GitHub Pulse de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-7.*
+*Figura 154. GitHub Pulse de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-7.*
 
 *Fuente: captura de GitHub del repositorio cravewallet-landing, 30/11/2026.*
 
 ![GitHub Contributors de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-contributors.jpg)
 
-*Figura 152. GitHub Contributors de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-8.*
+*Figura 155. GitHub Contributors de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-8.*
 
 *Fuente: captura de GitHub del repositorio cravewallet-landing, 30/11/2026.*
 
 ![GitHub Pulse de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-pulse.jpg)
 
-*Figura 153. GitHub Pulse de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-9.*
+*Figura 156. GitHub Pulse de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-9.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Mobile, 30/11/2026.*
 
 ![GitHub Contributors de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-contributors.jpg)
 
-*Figura 154. GitHub Contributors de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-10.*
+*Figura 157. GitHub Contributors de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-10.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Mobile, 30/11/2026.*
 
 ![GitHub Pulse de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-pulse.jpg)
 
-*Figura 155. GitHub Pulse de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-11.*
+*Figura 158. GitHub Pulse de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-11.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Flutter, 30/11/2026.*
 
 ![GitHub Contributors de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-contributors.jpg)
 
-*Figura 156. GitHub Contributors de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-12.*
+*Figura 159. GitHub Contributors de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-12.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Flutter, 30/11/2026.*
 
 ![GitHub Pulse de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-pulse.jpg)
 
-*Figura 157. GitHub Pulse de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-13.*
+*Figura 160. GitHub Pulse de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-13.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Backend, 30/11/2026.*
 
 ![GitHub Contributors de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-contributors.jpg)
 
-*Figura 158. GitHub Contributors de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-14.*
+*Figura 161. GitHub Contributors de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-14.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Backend, 30/11/2026.*
 
 ![GitHub Pulse de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-pulse.jpg)
 
-*Figura 159. GitHub Pulse de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-15.*
+*Figura 162. GitHub Pulse de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-15.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Report, 30/11/2026.*
 
 ![GitHub Contributors de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-contributors.jpg)
 
-*Figura 160. GitHub Contributors de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-16.*
+*Figura 163. GitHub Contributors de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-16.*
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Report, 30/11/2026.*
 
@@ -2116,9 +2168,9 @@ Cada sesión de validación se estructura en cuatro etapas con una duración est
 3. **Ejecución de escenarios de tarea en la aplicación móvil (10 min):** el participante ejecuta cinco tareas concretas sin asistencia del moderador mientras se observa el tiempo empleado, las dudas de navegación y la interpretación de los montos en soles.
 4. **Preguntas de cierre y valoración posprueba (3 min):** preguntas abiertas sobre utilidad percibida, claridad del tipo de cambio USD/PEN, disposición de uso del presupuesto de delivery y valoración del plan Premium con Mercado Pago.
 
-La tabla 185 detalla los elementos del landing page, los cinco escenarios de flujo de usuario en la aplicación móvil y los criterios de validación específicos para cada segmento objetivo.
+La tabla 186 detalla los elementos del landing page, los cinco escenarios de flujo de usuario en la aplicación móvil y los criterios de validación específicos para cada segmento objetivo.
 
-*Tabla 185. Elementos del landing page y flujos móviles por validar según segmento objetivo.*
+*Tabla 186. Elementos del landing page y flujos móviles por validar según segmento objetivo.*
 
 | Componente / Flujo a validar | Tarea asignada al participante | Foco en Segmento 1 (Estudiante Universitario Digital, 18–25 años, Persona: Camila Torres) | Foco en Segmento 2 (Profesional Joven Activo, 25–32 años, Persona: Renzo Salazar) | Hipótesis / US vinculadas |
 | --- | --- | --- | --- | --- |
@@ -2141,9 +2193,9 @@ La tabla 185 detalla los elementos del landing page, los cinco escenarios de flu
 
 ### 4.3.2. Registro de Entrevistas
 
-El equipo tiene previsto validar la aplicación con participantes de los dos segmentos. La tabla 186 registra el estado de esta actividad al corte de TB2.
+El equipo tiene previsto validar la aplicación con participantes de los dos segmentos. La tabla 187 registra el estado de esta actividad al corte de TB2.
 
-*Tabla 186. Estado de las entrevistas de validación por segmento.*
+*Tabla 187. Estado de las entrevistas de validación por segmento.*
 
 | Segmento | Sesiones previstas | Estado |
 | --- | :---: | --- |
@@ -2181,13 +2233,13 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 1. Envío de notificaciones *push* remotas desde un servidor externo. `US36` se cubre con una notificación local programada en el dispositivo 24 horas antes del cobro, que incluye el importe estimado en soles para los cobros en USD ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)).
 2. Cobro real con tarjeta en Mercado Pago. El checkout de la tarea 6 se evalúa en el entorno de pruebas de Mercado Pago descrito en la sección 4.2.3.
 
-La edición y eliminación de gastos de delivery (`US30`) y el historial del tipo de cambio por cobro (`US29`, `US37`) figuraban en este apartado en la versión de AV2. Se implementaron en el Sprint 3 en el backend, Flutter y Kotlin (tabla 184) y se incorporan como tarea 7.
+La edición y eliminación de gastos de delivery (`US30`) y el historial del tipo de cambio por cobro (`US29`, `US37`) figuraban en este apartado en la versión de AV2. Se implementaron en el Sprint 3 en el backend, Flutter y Kotlin (tabla 185) y se incorporan como tarea 7.
 
 #### Escala de severidad
 
-La tabla 187 define la escala de severidad de 1 a 4 utilizada para clasificar cada hallazgo heurístico conforme al Anexo E.
+La tabla 188 define la escala de severidad de 1 a 4 utilizada para clasificar cada hallazgo heurístico conforme al Anexo E.
 
-*Tabla 187. Escala de severidad para la evaluación heurística.*
+*Tabla 188. Escala de severidad para la evaluación heurística.*
 
 | Nivel | Categoría | Descripción |
 | :---: | --- | --- |
@@ -2200,9 +2252,9 @@ La tabla 187 define la escala de severidad de 1 a 4 utilizada para clasificar ca
 
 #### Tabla resumen de problemas identificados
 
-La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y en Flutter Web (4 a 11). El problema 11 apareció al verificar en producción la corrección del 10: con la aplicación en español, los montos mostraban otro formato. Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
+La tabla 189 recoge los problemas observados en la landing publicada (1 a 3) y en Flutter Web (4 a 11). El problema 11 apareció al verificar en producción la corrección del 10: con la aplicación en español, los montos mostraban otro formato. Las severidades corresponden a la escala de la tabla 188 y se asignaron por el impacto sobre el recorrido de evaluación.
 
-*Tabla 188. Problemas observados en la inspección heurística de TB2.*
+*Tabla 189. Problemas observados en la inspección heurística de TB2.*
 
 | # | Problema | Severidad | Heurística o principio | Estado al 01/12/2026 |
 | --- | --- | :---: | --- | --- |
@@ -2222,14 +2274,14 @@ La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y e
 
 #### Descripción de problemas
 
-La tabla 189 detalla el impacto y la corrección de cada hallazgo. Los problemas 4 a 10 se corrigieron en el [Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15), con tres pruebas de widget nuevas. El 11 se corrigió en el [Flutter PR #16](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/16). En la aplicación Kotlin se revisó el código de las mismas pantallas y ninguno de los problemas 4 a 11 aplica: el formulario marca cada campo, las listas muestran el monto en soles, `Fmt.pen` usa «S/ 433.22», las fechas comparten un formato, el campo del servidor solo existe en compilaciones de depuración y *Análisis* usa gráficos de barras en lugar del mapa de cobros. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 182, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
+La tabla 190 detalla el impacto y la corrección de cada hallazgo. Los problemas 4 a 10 se corrigieron en el [Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15), con tres pruebas de widget nuevas. El 11 se corrigió en el [Flutter PR #16](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/16). En la aplicación Kotlin se revisó el código de las mismas pantallas y ninguno de los problemas 4 a 11 aplica: el formulario marca cada campo, las listas muestran el monto en soles, `Fmt.pen` usa «S/ 433.22», las fechas comparten un formato, el campo del servidor solo existe en compilaciones de depuración y *Análisis* usa gráficos de barras en lugar del mapa de cobros. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 183, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
 
-*Tabla 189. Fichas de problemas de la inspección heurística.*
+*Tabla 190. Fichas de problemas de la inspección heurística.*
 
 | # | Evidencia y efecto | Recomendación | Reinspección del 01/12/2026 |
 | --- | --- | --- | --- |
-| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura 150 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. | Corregido. La sección de descarga ya no enlaza el APK de TB1. Ofrece «Abrir CraveWallet Web», que lleva a la aplicación de GitHub Pages, e indica que el APK de TB2 se instala desde la invitación de Firebase App Distribution que comparte el equipo. |
-| 2 | La figura 150 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. | Corregido. Ya no aparecen el Banco de la Nación ni la promesa de exactitud al minuto. La página habla de «estimación en soles» con una cotización fechada y aclara que el importe final depende del tipo de cambio del banco. |
+| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura 153 y el estado de Firebase en la tabla 183. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. | Corregido. La sección de descarga ya no enlaza el APK de TB1. Ofrece «Abrir CraveWallet Web», que lleva a la aplicación de GitHub Pages, e indica que el APK de TB2 se instala desde la invitación de Firebase App Distribution que comparte el equipo. |
+| 2 | La figura 153 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. | Corregido. Ya no aparecen el Banco de la Nación ni la promesa de exactitud al minuto. La página habla de «estimación en soles» con una cotización fechada y aclara que el importe final depende del tipo de cambio del banco. |
 | 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. | Corregido. La navegación incluye «Preguntas frecuentes» (`/es#faq`) y «FAQ» (`/en#faq`), con cinco preguntas desplegables en cada idioma (`US32`). |
 | 4 | En *Gastos → Add*, pulsar «Save subscription» sin nombre ni monto muestra «Complete the name and a positive amount.» en la parte inferior, detrás de la hoja del formulario. Los campos no cambian de estado, así que el usuario debe deducir qué falta. | Marcar en rojo cada campo obligatorio vacío con su mensaje debajo y conservar el aviso general visible sobre la hoja. | Corregido: el nombre y el monto muestran su propio error debajo del campo. |
 | 5 | LinkedIn Premium figura como «$ 39.99» y Amazon Prime como «$ 14.99» junto a montos en soles. Para comparar, el usuario debe abrir el detalle, donde sí aparece «S/ 150.36». Afecta la hipótesis `H3` sobre la claridad del monto en soles. | Mostrar bajo el monto en USD su equivalente estimado en soles, como ya hace el detalle. | Corregido: las suscripciones en USD muestran una segunda línea con «≈ S/» en las listas. |
@@ -2240,13 +2292,13 @@ La tabla 189 detalla el impacto y la corrección de cada hallazgo. Los problemas
 | 10 | Sin una preferencia guardada, la aplicación abre en inglés aunque se llegue desde `/es`; el idioma inicial estaba fijado en el código. El español está disponible en *Profile → Language*. | Abrir en español por defecto para el mercado peruano o recibir el idioma desde el enlace de la landing. | Corregido: sin preferencia guardada, un dispositivo en español abre la aplicación en español. |
 | 11 | Tras el PR #15, la aplicación en español mostraba «433,22 S/» y «≈ 150,36 S/», con el símbolo al final y coma decimal, en la misma pantalla que «S/ 20.90». La convención peruana es «S/ 433.22». La pantalla Premium también mostraba fechas como `12/31/2026`. | Usar «S/ 1,234.56» en ambos idiomas, como la aplicación Kotlin, y el formato de fecha del detalle en Premium. | Corregido: montos y precio Premium con la convención peruana en ambos idiomas; fechas de Premium con el estilo del detalle. |
 
-*Fuente: captura pública, inventario de despliegue de la tabla 182, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
+*Fuente: captura pública, inventario de despliegue de la tabla 183, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
 
 #### Videos finales de TB2
 
-La tabla 190 registra el estado de las grabaciones solicitadas para la entrega.
+La tabla 191 registra el estado de las grabaciones solicitadas para la entrega.
 
-*Tabla 190. Estado de los videos finales de TB2.*
+*Tabla 191. Estado de los videos finales de TB2.*
 
 | Video | Estado al corte de la revisión |
 | --- | --- |

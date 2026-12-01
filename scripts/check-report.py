@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("--delivery", choices=("tb1", "tb2"), default="tb1")
 delivery = parser.parse_args().delivery
-expected_figures = 161 if delivery == "tb2" else 128
-expected_tables = 191 if delivery == "tb2" else 160
+expected_figures = 164 if delivery == "tb2" else 128
+expected_tables = 192 if delivery == "tb2" else 160
 FILES = ['README.md', 'docs/chapter_1.md', 'docs/chapter_2.md', 'docs/chapter_3.md', 'docs/chapter_4.md', 'docs/closing.md']
 errors = []
 bib = (ROOT/'references.bib').read_text(encoding='utf-8')
