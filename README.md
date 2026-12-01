@@ -39,6 +39,7 @@ La tabla 1 registra las versiones del informe, su fecha, su autor y los cambios 
 | TB2 — video de validación interna | 01/12/2026 | Alexander Aliaga | Incorporación de la grabación de la prueba interna de la aplicación Android y su enlace en la sección 4.3.3 (PR #48). La grabación no sustituye las entrevistas con usuarios de ambos segmentos. |
 | TB2 — primera entrevista de validación | 01/12/2026 | Alexander Aliaga | Registro de la entrevista de Leonardo, su grabación y sus observaciones en la sección 4.3.2 (PR #49). La tabla 187 conserva el avance por segmento. |
 | TB2 — evidencias audiovisuales finales | 01/12/2026 | Equipo Gastify | Capturas enlazadas de la entrevista de Leonardo y la validación interna; enlaces de YouTube y OneDrive y vista previa de About-the-Team en la sección 4.3. |
+| TB2 — secciones de videos finales | 01/12/2026 | Equipo Gastify | Reubicación de App Validation, About the Product y About the Team en secciones propias después de Conclusiones, según la estructura del trabajo final. |
 
 *Fuente: elaboración del equipo Gastify*
 
@@ -129,9 +130,15 @@ La actividad de la entrega puede consultarse en [Pulse](https://github.com/1ACC0
   - [4.3.1. Diseño de Entrevistas](docs/chapter_4.md#431-diseño-de-entrevistas)
   - [4.3.2. Registro de Entrevistas](docs/chapter_4.md#432-registro-de-entrevistas)
   - [4.3.3. Evaluaciones según heurísticas](docs/chapter_4.md#433-evaluaciones-según-heurísticas)
-  - [Videos finales de TB2: App Validation y About-the-Team](docs/chapter_4.md#videos-finales-de-tb2)
+  - [Estado de los videos finales de TB2](docs/chapter_4.md#videos-finales-de-tb2)
 
 ### [Conclusiones](docs/closing.md#conclusiones)
+
+### [Video App Validation](docs/closing.md#video-app-validation)
+
+### [Video About the Product](docs/closing.md#video-about-the-product)
+
+### [Video About the Team](docs/closing.md#video-about-the-team)
 
 ### [Glosario](docs/closing.md#glosario)
 
