@@ -2310,7 +2310,7 @@ La tabla 191 registra el estado de las grabaciones solicitadas para la entrega.
 
 | Video | Estado al corte de la revisión |
 | --- | --- |
-| App Validation | Pendiente de grabación y publicación. |
+| App Validation | [Video de la prueba interna en Android (4 min 53 s)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4). Muestra los flujos de Flutter y el estado de Premium con un pago de prueba aprobado en el historial. Las entrevistas con participantes siguen pendientes. |
 | About-the-Product | Pendiente de grabación y publicación. |
 | About-the-Team | Pendiente de grabación y publicación. |
 
