@@ -1613,6 +1613,7 @@ En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en
 | CraveWallet-Mobile | feature/kotlin-backlog-parity | [bb03ff8](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/bb03ff8) | feat(app): bring the remaining backlog stories to Kotlin | US03, US18, US20, US35 y US38 en Kotlin, con 8 pruebas nuevas. | 01/12/2026 |
 | CraveWallet-Flutter | fix/terms-support-contact | [7ec87c2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/7ec87c2) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en los términos y ajuste de la prueba de widget. | 01/12/2026 |
 | CraveWallet-Flutter | fix/app-heuristic-findings | [db75c11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/db75c11) | fix(app): address the TB2 heuristic findings | Errores por campo, monto en soles en las listas, mapa de cobros accesible, formato de fecha, título de pestaña, URL del servidor e idioma inicial, con 3 pruebas nuevas. | 01/12/2026 |
+| CraveWallet-Flutter | fix/pen-money-format | [4557480](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/4557480) | fix(app): show soles as S/ 1,234.56 in both languages | Convención peruana para montos y precio Premium en inglés y español, y fechas de Premium con el estilo del detalle. | 01/12/2026 |
 
 *Fuente: historial Git de `CraveWallet-Backend`, `CraveWallet-Flutter`, `CraveWallet-Mobile` y `cravewallet-landing`.*
 
@@ -1919,6 +1920,7 @@ La tabla 184 enlaza el trabajo integrado durante el sprint y los PR de cierre de
 | `CraveWallet-Mobile` | [#6](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/pull/6) | US03, US18, US20, US35 y US38 en Kotlin | `Chebas19` | Integrado |
 | `CraveWallet-Flutter` | [#14](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/14) | Contacto de soporte aprobado en los términos de Flutter | `Chebas19` | Integrado |
 | `CraveWallet-Flutter` | [#15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15) | Corrección de los hallazgos heurísticos 4 a 10 | `Chebas19` | Integrado |
+| `CraveWallet-Flutter` | [#16](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/16) | Formato «S/ 1,234.56» en ambos idiomas (hallazgo 11) | `Chebas19` | Integrado |
 
 *Fuente: pull requests de la organización en GitHub.*
 
@@ -2075,7 +2077,7 @@ La tabla 187 define la escala de severidad de 1 a 4 utilizada para clasificar ca
 
 #### Tabla resumen de problemas identificados
 
-La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y en Flutter Web (4 a 10). Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
+La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y en Flutter Web (4 a 11). El problema 11 apareció al verificar en producción la corrección del 10: con la aplicación en español, los montos mostraban otro formato. Las severidades corresponden a la escala de la tabla 187 y se asignaron por el impacto sobre el recorrido de evaluación.
 
 *Tabla 188. Problemas observados en la inspección heurística de TB2.*
 
@@ -2091,12 +2093,13 @@ La tabla 188 recoge los problemas observados en la landing publicada (1 a 3) y e
 | 8 | La pestaña «Expenses» abre una pantalla titulada «Subscriptions». | 1 | Consistencia y estándares. | Corregido ([Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15)) |
 | 9 | El perfil muestra la URL del servidor al usuario final. | 1 | Diseño estético y minimalista. | Corregido ([Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15)) |
 | 10 | La aplicación abre siempre en inglés, aunque el visitante llegue desde la landing en español. | 1 | Correspondencia entre el sistema y el mundo real. | Corregido ([Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15)) |
+| 11 | En español, los montos calculados aparecen como «433,22 S/» junto a filas con «S/ 20.90». | 2 | Consistencia y estándares; correspondencia con el mundo real. | Corregido ([Flutter PR #16](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/16)) |
 
 *Fuente: inspección de la landing pública del 28 de noviembre, comparación con el corte de código de TB2 e inspección de Flutter Web en modo demostración del 1 de diciembre de 2026.*
 
 #### Descripción de problemas
 
-La tabla 189 detalla el impacto y la corrección de cada hallazgo. Los problemas 4 a 10 se corrigieron en el [Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15), con tres pruebas de widget nuevas. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 182, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
+La tabla 189 detalla el impacto y la corrección de cada hallazgo. Los problemas 4 a 10 se corrigieron en el [Flutter PR #15](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/15), con tres pruebas de widget nuevas. El 11 se corrigió en el [Flutter PR #16](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/16). En la aplicación Kotlin se revisó el código de las mismas pantallas y ninguno de los problemas 4 a 11 aplica: el formulario marca cada campo, las listas muestran el monto en soles, `Fmt.pen` usa «S/ 433.22», las fechas comparten un formato, el campo del servidor solo existe en compilaciones de depuración y *Análisis* usa gráficos de barras en lugar del mapa de cobros. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 182, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
 
 *Tabla 189. Fichas de problemas de la inspección heurística.*
 
@@ -2112,6 +2115,7 @@ La tabla 189 detalla el impacto y la corrección de cada hallazgo. Los problemas
 | 8 | La barra inferior dice «Expenses» y la pantalla, «Subscriptions». El delivery está en otra sección. | Usar el mismo nombre en la pestaña y en el título, por ejemplo «Subscriptions» en ambos. | Corregido: el título de la pantalla coincide con la pestaña, como en Kotlin. |
 | 9 | El perfil muestra la fila «Server» con `https://cravewallet-api-av2.onrender.com`, un dato técnico sin utilidad para el usuario. | Ocultar la fila en la versión de distribución o moverla a una sección de diagnóstico. | Corregido: la fila solo aparece en compilaciones de depuración. |
 | 10 | Sin una preferencia guardada, la aplicación abre en inglés aunque se llegue desde `/es`; el idioma inicial estaba fijado en el código. El español está disponible en *Profile → Language*. | Abrir en español por defecto para el mercado peruano o recibir el idioma desde el enlace de la landing. | Corregido: sin preferencia guardada, un dispositivo en español abre la aplicación en español. |
+| 11 | Tras el PR #15, la aplicación en español mostraba «433,22 S/» y «≈ 150,36 S/», con el símbolo al final y coma decimal, en la misma pantalla que «S/ 20.90». La convención peruana es «S/ 433.22». La pantalla Premium también mostraba fechas como `12/31/2026`. | Usar «S/ 1,234.56» en ambos idiomas, como la aplicación Kotlin, y el formato de fecha del detalle en Premium. | Corregido: montos y precio Premium con la convención peruana en ambos idiomas; fechas de Premium con el estilo del detalle. |
 
 *Fuente: captura pública, inventario de despliegue de la tabla 182, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
 
