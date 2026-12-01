@@ -35,6 +35,7 @@ La tabla 1 registra las versiones del informe, su fecha, su autor y los cambios 
 | TB2 — evaluación heurística de la aplicación | 01/12/2026 | Sebastian Roman | Inspección de Flutter Web en modo demostración con siete hallazgos nuevos (problemas 4 a 10 de las tablas 189 y 190) y actualización de las conclusiones de TB2 con la paridad Kotlin y el conteo de pruebas. |
 | TB2 — corrección de los hallazgos heurísticos | 01/12/2026 | Sebastian Roman | Estado «Corregido» de los problemas 4 a 10 (tablas 189 y 190) con el Flutter PR #15, registro del PR y su commit (tablas 179 y 185) y conteo de 48 pruebas en Flutter en las conclusiones. |
 | TB2 — hallazgo heurístico 11 y revisión en Kotlin | 01/12/2026 | Sebastian Roman | Problema 11 (formato de soles en español) corregido con el Flutter PR #16, revisión del código Kotlin frente a los problemas 4 a 11 y registro en las tablas 179, 185, 189 y 190 y en las conclusiones. |
+| TB2 — observaciones de AV2 | 01/12/2026 | Sebastian Roman | Carátula sin líneas de separación y con fecha de diciembre; numeración entera de las figuras de AV2 y TB2 con su identificador como dato complementario; estado vigente de Mercado Pago frente al diseño con Stripe; protección de la sesión en el dispositivo (sección 4.2.3.4); prueba de recordatorios en el emulador (tabla 181, figuras 149–151) y numeración de las capturas del emulador y de Mercado Pago. |
 
 *Fuente: elaboración del equipo Gastify*
 
