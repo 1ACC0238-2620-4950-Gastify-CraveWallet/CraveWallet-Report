@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("--delivery", choices=("tb1", "tb2"), default="tb1")
 delivery = parser.parse_args().delivery
-expected_figures = 164 if delivery == "tb2" else 128
+expected_figures = 167 if delivery == "tb2" else 128
 expected_tables = 192 if delivery == "tb2" else 160
 FILES = ['README.md', 'docs/chapter_1.md', 'docs/chapter_2.md', 'docs/chapter_3.md', 'docs/chapter_4.md', 'docs/closing.md']
 errors = []
@@ -36,7 +36,7 @@ for name in FILES:
     for group in re.findall(r'\[([^\]\n]*@[a-zA-Z][^\]\n]*)\]', text):
         for key in re.findall(r'@([a-zA-Z][\w-]*)', group):
             if key not in keys: errors.append(f'{name}: undefined citation {key}')
-    if re.search(r'\[\[PENDIENTE|Acceptance Criteria \(continuación\)', text):
+    if re.search(r'\[\[PENDIENTE|\[COMPLETAR:|Acceptance Criteria \(continuación\)', text):
         errors.append(f'{name}: unresolved template marker')
     result = subprocess.run(['pandoc',str(path),'--from=markdown-yaml_metadata_block','--to=json'],capture_output=True,text=True,encoding='utf-8',check=True)
     doc=json.loads(result.stdout)
