@@ -30,6 +30,32 @@ Las pruebas automatizadas crecieron a 90 en el backend, 51 en Flutter y 38 en Ko
 
 La inspección heurística confirmó en producción la corrección de los tres problemas de la landing y encontró ocho problemas de la aplicación, cinco de severidad 2 (tabla 189); el octavo, el formato de los soles en español, apareció al verificar en producción la corrección del idioma. Ninguno impedía completar las tareas. Se corrigieron el mismo día en Flutter, antes de las entrevistas de validación, porque los errores del formulario, el monto en soles de las listas y el mapa de cobros afectaban la hipótesis H3 y el diseño inclusivo.
 
+# Video App Validation
+
+La [grabación de validación interna (4 min 53 s)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4) muestra la aplicación Flutter en Android, incluido el registro de una suscripción en dólares y el estado Premium tras un pago de prueba. La figura 165 presenta un cuadro del minuto 01:00; al pulsarla se abre el video. Esta demostración del equipo no reemplaza las pruebas con participantes: la primera entrevista registrada es la de Leonardo, documentada en la sección 4.3.2.
+
+[![Captura de la validación interna de la aplicación Flutter](evidence/tb2/app-validation-captura.jpg)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4)
+
+*Figura 165. Validación interna de la aplicación Flutter; captura del segundo 01:00 del video App Validation de TB2.*
+
+*Fuente: grabación de la prueba interna del equipo Gastify.*
+
+# Video About the Product
+
+El video final de *About the Product* todavía no se ha entregado. La pauta prevista presenta el problema de los cobros recurrentes, la propuesta de CraveWallet, un recorrido por la landing y la aplicación, y un testimonio positivo real de un participante de validación. Cuando se publique, esta sección deberá incluir su captura, duración y enlaces de OneDrive/Stream y YouTube, además de la inserción del video en la landing.
+
+# Video About the Team
+
+El equipo proporcionó el video [About The Team en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y su [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG). El video de YouTube está incrustado en la [landing publicada](https://cravewallet-landing.vercel.app/es#videos). La figura 166 muestra una vista previa pública enlazada al video.
+
+[![Vista previa del video About-the-Team](evidence/tb2/about-the-team-preview.jpg)](https://youtu.be/y7Px1tNJnK0)
+
+*Figura 166. Vista previa pública de YouTube del video About-the-Team, consultada el 1 de diciembre de 2026.*
+
+*Fuente: [video About-the-Team del equipo Gastify](https://youtu.be/y7Px1tNJnK0).*
+
+La pauta de secuencias con los tiempos de inicio (`hh:mm:ss`) y el resumen comprobado de las escenas siguen pendientes de una revisión del contenido del video. También falta confirmar que el enlace de OneDrive permita el acceso al docente.
+
 # Glosario
 
 **Anti-Corruption Layer (ACL).** Patrón de Context Mapping que interpone un adaptador entre dos Bounded Contexts, o entre un contexto y un sistema externo, para traducir modelos sin contaminar el dominio propio. En CraveWallet se implementa en las integraciones vigentes con ExchangeRate-API, Mercado Pago y Google Places. En AV1 y TB1 la pasarela de pago se diseñó con Stripe; desde AV2 la integración implementada es Mercado Pago.

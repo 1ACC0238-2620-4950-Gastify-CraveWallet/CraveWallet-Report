@@ -2325,17 +2325,3 @@ La tabla 191 registra el estado de las grabaciones solicitadas para la entrega.
 | About-the-Team | [Video en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG), enlaces proporcionados por el equipo el 1 de diciembre de 2026. Captura representativa en la figura 166. Pendientes la secuencia con marcas de tiempo y la verificación del acceso a OneDrive. |
 
 *Fuente: estado comunicado por el equipo para el cierre de TB2 y enlaces de About-the-Team proporcionados el 1 de diciembre de 2026.*
-
-La figura 165 muestra un momento de la demostración interna de la aplicación Flutter. La figura 166 corresponde a la vista previa pública de *About-the-Team*. Ambas capturas enlazan a sus respectivos videos. La secuencia con marcas de tiempo de *About-the-Team* y la comprobación del acceso a OneDrive siguen pendientes.
-
-[![Captura de la validación interna de la aplicación Flutter](evidence/tb2/app-validation-captura.jpg)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4)
-
-*Figura 165. Validación interna de la aplicación Flutter; captura del segundo 01:00 del video App Validation de TB2.*
-
-*Fuente: grabación de la prueba interna del equipo Gastify.*
-
-[![Vista previa del video About-the-Team](evidence/tb2/about-the-team-preview.jpg)](https://youtu.be/y7Px1tNJnK0)
-
-*Figura 166. Vista previa pública de YouTube del video About-the-Team, consultada el 1 de diciembre de 2026.*
-
-*Fuente: [video About-the-Team del equipo Gastify](https://youtu.be/y7Px1tNJnK0).*
