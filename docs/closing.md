@@ -28,7 +28,7 @@ El incremento incluye la corrección y eliminación de gastos de delivery (US30)
 
 Las pruebas automatizadas crecieron a 90 en el backend, 48 en Flutter y 34 en Kotlin. Integrar mediante pull requests las ramas que habían quedado sueltas al cierre de AV2 mostró que el trabajo cuenta solo cuando llega a `develop` y se verifica en las URL públicas. Por eso cada despliegue de la tabla 182 registra su estado.
 
-La inspección heurística confirmó en producción la corrección de los tres problemas de la landing y encontró siete problemas de la aplicación, cuatro de severidad 2 (tabla 188). Ninguno impedía completar las tareas. Se corrigieron el mismo día en Flutter, antes de las entrevistas de validación, porque los errores del formulario, el monto en soles de las listas y el mapa de cobros afectaban la hipótesis H3 y el diseño inclusivo.
+La inspección heurística confirmó en producción la corrección de los tres problemas de la landing y encontró ocho problemas de la aplicación, cinco de severidad 2 (tabla 188); el octavo, el formato de los soles en español, apareció al verificar en producción la corrección del idioma. Ninguno impedía completar las tareas. Se corrigieron el mismo día en Flutter, antes de las entrevistas de validación, porque los errores del formulario, el monto en soles de las listas y el mapa de cobros afectaban la hipótesis H3 y el diseño inclusivo.
 
 # Glosario
 
