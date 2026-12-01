@@ -2031,7 +2031,7 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 - **Auditor:** Equipo Gastify (Mario Gabriel Sejuro Medina, Anghelo Edwin Faustino Hurtado, Sebastian Jared Roman Zeballos, Josué Francisco Carpio Peña y Alexander Aliaga)
 - **Modalidad:** inspección técnica de la landing publicada y del recorrido web de demostración. Las sesiones con participantes se registrarán en la sección 4.3.2.
 - **Site o App a evaluar:** CraveWallet — Landing Page (`https://cravewallet-landing.vercel.app/es`), Aplicación Android nativa en Kotlin (`CraveWallet-Mobile`) y Aplicación móvil multiplataforma en Flutter (`CraveWallet-Flutter`)
-- **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima).
+- **Fecha de inspección:** 28 de noviembre de 2026 (hora de Lima). Reinspección de los hallazgos de la landing: 1 de diciembre de 2026, después de la publicación del 30 de noviembre.
 
 #### Tareas a evaluar
 
@@ -2041,12 +2041,14 @@ La evaluación heurística de usabilidad, diseño inclusivo y arquitectura de in
 4. Buscar una suscripción por su nombre en la pantalla de *Gastos*, abrir su detalle, consultar los datos del recordatorio de 24 horas antes y marcarla como cancelada verificando el ahorro estimado (`estimatedSavings`) y su aparición en el historial de canceladas (`US07`, `US11`, `US12`, `US26`, `US27`, `US35`).
 5. Configurar un límite de presupuesto mensual en la pestaña *Delivery*, registrar un gasto de comida a domicilio seleccionando o escribiendo un comercio y verificar el acumulado y saldo restante del mes (`US18`, `US19`, `US38`).
 6. Acceder a la pestaña *Análisis* y a la pantalla *CraveWallet Premium*, iniciar el checkout mensual de S/ 9.99 hacia Mercado Pago, verificar la actualización del estado de la membresía, consultar el historial de pagos y ejecutar la cancelación al fin del período (`US09`, `US21`–`US23`, `US31`, `US39`).
+7. Abrir el detalle de una suscripción facturada en dólares y revisar el historial de cobros con la variación del tipo de cambio. Luego, en *Delivery*, corregir el monto de un gasto registrado y eliminar otro, verificando que el acumulado del mes se actualiza (`US29`, `US30`, `US37`).
 
 #### Tareas no incluidas en esta versión
 
-1. Edición o eliminación de un gasto individual de delivery ya registrado (`US30`), planificada en el Product Backlog para el Sprint 4.
-2. Visualización del historial de variaciones del tipo de cambio por cobro (`US29`, `US37`), asignada al Sprint 3.
-3. Envío de notificaciones *push* remotas desde un servidor externo (`US36`), dado que la arquitectura emplea recordatorios y alertas locales del dispositivo.
+1. Envío de notificaciones *push* remotas desde un servidor externo. `US36` se cubre con una notificación local programada en el dispositivo 24 horas antes del cobro, que incluye el importe estimado en soles para los cobros en USD ([Flutter PR #11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/pull/11)).
+2. Cobro real con tarjeta en Mercado Pago. El checkout de la tarea 6 se evalúa en el entorno de pruebas de Mercado Pago descrito en la sección 4.2.3.
+
+La edición y eliminación de gastos de delivery (`US30`) y el historial del tipo de cambio por cobro (`US29`, `US37`) figuraban en este apartado en la versión de AV2. Se implementaron en el Sprint 3 en el backend, Flutter y Kotlin (tabla 184) y se incorporan como tarea 7.
 
 #### Escala de severidad
 
@@ -2069,27 +2071,27 @@ La tabla 188 recoge problemas observados durante la inspección de la landing pu
 
 *Tabla 188. Problemas observados en la inspección heurística de TB2.*
 
-| # | Problema | Severidad | Heurística o principio |
-| --- | --- | :---: | --- |
-| 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. |
-| 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. |
-| 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. |
+| # | Problema | Severidad | Heurística o principio | Estado al 01/12/2026 |
+| --- | --- | :---: | --- | --- |
+| 1 | La descarga en producción dirige al APK de TB1. | 3 | Consistencia y estándares. | Corregido |
+| 2 | La conversión se presenta como exacta y actualizada al minuto. | 2 | Correspondencia entre el sistema y el mundo real. | Corregido |
+| 3 | La landing pública carece de navegación a preguntas frecuentes. | 2 | Ayuda y documentación. | Corregido |
 
 *Fuente: inspección de la landing pública del 28 de noviembre y comparación con el corte de código de TB2.*
 
 #### Descripción de problemas
 
-La tabla 189 detalla el impacto y la corrección de cada hallazgo.
+La tabla 189 detalla el impacto y la corrección de cada hallazgo. La landing se publicó en Vercel el 30 de noviembre desde el commit `1d96acc` (tabla 182, paso 5). El 1 de diciembre se revisaron de nuevo `/es` y `/en` en producción, y la última columna registra lo comprobado.
 
 *Tabla 189. Fichas de problemas de la inspección heurística.*
 
-| # | Evidencia y efecto | Recomendación |
-| --- | --- | --- |
-| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. |
-| 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. |
-| 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. |
+| # | Evidencia y efecto | Recomendación | Reinspección del 01/12/2026 |
+| --- | --- | --- | --- |
+| 1 | El CTA «Descargar en Android» apunta a `CraveWallet-TB1-cloud-debug.apk`. Quien siga ese recorrido recibe un instalador del hito anterior. Véase la figura TB2-5 y el estado de Firebase en la tabla 182. | Identificar la entrega de TB2 en el recorrido de descarga y conducir a la distribución vigente de Firebase con instrucciones de acceso para el docente. | Corregido. La sección de descarga ya no enlaza el APK de TB1. Ofrece «Abrir CraveWallet Web», que lleva a la aplicación de GitHub Pages, e indica que el APK de TB2 se instala desde la invitación de Firebase App Distribution que comparte el equipo. |
+| 2 | La figura TB2-5 muestra la mención al Banco de la Nación. El texto de la página también anuncia exactitud y actualización al minuto. El servicio de conversión devuelve una estimación a partir de la última cotización disponible. | Mostrar «estimación en soles» y aclarar que la aplicación indica la fuente y la fecha cuando conoce la cotización. | Corregido. Ya no aparecen el Banco de la Nación ni la promesa de exactitud al minuto. La página habla de «estimación en soles» con una cotización fechada y aclara que el importe final depende del tipo de cambio del banco. |
+| 3 | En el corte público de Vercel falta el destino FAQ. El código de `develop` lo incorpora con cinco preguntas y acceso desde la navegación. | Publicar el corte que implementa US32 y comprobar que el enlace funciona en ambos idiomas. | Corregido. La navegación incluye «Preguntas frecuentes» (`/es#faq`) y «FAQ» (`/en#faq`), con cinco preguntas desplegables en cada idioma (`US32`). |
 
-*Fuente: captura pública, inventario de despliegue de la tabla 182 y código de la landing.*
+*Fuente: captura pública, inventario de despliegue de la tabla 182, código de la landing, HTML servido por `https://cravewallet-landing.vercel.app/es` y `/en` el 1 de diciembre de 2026 y [PR #3 de la landing](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing/pull/3).*
 
 #### Videos finales de TB2
 
