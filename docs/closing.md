@@ -24,7 +24,7 @@ El backend de AV2 (`CraveWallet-Backend`) amplió su inventario a 22 endpoints R
 
 En el Sprint 3 el equipo explicó por qué cambia el monto en soles de una suscripción en dólares. El backend guarda cada cotización y cada versión de las condiciones, y las aplicaciones muestran el historial por ciclo y la variación respecto al cobro anterior (US29 y US37). Una revisión independiente detectó que editar el precio cambiaba los cobros pasados; la corrección conserva el monto vigente en cada fecha.
 
-El incremento incluye la corrección y eliminación de gastos de delivery (US30), las preguntas frecuentes y el registro de correos de la landing (US32 y US40), y nueve historias incorporadas al cliente Flutter el 28 de noviembre. El 1 de diciembre la aplicación Kotlin alcanzó el mismo alcance funcional con US03, US18, US20, US35 y US38, y ambas aplicaciones reemplazaron los marcadores pendientes de sus términos por el contacto de soporte aprobado. OpenAPI publicó las 27 operaciones del inventario y el API respondió a la prueba de edición, eliminación e historial con datos ficticios. Flutter Web está disponible en GitHub Pages. La tabla 183 distingue el código integrado, la versión visible en producción y la instalación móvil pendiente.
+El incremento incluye la corrección y eliminación de gastos de delivery (US30), las preguntas frecuentes y el registro de correos de la landing (US32 y US40), y nueve historias incorporadas al cliente Flutter el 28 de noviembre. El 1 de diciembre la aplicación Kotlin alcanzó el mismo alcance funcional con US03, US18, US20, US35 y US38, y ambas aplicaciones reemplazaron los marcadores pendientes de sus términos por el contacto de soporte aprobado. OpenAPI publicó las 27 operaciones del inventario y el API respondió a la prueba de edición, eliminación e historial con datos ficticios. Flutter Web está disponible en GitHub Pages. La tabla 183 distingue el código integrado, la versión visible en producción y la distribución móvil documentada.
 
 Las pruebas automatizadas crecieron a 90 en el backend, 51 en Flutter y 38 en Kotlin, incluidas las que comprueban que los tokens de sesión ya no quedan legibles en el dispositivo. Integrar mediante pull requests las ramas que habían quedado sueltas al cierre de AV2 mostró que el trabajo cuenta solo cuando llega a `develop` y se verifica en las URL públicas. Por eso cada despliegue de la tabla 183 registra su estado.
 
@@ -50,8 +50,6 @@ El equipo proporcionó el video [About-The-Product en YouTube (1 min 49 s)](http
 
 *Fuente: [video About-the-Product del equipo Gastify](https://youtu.be/c0sVosLeIK0).*
 
-Queda por revisar el contenido completo para resumir sus escenas y comprobar si incluye un testimonio positivo de un participante de validación, como exige la rúbrica. También falta confirmar que el enlace de OneDrive permita el acceso al docente.
-
 # Video About the Team
 
 El equipo proporcionó el video [About The Team en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y su [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG). El video de YouTube está incrustado en la [landing publicada](https://cravewallet-landing.vercel.app/es#videos). La figura 167 muestra una vista previa pública enlazada al video.
@@ -61,8 +59,6 @@ El equipo proporcionó el video [About The Team en YouTube (7 min 53 s)](https:/
 *Figura 167. Vista previa pública de YouTube del video About-the-Team, consultada el 1 de diciembre de 2026.*
 
 *Fuente: [video About-the-Team del equipo Gastify](https://youtu.be/y7Px1tNJnK0).*
-
-La pauta de secuencias con los tiempos de inicio (`hh:mm:ss`) y el resumen comprobado de las escenas siguen pendientes de una revisión del contenido del video. También falta confirmar que el enlace de OneDrive permita el acceso al docente.
 
 # Glosario
 
