@@ -42,15 +42,23 @@ La [grabación de validación interna (4 min 53 s)](https://github.com/1ACC0238-
 
 # Video About the Product
 
-El video final de *About the Product* todavía no se ha entregado. La pauta prevista presenta el problema de los cobros recurrentes, la propuesta de CraveWallet, un recorrido por la landing y la aplicación, y un testimonio positivo real de un participante de validación. Cuando se publique, esta sección deberá incluir su captura, duración y enlaces de OneDrive/Stream y YouTube, además de la inserción del video en la landing.
+El equipo proporcionó el video [About-The-Product en YouTube (1 min 49 s)](https://youtu.be/c0sVosLeIK0) y su [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQDMXSdaktzHTKGcrEBt-XlkAS-uR8U0JAgu2VqtTwDfH74?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jGBT4b). La figura 166 muestra la vista previa pública de YouTube, con la aplicación Flutter en el emulador y el modo demostración activo; al pulsarla se abre el video. El video está incrustado en la [landing publicada](https://cravewallet-landing.vercel.app/es#videos).
+
+[![Vista previa del video About-the-Product](evidence/tb2/about-the-product-preview.jpg)](https://youtu.be/c0sVosLeIK0)
+
+*Figura 166. Vista previa pública de YouTube del video About-the-Product, consultada el 1 de diciembre de 2026.*
+
+*Fuente: [video About-the-Product del equipo Gastify](https://youtu.be/c0sVosLeIK0).*
+
+Queda por revisar el contenido completo para resumir sus escenas y comprobar si incluye un testimonio positivo de un participante de validación, como exige la rúbrica. También falta confirmar que el enlace de OneDrive permita el acceso al docente.
 
 # Video About the Team
 
-El equipo proporcionó el video [About The Team en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y su [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG). El video de YouTube está incrustado en la [landing publicada](https://cravewallet-landing.vercel.app/es#videos). La figura 166 muestra una vista previa pública enlazada al video.
+El equipo proporcionó el video [About The Team en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y su [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG). El video de YouTube está incrustado en la [landing publicada](https://cravewallet-landing.vercel.app/es#videos). La figura 167 muestra una vista previa pública enlazada al video.
 
 [![Vista previa del video About-the-Team](evidence/tb2/about-the-team-preview.jpg)](https://youtu.be/y7Px1tNJnK0)
 
-*Figura 166. Vista previa pública de YouTube del video About-the-Team, consultada el 1 de diciembre de 2026.*
+*Figura 167. Vista previa pública de YouTube del video About-the-Team, consultada el 1 de diciembre de 2026.*
 
 *Fuente: [video About-the-Team del equipo Gastify](https://youtu.be/y7Px1tNJnK0).*
 
@@ -177,13 +185,13 @@ El Product Backlog de CraveWallet se gestiona en Trello. El tablero organiza las
 
 **Enlace público del tablero:** [CraveWallet – Product Backlog](https://trello.com/b/W0MvIjVH/cravewallet-product-backlog)
 
-La figura 167 muestra una vista parcial del tablero después de la revisión TB1 del 10 de octubre de 2026. El [inventario observado de las 52 tarjetas](evidence/backlog/2026-10-10-board.json) registra los cuatro sprints: 25 tarjetas / 72 SP, 8 / 17 SP, 9 / 29 SP y 10 / 30 SP. La tabla 84 conserva la asignación inicial y la revisada; los puntos representan alcance asignado, no trabajo completado. La [captura de la planificación inicial de AV1](images/chapter_2/Product_Backlog_Trello_av1.png) se conserva para trazar el cambio.
+La figura 168 muestra una vista parcial del tablero después de la revisión TB1 del 10 de octubre de 2026. El [inventario observado de las 52 tarjetas](evidence/backlog/2026-10-10-board.json) registra los cuatro sprints: 25 tarjetas / 72 SP, 8 / 17 SP, 9 / 29 SP y 10 / 30 SP. La tabla 84 conserva la asignación inicial y la revisada; los puntos representan alcance asignado, no trabajo completado. La [captura de la planificación inicial de AV1](images/chapter_2/Product_Backlog_Trello_av1.png) se conserva para trazar el cambio.
 
 ![Product Backlog de CraveWallet en Trello](images/chapter_2/Product_Backlog_Trello.png)
 
 <!-- pdf:omit-start -->
 
-*Figura 167. Product Backlog de CraveWallet en Trello.*
+*Figura 168. Product Backlog de CraveWallet en Trello.*
 
 <!-- pdf:omit-end -->
 
