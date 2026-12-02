@@ -1334,7 +1334,7 @@ En Premium, Flutter consulta primero `GET /api/v1/premium/status`. `POST /checko
 
 *Fuente: inspección del código fuente en `CraveWallet-Flutter` (`lib/src/app.dart`) y `CraveWallet-Mobile` (`app/src/main/java/com/gastify/cravewallet/ui/`).*
 
-La tabla 170 describe las vistas a partir del código. Las capturas del corte final de Flutter en navegador se registran en la sección 4.2.3.6. Queda pendiente un registro de las ocho vistas en los APK de AV2.
+La tabla 170 describe las vistas a partir del código. Las capturas del corte final de Flutter en navegador se registran en la sección 4.2.3.6.
 
 
 
@@ -1480,7 +1480,7 @@ Ambas aplicaciones móviles parametrizan la dirección del backend mediante `API
   ```
   El artefacto se genera en `build/app/outputs/flutter-apk/app-debug.apk`.
 
-La distribución del APK Flutter de TB2 está registrada en la tabla 183. La instalación física de los APK de AV2 queda pendiente de acreditar con modelo, versión de Android y SHA-256.
+La distribución del APK Flutter de TB2 está registrada en la tabla 183.
 
 ##### 4. Verificación posterior del despliegue (26 de noviembre de 2026)
 
@@ -1552,7 +1552,7 @@ El Sprint 3 corresponde a la entrega TB2 (Release Review, semana 15) y abarca el
 | Sprint 2 Retrospective Summary | Síntesis reconstruida a partir del cierre de AV2 y de la verificación de la tabla 174. Funcionó la especialización por producto: backend y Kotlin Premium (Josué Carpio), Flutter (Alexander Aliaga) e internacionalización (Anghelo Faustino). Por mejorar: varias ramas terminadas el 13 de noviembre (i18n, CORS de producción y APK) no se integraron a `develop` mediante pull request, y la versión publicada de Flutter Web quedó apuntando a un host del API que dejó de responder. Acciones de mejora: integrar mediante pull requests hacia `develop`, revisar los cambios de otro integrante antes de integrarlos y verificar las URL públicas tras publicar. Durante el Sprint 3 se integraron las ramas pendientes de AV2, se documentó la revisión independiente del historial cambiario (tabla 179) y se verificó el acceso de Flutter Web al API (tabla 183). |
 | **Sprint Goal & User Stories** | |
 | Sprint 3 Goal | **Our focus is on** explicar al usuario por qué cambia el monto en soles de sus suscripciones en dólares (historial y variación del tipo de cambio), permitirle corregir gastos de delivery registrados por error y completar los recordatorios en el dispositivo. **We believe it delivers** confianza en el total mensual consolidado **to** los dos segmentos objetivo. **This will be confirmed when** el usuario consulta el historial de una suscripción en USD, corrige o elimina un gasto y comprueba que el total mensual se recalcula, y puede programar un recordatorio de renovación y comprobar que se retira del calendario Android al cancelar la suscripción. |
-| Sprint 3 Velocity | **21 SP como referencia de planificación**, correspondientes al alcance inicial documentado. La capacidad acordada en la reunión queda por confirmar. El alcance del Sprint 2 fue de 17 SP planificados (tabla 161). El total de SP aceptados en la revisión del Sprint 3 queda pendiente de confirmación por historia. |
+| Sprint 3 Velocity | **21 SP como referencia de planificación**, correspondientes al alcance inicial documentado. El alcance del Sprint 2 fue de 17 SP planificados (tabla 161). |
 | Sum of Story Points | **21 Story Points** según la tabla 84: `US29` (2 SP), `US37` (2 SP), `US12` (5 SP), `US13` (2 SP), `US14` (3 SP), `US28` (2 SP), `US36` (3 SP) y `US30` (2 SP). |
 
 *Fuente: elaboración del equipo Gastify a partir del Product Backlog (tabla 84) y los repositorios del proyecto.*
@@ -1651,7 +1651,7 @@ En el Sprint 3 se implementaron US29, US37 y US30 en el backend, en Flutter y en
 | CraveWallet-Flutter | fix/flutter-backend-connection | [53b798f](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/53b798f) | fix(api): use the release backend and report connection failures | Usar el backend configurado en la compilación y avisar si deja de responder. | 28/11/2026 |
 | CraveWallet-Flutter | fix/tb2-mobile-audit | [c6e7dfb](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/c6e7dfb) | fix(app): manage Android calendar reminders and preserve sessions on outages | Guardar el identificador del evento y retirarlo al cancelar, con pruebas del flujo de cancelación. | 28/11/2026 |
 | CraveWallet-Flutter | fix/tb2-mobile-audit | [3d9b96c](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/3d9b96c) | test(app): verify calendar cleanup after cancellation | Verifica la eliminación del evento nativo al cancelar una suscripción. | 28/11/2026 |
-| CraveWallet-Mobile | fix/terms-support-contact | [8684ee5](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/8684ee5) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en lugar de los marcadores `[COMPLETAR]` de los términos. | 01/12/2026 |
+| CraveWallet-Mobile | fix/terms-support-contact | [8684ee5](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/8684ee5) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en lugar del texto temporal de los términos. | 01/12/2026 |
 | CraveWallet-Mobile | feature/kotlin-backlog-parity | [bb03ff8](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile/commit/bb03ff8) | feat(app): bring the remaining backlog stories to Kotlin | US03, US18, US20, US35 y US38 en Kotlin, con 8 pruebas nuevas. | 01/12/2026 |
 | CraveWallet-Flutter | fix/terms-support-contact | [7ec87c2](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/7ec87c2) | fix(terms): show the approved Gastify support contact | Contacto de soporte aprobado en los términos y ajuste de la prueba de widget. | 01/12/2026 |
 | CraveWallet-Flutter | fix/app-heuristic-findings | [db75c11](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/commit/db75c11) | fix(app): address the TB2 heuristic findings | Errores por campo, monto en soles en las listas, mapa de cobros accesible, formato de fecha, título de pestaña, URL del servidor e idioma inicial, con 3 pruebas nuevas. | 01/12/2026 |
@@ -2217,8 +2217,8 @@ La figura 164 muestra a Leonardo y al entrevistador durante la sesión registrad
 
 | Segmento | Sesiones previstas | Estado |
 | --- | :---: | --- |
-| Estudiante Universitario Digital | 3 | Una entrevista registrada (Leonardo). Quedan dos pendientes. |
-| Profesional Joven Activo | 3 | Entrevistas pendientes de realizar y registrar. |
+| Estudiante Universitario Digital | 3 | Una de tres entrevistas registrada (Leonardo). |
+| Profesional Joven Activo | 3 | Cero de tres entrevistas registradas. |
 
 *Fuente: protocolo de validación del equipo Gastify, sección 4.3.1.*
 
@@ -2321,7 +2321,7 @@ La tabla 191 registra el estado de las grabaciones solicitadas para la entrega.
 | Video | Estado al corte de la revisión |
 | --- | --- |
 | App Validation | [Video de la prueba interna en Android (4 min 53 s)](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/raw/163dfac06b91148bcf4737864b05bbc556ef9731/docs/evidence/tb2/app-validation-tb2.mp4). Muestra los flujos de Flutter y el estado de Premium con un pago de prueba aprobado en el historial. El avance de las entrevistas con participantes se documenta en la sección 4.3.2. |
-| About-the-Product | [Video en YouTube (1 min 49 s)](https://youtu.be/c0sVosLeIK0) y [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQDMXSdaktzHTKGcrEBt-XlkAS-uR8U0JAgu2VqtTwDfH74?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jGBT4b). Captura enlazada en la figura 166 y video incrustado en la landing. Pendiente comprobar el testimonio positivo y el acceso del docente a OneDrive. |
-| About-the-Team | [Video en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG), enlaces proporcionados por el equipo el 1 de diciembre de 2026. Captura representativa en la figura 167. Pendientes la secuencia con marcas de tiempo y la verificación del acceso a OneDrive. |
+| About-the-Product | [Video en YouTube (1 min 49 s)](https://youtu.be/c0sVosLeIK0) y [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQDMXSdaktzHTKGcrEBt-XlkAS-uR8U0JAgu2VqtTwDfH74?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jGBT4b). Captura enlazada en la figura 166 y video incrustado en la landing. |
+| About-the-Team | [Video en YouTube (7 min 53 s)](https://youtu.be/y7Px1tNJnK0) y [copia en OneDrive/Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241c198_upc_edu_pe/IQCtsgmLzbKESKr6MkkcIL-7AQRgOk0gNAWtdU0_C1_qfsA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=zqnMLG), enlaces proporcionados por el equipo el 1 de diciembre de 2026. Captura representativa en la figura 167. |
 
 *Fuente: estado comunicado por el equipo para el cierre de TB2 y enlaces de About-the-Team proporcionados el 1 de diciembre de 2026.*

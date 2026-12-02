@@ -36,7 +36,7 @@ for name in FILES:
     for group in re.findall(r'\[([^\]\n]*@[a-zA-Z][^\]\n]*)\]', text):
         for key in re.findall(r'@([a-zA-Z][\w-]*)', group):
             if key not in keys: errors.append(f'{name}: undefined citation {key}')
-    if re.search(r'\[\[PENDIENTE|\[COMPLETAR:|Acceptance Criteria \(continuación\)', text):
+    if re.search(r'\[\[(?:PENDIENTE|FECHA)\]\]|\[COMPLETAR(?:[^\]]*)\]|Acceptance Criteria \(continuación\)', text):
         errors.append(f'{name}: unresolved template marker')
     result = subprocess.run(['pandoc',str(path),'--from=markdown-yaml_metadata_block','--to=json'],capture_output=True,text=True,encoding='utf-8',check=True)
     doc=json.loads(result.stdout)
