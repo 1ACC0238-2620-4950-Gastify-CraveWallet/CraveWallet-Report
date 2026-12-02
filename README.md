@@ -40,6 +40,7 @@ La tabla 1 registra las versiones del informe, su fecha, su autor y los cambios 
 | TB2 — primera entrevista de validación | 01/12/2026 | Alexander Aliaga | Registro de la entrevista de Leonardo, su grabación y sus observaciones en la sección 4.3.2 (PR #49). La tabla 187 conserva el avance por segmento. |
 | TB2 — evidencias audiovisuales finales | 01/12/2026 | Equipo Gastify | Capturas enlazadas de la entrevista de Leonardo y la validación interna; enlaces de YouTube y OneDrive y vista previa de About-the-Team en la sección 4.3. |
 | TB2 — secciones de videos finales | 01/12/2026 | Equipo Gastify | Reubicación de App Validation, About the Product y About the Team en secciones propias después de Conclusiones, según la estructura del trabajo final. |
+| TB2 — publicación de About the Product | 01/12/2026 | Equipo Gastify | Enlaces de YouTube y OneDrive, duración de 1 min 49 s y captura enlazada del video en su sección propia y en el estado de los videos finales. |
 
 *Fuente: elaboración del equipo Gastify*
 
