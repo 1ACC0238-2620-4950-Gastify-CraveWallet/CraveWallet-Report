@@ -183,13 +183,9 @@ El Product Backlog de CraveWallet se gestiona en Trello. El tablero organiza las
 
 La figura 168 muestra una vista parcial del tablero después de la revisión TB1 del 10 de octubre de 2026. El [inventario observado de las 52 tarjetas](evidence/backlog/2026-10-10-board.json) registra los cuatro sprints: 25 tarjetas / 72 SP, 8 / 17 SP, 9 / 29 SP y 10 / 30 SP. La tabla 84 conserva la asignación inicial y la revisada; los puntos representan alcance asignado, no trabajo completado. La [captura de la planificación inicial de AV1](images/chapter_2/Product_Backlog_Trello_av1.png) se conserva para trazar el cambio.
 
-![Product Backlog de CraveWallet en Trello](images/chapter_2/Product_Backlog_Trello.png)
-
-<!-- pdf:omit-start -->
+[![Product Backlog de CraveWallet en Trello](images/chapter_2/Product_Backlog_Trello.png)](https://trello.com/b/W0MvIjVH/cravewallet-product-backlog)
 
 *Figura 168. Product Backlog de CraveWallet en Trello.*
-
-<!-- pdf:omit-end -->
 
 *Fuente: captura del tablero público de Trello del equipo Gastify, 10 de octubre de 2026 (America/Lima); el inventario completo se registra en evidence/backlog/2026-10-10-board.json.*
 
@@ -219,7 +215,6 @@ La figura 168 muestra una vista parcial del tablero después de la revisión TB1
 - [Landing page en Vercel](https://cravewallet-landing.vercel.app/es) y [repositorio `cravewallet-landing`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/cravewallet-landing).
 - [Servicios RESTful en Render](https://cravewallet-api-av2.onrender.com/actuator/health), [documentación OpenAPI (Swagger UI)](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html) y [repositorio `CraveWallet-Backend`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Backend).
 - [Aplicación Flutter Web en GitHub Pages](https://1acc0238-2620-4950-gastify-cravewallet.github.io/CraveWallet-Flutter/) y [repositorio `CraveWallet-Flutter`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter), con las pruebas de las historias completadas en [`test/backlog_completion_test.dart`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/blob/develop/test/backlog_completion_test.dart).
-- [Repositorio de la aplicación Android en Kotlin `CraveWallet-Mobile`](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile).
-- [Tablero del Sprint 3 en Trello](https://trello.com/b/7kXm7rmW/cravewallet-sprint-3).
-- Aplicación Flutter para Android, versión 1.0.0 (build 10), distribuida en Firebase App Distribution. [Ejecución de compilación y distribución](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46602781696).
-- Estado de las entrevistas y los videos finales en la [sección 4.3](chapter_4.md#43-validation-interviews).
+- [App Android en Kotlin](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Mobile) y [tablero del Sprint 3](https://trello.com/b/7kXm7rmW/cravewallet-sprint-3).
+- [Flutter Android 1.0.0 (build 10) distribuido en Firebase](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Flutter/actions/runs/46602781696).
+- Entrevistas y videos finales: [sección 4.3](chapter_4.md#43-validation-interviews).
