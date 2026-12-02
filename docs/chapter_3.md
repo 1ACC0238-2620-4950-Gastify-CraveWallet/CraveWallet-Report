@@ -57,11 +57,11 @@ La tabla 102 presenta los colores base de fondos y superficies.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-background` | `#F8FAFC` | ![](https://img.shields.io/badge/-F8FAFC-F8FAFC) | Fondo general de pantallas |
-| `color-surface` | `#FFFFFF` | ![](https://img.shields.io/badge/-FFFFFF-FFFFFF?style=flat&border=1) | Tarjetas, modales, Bottom Sheet |
-| `color-surface-variant` | `#EEF2F7` | ![](https://img.shields.io/badge/-EEF2F7-EEF2F7) | Fondos de secciones colapsadas, chips |
-| `color-on-surface` | `#0F172A` | ![](https://img.shields.io/badge/-0F172A-0F172A) | Texto principal sobre fondos claros |
-| `color-on-surface-variant` | `#64748B` | ![](https://img.shields.io/badge/-64748B-64748B) | Texto secundario, subtítulos, fechas |
+| `color-background` | `#F8FAFC` | ![Muestra #F8FAFC](images/chapter_3/swatches/f8fafc.png) | Fondo general de pantallas |
+| `color-surface` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Tarjetas, modales, Bottom Sheet |
+| `color-surface-variant` | `#EEF2F7` | ![Muestra #EEF2F7](images/chapter_3/swatches/eef2f7.png) | Fondos de secciones colapsadas, chips |
+| `color-on-surface` | `#0F172A` | ![Muestra #0F172A](images/chapter_3/swatches/0f172a.png) | Texto principal sobre fondos claros |
+| `color-on-surface-variant` | `#64748B` | ![Muestra #64748B](images/chapter_3/swatches/64748b.png) | Texto secundario, subtítulos, fechas |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -73,11 +73,11 @@ La tabla 103 presenta los colores primarios de marca y estructura.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-primary` | `#3B4FD8` | ![](https://img.shields.io/badge/-3B4FD8-3B4FD8) | Botones primarios, barra de navegación activa, encabezados |
-| `color-primary-container` | `#E0E4FF` | ![](https://img.shields.io/badge/-E0E4FF-E0E4FF) | Fondo de chips seleccionados, estado activo de tarjeta |
-| `color-on-primary` | `#FFFFFF` | ![](https://img.shields.io/badge/-FFFFFF-FFFFFF?style=flat&border=1) | Texto e íconos sobre fondo primario |
-| `color-on-primary-container` | `#0A1172` | ![](https://img.shields.io/badge/-0A1172-0A1172) | Texto sobre contenedores primarios |
-| `color-primary-dark` | `#2537B0` | ![](https://img.shields.io/badge/-2537B0-2537B0) | Estado pressed de botones primarios |
+| `color-primary` | `#3B4FD8` | ![Muestra #3B4FD8](images/chapter_3/swatches/3b4fd8.png) | Botones primarios, barra de navegación activa, encabezados |
+| `color-primary-container` | `#E0E4FF` | ![Muestra #E0E4FF](images/chapter_3/swatches/e0e4ff.png) | Fondo de chips seleccionados, estado activo de tarjeta |
+| `color-on-primary` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Texto e íconos sobre fondo primario |
+| `color-on-primary-container` | `#0A1172` | ![Muestra #0A1172](images/chapter_3/swatches/0a1172.png) | Texto sobre contenedores primarios |
+| `color-primary-dark` | `#2537B0` | ![Muestra #2537B0](images/chapter_3/swatches/2537b0.png) | Estado pressed de botones primarios |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -89,9 +89,9 @@ La tabla 104 presenta los colores de acento para alertas y llamadas a la acción
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-accent` | `#F97316` | ![](https://img.shields.io/badge/-F97316-F97316) | FAB, badges de alerta, etiqueta "Cobro mañana" |
-| `color-accent-container` | `#FFF0E0` | ![](https://img.shields.io/badge/-FFF0E0-FFF0E0) | Fondo de tarjetas con Billing Alert activo |
-| `color-on-accent` | `#FFFFFF` | ![](https://img.shields.io/badge/-FFFFFF-FFFFFF?style=flat&border=1) | Íconos y texto sobre fondo acento |
+| `color-accent` | `#F97316` | ![Muestra #F97316](images/chapter_3/swatches/f97316.png) | FAB, badges de alerta, etiqueta "Cobro mañana" |
+| `color-accent-container` | `#FFF0E0` | ![Muestra #FFF0E0](images/chapter_3/swatches/fff0e0.png) | Fondo de tarjetas con Billing Alert activo |
+| `color-on-accent` | `#FFFFFF` | ![Muestra #FFFFFF](images/chapter_3/swatches/ffffff.png) | Íconos y texto sobre fondo acento |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -103,10 +103,10 @@ La tabla 105 presenta los colores semánticos de los estados del sistema.
 
 | Token | HEX | Visual | Uso |
 | --- | --- | --- | --- |
-| `color-success` | `#22C55E` | ![](https://img.shields.io/badge/-22C55E-22C55E) | Suscripción activa, pago confirmado, conversión exitosa |
-| `color-warning` | `#FBBF24` | ![](https://img.shields.io/badge/-FBBF24-FBBF24) | Renovación en 3-7 días |
-| `color-error` | `#EF4444` | ![](https://img.shields.io/badge/-EF4444-EF4444) | Pago fallido, presupuesto excedido, suscripción vencida |
-| `color-info` | `#38BDF8` | ![](https://img.shields.io/badge/-38BDF8-38BDF8) | Tipo de cambio actualizado, información neutral |
+| `color-success` | `#22C55E` | ![Muestra #22C55E](images/chapter_3/swatches/22c55e.png) | Suscripción activa, pago confirmado, conversión exitosa |
+| `color-warning` | `#FBBF24` | ![Muestra #FBBF24](images/chapter_3/swatches/fbbf24.png) | Renovación en 3-7 días |
+| `color-error` | `#EF4444` | ![Muestra #EF4444](images/chapter_3/swatches/ef4444.png) | Pago fallido, presupuesto excedido, suscripción vencida |
+| `color-info` | `#38BDF8` | ![Muestra #38BDF8](images/chapter_3/swatches/38bdf8.png) | Tipo de cambio actualizado, información neutral |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -284,7 +284,7 @@ Las animaciones siguen el sistema de motion de Material Design 3 con curvas de e
 
 #### 3.1.2.1. Organization Systems
 
-La arquitectura de información de CraveWallet organiza el contenido a través de tres esquemas complementarios, seleccionados según el tipo de tarea que el usuario realiza en cada pantalla.
+La arquitectura de información de CraveWallet organiza el contenido a través de tres esquemas complementarios, seleccionados según el tipo de tarea que el usuario realiza en cada pantalla y alineados con los atributos consolidados de usabilidad en aplicaciones móviles —eficiencia, carga cognitiva reducida y memorabilidad— [@weichbroth2024usability].
 
 ***
 
@@ -316,7 +316,7 @@ Los flujos de tarea multi-paso utilizan un esquema **secuencial lineal** que gu�
 | Flujo | Pasos | Pantalla guía |
 | --- | --- | --- |
 | Alta de suscripción | 3 pasos: (1) Seleccionar servicio o ingresar manual → (2) Configurar monto, ciclo y fecha → (3) Confirmar y activar recordatorio | Indicador de 3 pasos en un bottom sheet |
-| Activación Premium | 4 pasos: (1) Ver plan → (2) Elegir ciclo (mensual/anual) → (3) Ingresar datos de pago Stripe → (4) Confirmación | Pantalla a pantalla con barra de progreso |
+| Activación Premium | 4 pasos: (1) Ver plan → (2) Elegir ciclo mensual (S/ 9.99) → (3) Completar pago en checkout de Mercado Pago (diseñado inicialmente con Stripe en TB1) → (4) Confirmación | Pantalla a pantalla con barra de progreso |
 | Onboarding inicial | 3 pasos: (1) Segmento de usuario → (2) Agregar primera suscripción sugerida → (3) Activar recordatorios de calendario | Carrusel con ilustraciones |
 
 *Fuente: elaboración del equipo Gastify.*
@@ -405,7 +405,7 @@ La tabla 117 presenta las etiquetas de las acciones primarias.
 | Descartar cambios | **Descartar** | Botón secundario en formularios |
 | Activar recordatorio de calendario | **Activar recordatorio** | Paso 3 del flujo de alta |
 | Pasar a Premium | **Ver Premium** | Banner en Dashboard y pantalla de Perfil |
-| Convertir a Premium (CTA final) | **Suscribirme** | Pantalla de checkout Stripe |
+| Convertir a Premium (CTA final) | **Suscribirme / Ir a Mercado Pago** | Pantalla de checkout Mercado Pago (diseñada en TB1 con Stripe) |
 
 *Fuente: elaboración del equipo Gastify.*
 
@@ -524,7 +524,7 @@ La tabla 120 presenta los campos de la ficha ASO en Google Play Store.
 | **Categoría principal** | Finanzas |
 | **Categoría secundaria** | Productividad |
 | **Content Rating** | Apto para todos (PEGI 3 / ESRB Everyone) |
-| **Permisos requeridos** | `READ_CALENDAR`, `WRITE_CALENDAR` (recordatorios), `INTERNET` (ExchangeRate-API, Stripe) |
+| **Permisos requeridos** | `READ_CALENDAR`, `WRITE_CALENDAR` (recordatorios), `INTERNET` (ExchangeRate-API, Google Places, Mercado Pago) |
 
 *Fuente: elaboración del equipo Gastify.*
 
