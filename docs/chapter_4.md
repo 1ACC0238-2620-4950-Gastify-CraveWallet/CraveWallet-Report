@@ -1581,9 +1581,13 @@ El Sprint Backlog 3 organiza el trabajo para explicar los cambios en los cobros 
 
 La figura 140 muestra el tablero del Sprint 3 al cierre.
 
-![Tablero del Sprint 3 con 23 tarjetas en Done y S3-T08 visible](images/chapter_4/TrelloSprint3-cierre.jpg)
+![Tablero del Sprint Backlog 3 en Trello después de la actualización del 30/11/2026. Identificador de evidencia: TB2-2](images/chapter_4/TrelloSprint3-cierre.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 140. Tablero del Sprint Backlog 3 en Trello después de la actualización del 30/11/2026. Identificador de evidencia: TB2-2.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: captura del tablero público de Trello del equipo Gastify, 30/11/2026.*
 
@@ -1841,17 +1845,25 @@ Con las historias completadas el 28 de noviembre, la aplicación Flutter incorpo
 
 En Flutter Web se abrió desde Inicio el detalle de una suscripción de demostración en USD. La figura 141 muestra el importe original, la equivalencia en soles y la tasa de ejemplo. La sesión usó datos locales. La edición y eliminación de gastos se comprobaron por separado mediante el API público (sección 4.2.3.7).
 
-![Detalle de una suscripción en USD en Flutter Web](evidence/tb2/flutter-web-demo.jpg)
+![Detalle de suscripción en el modo demostración de Flutter Web. Identificador de evidencia: TB2-3](evidence/tb2/flutter-web-demo.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 141. Detalle de suscripción en el modo demostración de Flutter Web. Identificador de evidencia: TB2-3.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: captura de la aplicación publicada en GitHub Pages, 28 de noviembre de 2026 (hora de Lima).*
 
 En una segunda verificación se inició sesión desde la publicación de GitHub Pages con una cuenta de prueba. El panel de inicio recuperó del API de AV2 la suscripción guardada de USD 12.50 y mostró la estimación de S/ 43.31. La figura 142 registra el recorrido conectado. El cierre de sesión regresó al formulario de acceso.
 
-![Flutter Web conectado con una suscripción de prueba guardada en el API](evidence/tb2/flutter-web-connected.jpg)
+![Suscripción recuperada del backend tras iniciar sesión en Flutter Web. Identificador de evidencia: TB2-6](evidence/tb2/flutter-web-connected.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 142. Suscripción recuperada del backend tras iniciar sesión en Flutter Web. Identificador de evidencia: TB2-6.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: prueba en GitHub Pages con datos ficticios, 28 de noviembre de 2026 (hora de Lima).*
 
@@ -1991,9 +2003,13 @@ El Sprint 3 agrega cinco operaciones REST documentadas con anotaciones OpenAPI. 
 
 Las cuatro operaciones de gastos e historial requieren JWT. La operación de novedades (US40) es pública y usa el mismo código de éxito para correos nuevos y repetidos. El 28 de noviembre [OpenAPI público](https://cravewallet-api-av2.onrender.com/v3/api-docs) devolvió HTTP 200 con las 27 operaciones del inventario, incluidas las cinco de la tabla 182. La figura 152 muestra [Swagger UI](https://cravewallet-api-av2.onrender.com/swagger-ui/index.html) en Render.
 
-![Swagger UI del backend público de CraveWallet](evidence/tb2/swagger-publico.jpg)
+![Documentación interactiva del API público. Identificador de evidencia: TB2-4](evidence/tb2/swagger-publico.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 152. Documentación interactiva del API público. Identificador de evidencia: TB2-4.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: captura de Swagger UI en Render, 28 de noviembre de 2026 (hora de Lima).*
 
@@ -2024,9 +2040,13 @@ La aplicación vigente de TB2 es la de GitHub Pages. Al comparar las compilacion
 
 La figura 153 conserva la vista pública del 28/11/2026. La [landing actualizada](https://cravewallet-landing.vercel.app/es) corresponde a la publicación del 30/11/2026.
 
-![Landing pública de CraveWallet](evidence/tb2/landing-publicada.jpg)
+![Landing de producción de CraveWallet. Identificador de evidencia: TB2-5](evidence/tb2/landing-publicada.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 153. Landing de producción de CraveWallet. Identificador de evidencia: TB2-5.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: captura de la landing de Vercel, 28 de noviembre de 2026 (hora de Lima).*
 
@@ -2101,63 +2121,103 @@ Para revisar la actividad de cada producto se enlazan los paneles de GitHub. El 
 
 La figura 154 y la figura 155 corresponden a `cravewallet-landing`; la figura 156 y la figura 157, a `CraveWallet-Mobile`; la figura 158 y la figura 159, a `CraveWallet-Flutter`; la figura 160 y la figura 161, a `CraveWallet-Backend`; y la figura 162 y la figura 163, a `CraveWallet-Report`. Muestran las vistas de GitHub disponibles para el cierre del sprint. Pulse usa la opción de un mes y abarca del 29/10 al 29/11 de 2026. Contributors usa la opción del último mes, agrupa por semana y cuenta los commits de la rama predeterminada, excluidos los commits de integración. Para el conteo por integrante en el intervalo específico del sprint y los PR del cierre, véanse las tablas 184 y 185.
 
-![GitHub Pulse de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-pulse.jpg)
+![GitHub Pulse de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-7](images/chapter_4/sprint3-cravewallet-landing-pulse.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 154. GitHub Pulse de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-7.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio cravewallet-landing, 30/11/2026.*
 
-![GitHub Contributors de cravewallet-landing](images/chapter_4/sprint3-cravewallet-landing-contributors.jpg)
+![GitHub Contributors de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-8](images/chapter_4/sprint3-cravewallet-landing-contributors.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 155. GitHub Contributors de cravewallet-landing, captura del 30/11/2026. Identificador de evidencia: TB2-8.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio cravewallet-landing, 30/11/2026.*
 
-![GitHub Pulse de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-pulse.jpg)
+![GitHub Pulse de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-9](images/chapter_4/sprint3-cravewallet-mobile-pulse.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 156. GitHub Pulse de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-9.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Mobile, 30/11/2026.*
 
-![GitHub Contributors de CraveWallet-Mobile](images/chapter_4/sprint3-cravewallet-mobile-contributors.jpg)
+![GitHub Contributors de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-10](images/chapter_4/sprint3-cravewallet-mobile-contributors.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 157. GitHub Contributors de CraveWallet-Mobile, captura del 30/11/2026. Identificador de evidencia: TB2-10.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Mobile, 30/11/2026.*
 
-![GitHub Pulse de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-pulse.jpg)
+![GitHub Pulse de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-11](images/chapter_4/sprint3-cravewallet-flutter-pulse.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 158. GitHub Pulse de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-11.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Flutter, 30/11/2026.*
 
-![GitHub Contributors de CraveWallet-Flutter](images/chapter_4/sprint3-cravewallet-flutter-contributors.jpg)
+![GitHub Contributors de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-12](images/chapter_4/sprint3-cravewallet-flutter-contributors.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 159. GitHub Contributors de CraveWallet-Flutter, captura del 30/11/2026. Identificador de evidencia: TB2-12.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Flutter, 30/11/2026.*
 
-![GitHub Pulse de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-pulse.jpg)
+![GitHub Pulse de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-13](images/chapter_4/sprint3-cravewallet-backend-pulse.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 160. GitHub Pulse de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-13.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Backend, 30/11/2026.*
 
-![GitHub Contributors de CraveWallet-Backend](images/chapter_4/sprint3-cravewallet-backend-contributors.jpg)
+![GitHub Contributors de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-14](images/chapter_4/sprint3-cravewallet-backend-contributors.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 161. GitHub Contributors de CraveWallet-Backend, captura del 30/11/2026. Identificador de evidencia: TB2-14.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Backend, 30/11/2026.*
 
-![GitHub Pulse de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-pulse.jpg)
+![GitHub Pulse de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-15](images/chapter_4/sprint3-cravewallet-report-pulse.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 162. GitHub Pulse de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-15.*
 
+<!-- pdf:omit-end -->
+
 *Fuente: captura de GitHub del repositorio CraveWallet-Report, 30/11/2026.*
 
-![GitHub Contributors de CraveWallet-Report](images/chapter_4/sprint3-cravewallet-report-contributors.jpg)
+![GitHub Contributors de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-16](images/chapter_4/sprint3-cravewallet-report-contributors.jpg)
+
+<!-- pdf:omit-start -->
 
 *Figura 163. GitHub Contributors de CraveWallet-Report, captura del 30/11/2026. Identificador de evidencia: TB2-16.*
+
+<!-- pdf:omit-end -->
 
 *Fuente: captura de GitHub del repositorio CraveWallet-Report, 30/11/2026.*
 
